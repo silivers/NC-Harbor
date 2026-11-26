@@ -5,6 +5,7 @@ __pycache__/
 
 # 运行日志
 gateway/logs/*.log
+gateway/logs/*.pid
 server/logs/*.log
 server/state/logs/*.jsonl
 

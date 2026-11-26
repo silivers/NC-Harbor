@@ -153,23 +153,21 @@ class PlayerState:
         修法：把配置表里的 trigger_guide_list 全量标成 true。客户端 `GuideManager`
         的 `HandleTriggerGuide` / `TryStartTriggerTypeGuide` 第一句都是
         `if self.__allTriggerGuideComplete then return end`，标满即彻底静默。
+
+        真值来源（2026-11-26 发布包修正）：优先读随包 ``data/trigger_guide_ids.json``
+        —— 发布包按最小化裁剪不含 ``analysis/``，旧实现只从解包的 guide.lua 读，
+        FileNotFound 后返回空 → triggerGuidance 空 → 教程每次登录重弹。55 条 id
+        作为机器输入随包入库（与 cmdmap/story_rules 同目录），不再依赖外部解包产物。
         """
         if getattr(self, "_guide_ids", None) is not None:
             return self._guide_ids
         ids = []
+        p = os.path.join(HERE, "data", "trigger_guide_ids.json")
         try:
-            p = os.path.join(HERE, "..", "analysis", "decompiled", "configs",
-                             "LuaConfigs.guide.lua")
             with open(p, "r", encoding="utf-8") as f:
-                raw = f.read()
-            i = raw.find("trigger_guide_list")
-            if i >= 0:
-                seg = raw[i:i + 4000]
-                j = seg.find("{")
-                k = seg.find("}", j)
-                ids = [int(x) for x in re.findall(r"\d+", seg[j + 1:k])]
+                ids = [int(x) for x in (json.load(f).get("ids") or [])]
         except Exception as e:
-            print(f"[!] 读取 guide.lua 失败（引导将照常弹出）: {e}")
+            print(f"[!] 读取 trigger_guide_ids.json 失败（引导将照常弹出）: {e}")
         self._guide_ids = ids
         return ids
 

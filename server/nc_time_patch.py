@@ -921,6 +921,21 @@ class TimePatchMixin:
             except Exception as e:
                 print(f"[!] 账号进度回灌异常（{sc_cmd}）: {e}")
         self._trace_layer(sc_cmd, "account_progress", _b_ap, out)
+        # 5a) 跳过教程裁剪（2026-11-26）：账号级 write/skip_tutorial.json 开启时，
+        #     从 10005.questGroup.received 移除画质(30100)/首战引导(30002/30004/30101)
+        #     四类任务，消除每次登录的画质选择窗与新手行动/教学关卡弹出。必须放在
+        #     account_progress 之后（对最终整包裁剪），且本层只删 received 条目、
+        #     不动 triggerGuidance（后者由 nc_state 全量标 true）。
+        _b_skip = out
+        if sc_cmd == 10005 and getattr(self, "writers", None) is not None:
+            try:
+                import feature_skip_tutorial as FST
+                q = FST.patch(sc_cmd, out, self.writers.store)
+                if q is not None:
+                    out = q
+            except Exception as e:
+                print(f"[!] 跳过教程裁剪异常（保持原包）: {e}")
+        self._trace_layer(sc_cmd, "skip_tutorial", _b_skip, out)
         # 5b) progress 域统一回灌锚点（2026-11-22 官服冷启真帧）：
         #     10005.quest.mainLineQuest / 30279.data+records / 30502.levelRewradsPicked
         #     三处形状均由 official_login_truth_20261122_2204.pcap 解码确认。

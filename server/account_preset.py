@@ -199,8 +199,13 @@ def unlock_full(write_dir):
     from feature_restore import FeatureStore
     AP.set_fresh(FeatureStore(write_dir), False)
 
+    # 爽玩档同时跳过所有教程：画质选择窗 + 新手行动/教学关卡 + 首战引导。
+    # 只作用于本账号 write/skip_tutorial.json，与 fresh 开关对称、可单独回退。
+    import feature_skip_tutorial as FST
+    FST.set_enabled(FeatureStore(write_dir), True)
+
     return True, {"kind": "full", "heroes": len(ids),
                   "level": FULL_LEVEL, "star": FULL_STAR,
                   "potential": FULL_POTENTIAL, "currency": FULL_CURRENCY,
-                  "fresh": False,
+                  "fresh": False, "skip_tutorial": True,
                   "write_dir": write_dir}
