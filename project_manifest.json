@@ -1,0 +1,572 @@
+{
+  "version": "3.0.0",
+  "updated": "2026-11-10",
+  "project": "云图计划（国服）本地离线复活 · revive-toolkit",
+  "entry": "nc.py",
+  "note": "物理分层版：L3 工具已从 server/ 迁到 tools/{build,ops}/，一次性探针与空转脚本归档到 历史归档。所有 L3 脚本经 nc_bootstrap 统一解析路径；本清单是结构唯一真相源。",
+  "layers": {
+    "L0": {
+      "name": "入口层",
+      "paths": [
+        "nc.py",
+        "nc_bootstrap.py",
+        "project_manifest.json",
+        "run.sh",
+        "run.bat",
+        "setup.sh",
+        "setup.bat"
+      ],
+      "responsibility": "唯一命令入口 + 统一路径引导；只做分发/路径解析，不写业务逻辑",
+      "may_call": [
+        "L1",
+        "L3"
+      ],
+      "forbidden": [
+        "不得 import L1 内部模块做业务判断（只 subprocess 分发）"
+      ]
+    },
+    "L1": {
+      "name": "运行时层",
+      "paths": [
+        "server/",
+        "gateway/"
+      ],
+      "responsibility": "7001 stub 主链路、协议编解码、状态/存档、handler、DNS/网关（物理重构后 server/ 只留运行时 + L2 数据）",
+      "may_call": [
+        "L2"
+      ],
+      "forbidden": [
+        "禁止依赖 L4 analysis/（解包产物，0 入库、不可移植）",
+        "禁止 sys.path.insert 指向 analysis/",
+        "gateway 与 server 之间只用 subprocess，不互相 import"
+      ]
+    },
+    "L2": {
+      "name": "数据层",
+      "paths": [
+        "server/data/",
+        "server/state/",
+        "server/calc/*.json",
+        "server/*.json"
+      ],
+      "responsibility": "自包含快照（配置表/proto/cmdmap）、玩家存档、演算配置",
+      "may_call": [],
+      "forbidden": [
+        "运行时只读；只有 L3 的 gen_*/build_* 能写 data/"
+      ]
+    },
+    "L3": {
+      "name": "工具层",
+      "paths": [
+        "tools/build/",
+        "tools/ops/"
+      ],
+      "responsibility": "自检 / 数据构建 / 运维与面板；全部经 nc_bootstrap 解析 server/ 资源路径",
+      "may_call": [
+        "L1",
+        "L2",
+        "L4"
+      ],
+      "forbidden": [
+        "不得在 7001 运行时被 import（开发期检查与运行时进程隔离）"
+      ]
+    },
+    "L4": {
+      "name": "静态分析层",
+      "paths": [
+        "analysis/"
+      ],
+      "responsibility": "解包、反编译、协议/配置表静态盘点、官服抓包形状导出",
+      "may_call": [
+        "L1"
+      ],
+      "forbidden": [
+        "产物只读参考，禁止写入 server/responses/、real_down_*、state/sections.json",
+        "禁止导出账号数据 / 原始字节回放",
+        "现存 6 处 sys.path.insert 到 server/ 属历史债，只减不增"
+      ]
+    },
+    "L5": {
+      "name": "文档层",
+      "paths": [
+      ],
+      "responsibility": "SOP、状态、坑、框架；改造后以内置结构清单为准",
+      "may_call": [],
+      "forbidden": []
+    },
+    "L6": {
+      "name": "归档层",
+      "paths": [
+        "_archive/",
+        "历史归档",
+        "_archive/docs_2026-11-13/"
+      ],
+      "responsibility": "历史实现与语料，0 入库、不参与构建与运行",
+      "may_call": [],
+      "forbidden": [
+        "禁止被任何主目录模块 import"
+      ]
+    },
+    "OUT": {
+      "name": "运行产物",
+      "paths": [
+        "server/captures/",
+        "gateway/captures/",
+        "server/logs/",
+        "gateway/logs/",
+        "shots/",
+        "server/shots/",
+        "server/state/saves/"
+      ],
+      "responsibility": "抓包/日志/截图/存档，gitignore",
+      "may_call": [],
+      "forbidden": [
+        "禁止提交进 git（截图与资源除外规则见 .gitignore）"
+      ]
+    }
+  },
+  "direction_rules": [
+    {
+      "from": "L1",
+      "to": "L4",
+      "allowed": false,
+      "reason": "运行时禁止依赖解包目录（移植性红线，见 STATE / SERVER_FEATURES 六章）"
+    },
+    {
+      "from": "L1",
+      "to": "L2",
+      "allowed": true,
+      "reason": "运行时只读本地快照"
+    },
+    {
+      "from": "L3",
+      "to": "L1",
+      "allowed": true,
+      "reason": "自检/构建可 import 运行时"
+    },
+    {
+      "from": "L4",
+      "to": "L1",
+      "allowed": "legacy",
+      "reason": "analysis 下 6 个脚本 sys.path.insert 到 server/，存量不新增、逐步收敛"
+    },
+    {
+      "from": "gateway",
+      "to": "server",
+      "allowed": "subprocess",
+      "reason": "start_offline.py 以子进程拉起 nc_server.py，禁止 import"
+    }
+  ],
+  "naming_rules": [
+    {
+      "pattern": "nc_*.py",
+      "layer": "L1",
+      "meaning": "主链路核心（server/nc_server / nc_codec / nc_registry / nc_state / nc_handlers）"
+    },
+    {
+      "pattern": "*_handler.py",
+      "layer": "L1",
+      "meaning": "协议处理器，由 nc_handlers 注册或延迟 import"
+    },
+    {
+      "pattern": "feature_*",
+      "layer": "L1",
+      "meaning": "功能还原框架，挂在 feature_restore 注册表"
+    },
+    {
+      "pattern": "gen_*.py / build_*.py",
+      "layer": "L3",
+      "meaning": "数据构建 CLI；产物只写 L2，不参与运行时"
+    },
+    {
+      "pattern": "check_*.py",
+      "layer": "L3",
+      "meaning": "离线自检；无副作用、退出码 0/1、'N OK / M FAIL' 汇总；*_wire.py 需 7001 在跑"
+    },
+    {
+      "pattern": "_*.py",
+      "layer": "L3",
+      "meaning": "一次性诊断/探针；禁止被 import、禁止写入命令清单、定期归档 L6"
+    },
+    {
+      "pattern": "ops_*.py / net_*.py",
+      "layer": "L3",
+      "meaning": "运维；网络切换唯一入口 net_switch.py"
+    },
+    {
+      "pattern": "probe_* / verify_*",
+      "layer": "L3",
+      "meaning": "实采验证；产物落 OUT"
+    },
+    {
+      "pattern": "*.lua",
+      "layer": "L4",
+      "meaning": "客户端注入补丁放 ncoffline/scripts/，由 start_offline.py patch 统一装载"
+    }
+  ],
+  "call_conventions": [
+    "唯一入口：python nc.py <group> <action> [args]；禁止在文档里新增散落的 python server/xxx.py 命令",
+    "服务生命周期只走 gateway/start_offline.py（nc.py serve *），禁止单独 python server/nc_server.py（会丢 NC_HIJACK_IP）",
+    "网络切换只走 tools/ops/net_switch.py（nc.py link *），禁止散敲 iptables/DNS",
+    "L3 脚本（tools/*/*.py）顶部必须保留 nc_bootstrap 引导；纯标准库公共模块须登记 bootstrap_exempt",
+    "新增服务端功能 = 持久化 + handler + 前端 + 检查项同一次提交",
+    "检查项按既有输出契约保留，不新增开发期工具依赖",
+    "新增模块必须在 nc.py COMMANDS 或本清单登记，并说明所属层与调用方向",
+    "自检用退出码判定，禁止 grep 'FAIL'（会把 '0 FAIL / ALL PASS' 误判）",
+    "官服抓包只导形状与数值，不导账号数据/原始字节，不回放"
+  ],
+  "module_rules": [
+    {
+      "glob": "server/nc_*.py",
+      "layer": "L1",
+      "role": "runtime-core",
+      "action": "keep",
+      "note": "nc_registry 被 50+ 模块依赖，nc_handlers 18，nc_codec 15，禁止改接口"
+    },
+    {
+      "glob": "server/*_handler.py",
+      "layer": "L1",
+      "role": "handler",
+      "action": "keep"
+    },
+    {
+      "glob": "server/feature_*.py",
+      "layer": "L1",
+      "role": "feature-framework",
+      "action": "keep"
+    },
+    {
+      "glob": "server/calc/*.py",
+      "layer": "L1",
+      "role": "local-calculation",
+      "action": "keep",
+      "note": "包内相对 import，PRNG 确定性"
+    },
+    {
+      "glob": "tools/*/check_*.py",
+      "layer": "L3",
+      "role": "dev-check",
+      "action": "keep"
+    },
+    {
+      "glob": "tools/build/gen_*.py",
+      "layer": "L3",
+      "role": "data-builder",
+      "action": "keep"
+    },
+    {
+      "glob": "server/_*.py",
+      "layer": "L3",
+      "role": "one-shot-probe",
+      "action": "archive-candidate",
+      "note": "12 个，Python 层 0 被 import"
+    },
+    {
+      "glob": "_archive/analysis_2026-11-10/*.py",
+      "layer": "L4",
+      "role": "static-analysis",
+      "action": "archive",
+      "note": "原 analysis/*.py 已于 2026-11-10 归档（保留 proto/ 与 lang_zh/ 数据资产层）"
+    },
+    {
+      "glob": "gateway/*.py",
+      "layer": "L1",
+      "role": "device-link",
+      "action": "keep"
+    }
+  ],
+  "explicit_modules": {
+    "server/sc_build.py": {
+      "layer": "L1",
+      "role": "proto-helper",
+      "action": "keep",
+      "note": "2026-11-13 新增：SC 构造唯一实现（原 domain_handlers/lottery_handler 两份 _build_sc 逐字重复，相似度 1.00）"
+    },
+    "server/activity_single.py": {
+      "layer": "L1",
+      "role": "handler-helper",
+      "action": "keep",
+      "note": "2026-11-10 新增：33744→33745 单活动详情构造，只读 L2 快照"
+    },
+    "server/config_tables.py": {
+      "layer": "L1",
+      "role": "data-access",
+      "action": "keep",
+      "note": "623 张表只读访问层，脱离 analysis/ 可用"
+    },
+    "server/proto_pool.py": {
+      "layer": "L1",
+      "role": "data-access",
+      "action": "keep",
+      "note": "唯一实现；analysis/proto_pool.py 已于 2026-11-10 文档去重中删除（0 真实 import）"
+    },
+    "server/lua_table.py": {
+      "layer": "L1",
+      "role": "parser",
+      "action": "keep",
+      "note": "LuaConfigs 权威解析器，15 处引用"
+    },
+    "tools/ops/net_switch.py": {
+      "layer": "L3",
+      "role": "ops-unique-entry",
+      "action": "keep",
+      "note": "离线↔官服唯一入口"
+    },
+    "server/ops_link.py": {
+      "layer": "L3",
+      "role": "ops-internal",
+      "action": "keep",
+      "note": "被 net_switch / web_admin 复用，不要直接调"
+    },
+    "tools/ops/web_admin.py": {
+      "layer": "L3",
+      "role": "panel",
+      "action": "keep",
+      "note": "面板路由复用 net_switch / ops_link"
+    },
+    "tools/ops/verify_framework.py": {
+      "layer": "L3",
+      "role": "verify-unique-entry",
+      "action": "keep",
+      "note": "2026-11-25 新增：统一验收框架唯一实现（判据来自内置数据，检查复用 nc.py）；nc.py verify 与面板 /api/verify 均为薄转发，不另立判定"
+    },
+    "gateway/start_offline.py": {
+      "layer": "L1",
+      "role": "lifecycle",
+      "action": "keep",
+      "note": "三服生命周期 + 三个 Lua 补丁唯一装载点"
+    },
+    "nc.py": {
+      "layer": "L0",
+      "role": "unified-entry",
+      "action": "keep",
+      "note": "2026-11-10 新增统一 CLI"
+    },
+    "tools/ops/pcap_extract.py": {
+      "layer": "L3",
+      "role": "pcap",
+      "action": "keep",
+      "note": "帧提取复用 tools/ops/pcap_reader.py（唯一解包实现）；dpkt 依赖已移除"
+    },
+    "tools/ops/account_manager.py": {
+      "layer": "L3",
+      "role": "thin-cli",
+      "action": "keep",
+      "note": "account_store.main 的 CLI 薄封装，保留但不再新增同类封装"
+    },
+    "tools/ops/net_rules.py": {
+      "layer": "L3",
+      "role": "ops-net-rules",
+      "action": "keep",
+      "note": "离线 iptables 规则生成 + 护栏校验（纯 PC；固化 DNAT/443/NC_HIJACK_IP 红线）"
+    },
+    "tools/ops/config_audit.py": {
+      "layer": "L3",
+      "role": "ops-audit",
+      "action": "keep",
+      "note": "配置表资产审计报告生成（A/B/C 分级、可填应答清单）"
+    },
+    "tools/ops/proto_audit.py": {
+      "layer": "L3",
+      "role": "ops-audit",
+      "action": "keep",
+      "note": "协议覆盖/抓包离线分析（cmdmap 配对率 + fresh.pcap 下行帧）"
+    },
+    "tools/ops/quality_baseline.py": {
+      "layer": "L3",
+      "role": "ops-report",
+      "action": "keep",
+      "note": "代码质量基线报告（复用 lint/doctor/test all 数字快照）"
+    },
+    "server/player_state.py": {
+      "layer": "L1",
+      "role": "legacy-reference",
+      "action": "keep",
+      "note": "docstring 自述依赖已移除语料仅作参考；保留供运行时说明使用"
+    },
+    "tools/ops/pcap_reader.py": {
+      "layer": "L3",
+      "role": "pcap-core",
+      "action": "keep",
+      "note": "纯标准库 pcap 解包唯一实现；cap_frames / official_activity_extract / pcap_extract 均复用；bootstrap_exempt"
+    },
+    "tools/ops/check_util.py": {
+      "layer": "L3",
+      "role": "dev-check",
+      "action": "keep",
+      "note": "统一 Checker；新增自检必须复用，存量局部 chk/check 按输出契约保留；bootstrap_exempt"
+    },
+    "tools/ops/screenshot_helper.py": {
+      "layer": "L3",
+      "role": "device-capture",
+      "action": "keep",
+      "note": "旧版 adb 1.0.26.29 可靠截图（/sdcard 相对路径 + base64 单条 shell 命令）；纯标准库、不依赖项目路径，bootstrap_exempt"
+    },
+    "nc_bootstrap.py": {
+      "layer": "L0",
+      "role": "path-bootstrap",
+      "action": "keep",
+      "note": "唯一路径真相源；L3 脚本顶部 3 行引导"
+    },
+    "run.sh": {
+      "layer": "L0",
+      "role": "platform-launcher",
+      "action": "keep",
+      "note": "内容等价，平台差异，允许成对保留 平台成对脚本，内容须同步"
+    },
+    "run.bat": {
+      "layer": "L0",
+      "role": "platform-launcher",
+      "action": "keep",
+      "note": "内容等价，平台差异，允许成对保留 平台成对脚本，内容须同步"
+    },
+    "setup.sh": {
+      "layer": "L0",
+      "role": "platform-launcher",
+      "action": "keep",
+      "note": "同上 平台成对脚本，内容须同步"
+    },
+    "setup.bat": {
+      "layer": "L0",
+      "role": "platform-launcher",
+      "action": "keep",
+      "note": "同上 平台成对脚本，内容须同步"
+    }
+  },
+  "duplicates": [
+    {
+      "capability": "pcap 解包/帧统计",
+      "files": [
+        "tools/ops/cap_frames.py",
+        "tools/ops/pcap_flows.py",
+        "tools/ops/pcap_extract.py",
+        "_archive/2026-10-07_mid/superseded/pcap_decode.py"
+      ],
+      "advice": "唯一实现 tools/ops/pcap_reader.py；cap_frames / official_activity_extract / pcap_extract 改为 re-export 或调用；dpkt 依赖已移除。pcap_flows 保留连接流视角。",
+      "status": "已合并（2026-11-10）"
+    },
+    {
+      "capability": "protobuf 描述符加载",
+      "files": [
+        "server/proto_pool.py"
+      ],
+      "advice": "只留 server/proto_pool.py；analysis/proto_pool.py 已于 2026-11-10 文档去重中删除（0 真实 import）。",
+      "status": "已合并并删 shim（2026-11-10）"
+    },
+    {
+      "capability": "检查断言函数",
+      "files": [
+        "历史检查脚本（chk/check 各自定义 4-5 份）"
+      ],
+      "advice": "检查项按既有输出契约保留，不再新增开发期工具依赖。",
+      "status": "已提供统一工具（存量保留）"
+    },
+    {
+      "capability": "网络切换/重连",
+      "files": [
+        "tools/ops/net_switch.py",
+        "server/ops_link.py",
+        "gateway/start_offline.py",
+        "tools/ops/web_admin.py:/api/net/switch,/api/ops/link,/api/restart"
+      ],
+      "advice": "分层保留：net_switch（唯一 CLI 入口）→ ops_link（内部实现）→ start_offline（生命周期）；面板路由只转发，禁止再开新入口"
+    },
+    {
+      "capability": "配置表/协议覆盖统计",
+      "files": [
+        "tools/ops/feature_audit.py",
+        "_archive/analysis_2026-11-10/scan_config_tables.py",
+        "_archive/analysis_2026-11-10/build_cmdmap.py",
+        "_archive/analysis_2026-11-10/proto_catalog.py",
+        "_archive/analysis_2026-11-10/plan_code_restore.py",
+        "（原 protocol_coverage.py 已归档）"
+      ],
+      "advice": "各自输入不同，暂不合并；新统计脚本一律放 L4 并复用 config_tables / nc_registry"
+    },
+    {
+      "capability": "run/setup 平台脚本",
+      "files": [
+        "run.sh",
+        "run.bat",
+        "setup.sh",
+        "setup.bat"
+      ],
+      "advice": "允许成对保留（平台差异），但内容必须同步；由 nc.py 做统一语义入口"
+    }
+  ],
+  "test_policy": {
+    "cwd_server": [],
+    "excluded": [],
+    "skip_without_wire": [],
+    "serial_only": [],
+    "common_modules": [],
+    "facade_map": {},
+    "audit_only": [],
+    "groups": {},
+    "note": "发布包仅保留运行时所需内容。"
+  },
+  "official_task_findings": {
+    "date": "2026-11-10",
+    "capture": "server/captures/official_session_20261110_1940.pcap",
+    "shape": "analysis/official_session_shape_20261110.json",
+    "conclusion": "官服已登录会话（主城/活动中心/衍构心智/重返绿洲Lite）全程零 33744/33745，仅 PING/PONG + MAIL_*；官服 33742 登录突发已含全部在架活动数据且当前仅 1 个活动开放，客户端不补拉单个详情。旧方案「去官服抓 33744→33745」不成立，改为按 proto 定义 + 官服 33742 全量形状 + 本地 623 张配置表推导。",
+    "fix": "server/activity_single.py + nc_handlers.py 的 33744 分支；对应检查项已通过"
+  },
+  "physical_layout": {
+    "tool_root": "tools/",
+    "subdirs": {
+      "dev-check": "开发期检查工具（不在发布包内）",
+      "build": "数据构建 CLI（gen_* / build_config_tables / proto_export）",
+      "ops": "运维与面板（net_switch / web_admin(+html) / pcap_* / verify_* / ui_probe / log_tail / ledger_tail / feature_audit / account_manager）"
+    },
+    "bootstrap": "nc_bootstrap.py：解析 ROOT/SERVER/DATA/STATE 并幂等注入 sys.path；L3 脚本顶部固定 3 行引导",
+    "legacy_here": "迁移脚本把 HERE 指向 nc_bootstrap.SERVER，故 os.path.join(HERE, \"state\"/\"data\"/...) 语义与重构前一致",
+    "archived": "历史归档（15 个一次性探针/语料空转）+ _archive/analysis_2026-11-10/（12 个静态分析脚本：build_cmdmap/export_activity_config/extract_data_bundles/extract_story/gen_asset_doc/gen_responses/lua53_decompile/lua53_strings/plan_code_restore/proto_catalog/scan_config_tables/scan_sc_fields）；analysis/ 仅保留 proto/ 与 lang_zh/ 数据资产",
+    "migrated_count": 45,
+    "archived_count": 27
+  },
+  "bootstrap_exempt": [
+    "tools/ops/pcap_reader.py",
+    "tools/ops/screenshot_helper.py"
+  ],
+  "archived_20261110": {
+    "dir": "历史归档",
+    "files": [
+      "_diag_33742.py",
+      "_findstart.py",
+      "_live_verify_seqfix.py",
+      "_live_verify_timefix.py",
+      "_live_verify_wechat.py",
+      "_probe_formation.py",
+      "_probe_formation2.py",
+      "_skin_pp_test.py",
+      "_spawn_stub.py",
+      "_findbtn.py",
+      "_crop.py",
+      "protocol_coverage.py",
+      "proto_roundtrip.py",
+      "verify_responses.py"
+    ],
+    "basis": "全库引用核验：9 个零引用探针 + 3 个仅文档引用探针 + 3 个语料移除后空转脚本",
+    "note": "归档目录不入库（沿用 _archive/ 规则）；文档中的可执行命令已迁到 nc.py。"
+  },
+  "archived_analysis_20261110": {
+    "dir": "_archive/analysis_2026-11-10/",
+    "files": [
+      "build_cmdmap.py",
+      "export_activity_config.py",
+      "extract_data_bundles.py",
+      "extract_story.py",
+      "gen_asset_doc.py",
+      "gen_responses.py",
+      "lua53_decompile.py",
+      "lua53_strings.py",
+      "plan_code_restore.py",
+      "proto_catalog.py",
+      "scan_config_tables.py",
+      "scan_sc_fields.py"
+    ],
+    "basis": "全库引用核验：0 真实 import，仅被 docs 作为历史说明引用；均为一次性逆向/盘点工具，使命已结束，退出主工作树但保留本地与历史 commit",
+    "note": "analysis/ 目录保留 proto/（协议定义源，tools/build 读写）与 lang_zh/（本地化资产）；cap_frames.py / official_activity_extract.py 因 nc.py 调用归位 tools/ops/"
+  }
+}

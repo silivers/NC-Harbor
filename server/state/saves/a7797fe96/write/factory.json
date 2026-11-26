@@ -1,0 +1,27 @@
+{
+ "process": {},
+ "uid": 0,
+ "lastOrder": {
+  "1": {
+   "id": 7,
+   "num": 345,
+   "isMax": false
+  },
+  "2": {
+   "id": 49,
+   "num": 2,
+   "isMax": true
+  },
+  "3": {
+   "id": 37,
+   "num": 1,
+   "isMax": false
+  },
+  "4": {
+   "id": 46,
+   "num": 11,
+   "isMax": false
+  }
+ },
+ "_inited": true
+}

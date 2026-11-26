@@ -1,0 +1,1721 @@
+{
+ "_meta": {
+  "what": "商店货架真值（30252 SC_STORE_Detail.data 的 data 段）",
+  "source": "server/captures/official_store_20261112.json（2026-11-12 官服抓包逐帧解码）",
+  "why_committed": "captures/ 整体 gitignored；本文件是 feature_store 的硬依赖，落地入库防丢（30KB）",
+  "stores": 11,
+  "shelves": 220,
+  "note": "覆盖 11 个 shop_normal 店：101/108/114/115/116/117/119/403/704/705/801。刷新型商店 204/1002/1004 的货架由服务端随机下发，官服抓包未覆盖，本文件不含 —— 别把 30252 空 data 当成这里漏了。"
+ },
+ "stores": {
+  "101": {
+   "shelves": {
+    "1": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720029,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 1
+    },
+    "2": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720030,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 2
+    },
+    "3": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720064,
+     "itemNum": 1,
+     "payType": 1018,
+     "purchases": 1,
+     "shelfId": 3
+    },
+    "4": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720065,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 4
+    },
+    "5": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720067,
+     "itemNum": 1,
+     "payType": 1018,
+     "purchases": 2,
+     "shelfId": 5
+    },
+    "6": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720068,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 6
+    },
+    "7": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720031,
+     "itemNum": 1,
+     "payType": 1018,
+     "purchases": 2,
+     "shelfId": 7
+    },
+    "8": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720069,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 8
+    },
+    "9": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720032,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 9
+    },
+    "10": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720022,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 10
+    },
+    "11": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720066,
+     "itemNum": 1,
+     "payType": 1018,
+     "purchases": 4,
+     "shelfId": 11
+    },
+    "12": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720008,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 12
+    },
+    "13": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720034,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 13
+    },
+    "14": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720021,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 14
+    },
+    "15": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720033,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 15
+    },
+    "16": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720010,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 16
+    },
+    "17": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720016,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 17
+    },
+    "18": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720060,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 18
+    },
+    "19": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720059,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 19
+    },
+    "20": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720058,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 20
+    },
+    "21": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720056,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 21
+    },
+    "22": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720047,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 22
+    },
+    "23": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720046,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 23
+    },
+    "24": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720011,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 24
+    },
+    "25": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720012,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 25
+    },
+    "26": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720009,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 26
+    },
+    "27": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720013,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 27
+    },
+    "28": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720014,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 28
+    },
+    "29": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720070,
+     "itemNum": 1,
+     "payType": 1018,
+     "purchases": 2,
+     "shelfId": 29
+    },
+    "30": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720085,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 30
+    },
+    "31": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720083,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 31
+    },
+    "32": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720082,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 32
+    },
+    "33": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720084,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 33
+    },
+    "34": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720081,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 34
+    },
+    "35": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720079,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 35
+    },
+    "36": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720078,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 36
+    },
+    "37": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720038,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 37
+    },
+    "38": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720080,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 38
+    },
+    "39": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720142,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 39
+    },
+    "40": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720143,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 40
+    },
+    "41": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720144,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 41
+    },
+    "42": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720145,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 42
+    },
+    "43": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720146,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 43
+    },
+    "44": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720147,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 44
+    },
+    "45": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720148,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 45
+    },
+    "46": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720149,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 46
+    },
+    "47": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 720150,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 47
+    }
+   }
+  },
+  "108": {
+   "shelves": {
+    "1": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721221,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 1
+    },
+    "2": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721222,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 2
+    },
+    "3": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721223,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 3
+    },
+    "4": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721224,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 4
+    },
+    "5": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721225,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 5
+    },
+    "6": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721226,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 6
+    },
+    "7": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721227,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 7
+    },
+    "8": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721228,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 8
+    },
+    "9": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721229,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 9
+    },
+    "10": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721230,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 10
+    },
+    "11": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721231,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 11
+    }
+   }
+  },
+  "114": {
+   "shelves": {
+    "1": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721370,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 1
+    },
+    "2": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721371,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 2
+    },
+    "3": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721372,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 3
+    },
+    "4": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721376,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 4
+    },
+    "5": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721377,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 5
+    },
+    "6": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721378,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 6
+    },
+    "7": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721379,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 7
+    },
+    "8": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721373,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 8
+    },
+    "9": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721374,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 9
+    },
+    "10": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721375,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 10
+    }
+   }
+  },
+  "115": {
+   "shelves": {
+    "1": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721380,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 1
+    },
+    "2": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721381,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 2
+    },
+    "3": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721382,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 3
+    },
+    "4": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721383,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 4
+    },
+    "5": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721385,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 5
+    },
+    "6": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721392,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 6
+    },
+    "7": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721396,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 7
+    },
+    "8": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721384,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 8
+    },
+    "9": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721386,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 9
+    },
+    "10": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721387,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 10
+    },
+    "11": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721390,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 11
+    },
+    "12": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721393,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 12
+    },
+    "13": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721395,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 13
+    },
+    "14": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721397,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 14
+    },
+    "15": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721399,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 15
+    },
+    "16": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721388,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 16
+    },
+    "17": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721389,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 17
+    },
+    "18": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721391,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 18
+    },
+    "19": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721394,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 19
+    },
+    "20": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721398,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 20
+    }
+   }
+  },
+  "116": {
+   "shelves": {
+    "1": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721430,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 1
+    },
+    "2": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721431,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 2
+    },
+    "3": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721432,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 3
+    },
+    "4": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721433,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 4
+    },
+    "5": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721434,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 5
+    },
+    "6": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721435,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 6
+    },
+    "7": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721436,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 7
+    },
+    "8": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721437,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 8
+    },
+    "9": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721438,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 9
+    },
+    "10": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721439,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 10
+    },
+    "11": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721440,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 11
+    },
+    "12": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721441,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 12
+    },
+    "13": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721442,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 13
+    },
+    "14": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721443,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 14
+    },
+    "15": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721444,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 15
+    },
+    "16": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721445,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 16
+    },
+    "17": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721446,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 17
+    }
+   }
+  },
+  "117": {
+   "shelves": {
+    "1": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721470,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 1
+    },
+    "2": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721471,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 2
+    },
+    "3": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721472,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 3
+    },
+    "4": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721473,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 4
+    },
+    "5": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721474,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 5
+    },
+    "6": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721475,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 6
+    },
+    "7": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721476,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 7
+    },
+    "8": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721477,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 8
+    },
+    "9": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721478,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 9
+    },
+    "10": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721479,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 10
+    },
+    "11": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721480,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 11
+    },
+    "12": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721481,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 12
+    },
+    "13": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721482,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 13
+    },
+    "14": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721483,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 14
+    }
+   }
+  },
+  "119": {
+   "shelves": {
+    "1": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721510,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 1
+    },
+    "2": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721511,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 2
+    },
+    "3": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721512,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 3
+    },
+    "4": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721513,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 4
+    },
+    "5": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721514,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 5
+    },
+    "6": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721515,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 6
+    },
+    "7": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721516,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 7
+    },
+    "8": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721517,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 8
+    },
+    "9": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721518,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 9
+    },
+    "10": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721519,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 10
+    },
+    "11": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721520,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 11
+    },
+    "12": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 721521,
+     "itemNum": 1,
+     "payType": 1018,
+     "shelfId": 12
+    }
+   }
+  },
+  "403": {
+   "shelves": {
+    "1": {
+     "purchases": 3,
+     "shelfId": 1
+    },
+    "2": {
+     "purchases": 15,
+     "shelfId": 2
+    },
+    "3": {
+     "purchases": 5,
+     "shelfId": 3
+    },
+    "5": {
+     "purchases": 31,
+     "shelfId": 5
+    },
+    "11": {
+     "purchases": 100,
+     "shelfId": 11
+    },
+    "15": {
+     "purchases": 25,
+     "shelfId": 15
+    },
+    "17": {
+     "purchases": 40,
+     "shelfId": 17
+    },
+    "18": {
+     "purchases": 8,
+     "shelfId": 18
+    },
+    "25": {
+     "purchases": 58,
+     "shelfId": 25
+    },
+    "31": {
+     "purchases": 34,
+     "shelfId": 31
+    },
+    "56": {
+     "purchases": 114,
+     "shelfId": 56
+    },
+    "65": {
+     "purchases": 55,
+     "shelfId": 65
+    },
+    "66": {
+     "purchases": 85,
+     "shelfId": 66
+    },
+    "74": {
+     "purchases": 174,
+     "shelfId": 74
+    },
+    "78": {
+     "purchases": 25,
+     "shelfId": 78
+    }
+   }
+  },
+  "704": {
+   "shelves": {
+    "1": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 302303,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 1
+    },
+    "2": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 303103,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 2
+    },
+    "3": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301603,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 3
+    },
+    "4": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 303303,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 4
+    },
+    "5": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301103,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 5
+    },
+    "6": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301503,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 6
+    },
+    "7": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 302503,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 7
+    },
+    "8": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 303603,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 8
+    },
+    "9": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301903,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 9
+    },
+    "10": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 302603,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 10
+    },
+    "11": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 303803,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 11
+    },
+    "12": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 300104,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 12
+    },
+    "13": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 300203,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 13
+    },
+    "14": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 300303,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 14
+    },
+    "15": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301003,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 15
+    },
+    "16": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301303,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 16
+    },
+    "17": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 300803,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 17
+    },
+    "18": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 303703,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 18
+    },
+    "19": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301703,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 19
+    },
+    "20": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 302803,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 20
+    },
+    "21": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 304103,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 21
+    },
+    "22": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301803,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 22
+    },
+    "23": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 300106,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 23
+    },
+    "24": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 302204,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 24
+    },
+    "25": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 302604,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 25
+    },
+    "26": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 304204,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 26
+    },
+    "27": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 304504,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 27
+    },
+    "28": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 300505,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 28
+    },
+    "29": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 304404,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 29
+    },
+    "30": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 300703,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 30
+    },
+    "31": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301004,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 31
+    },
+    "32": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301204,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 32
+    },
+    "33": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301604,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 33
+    },
+    "34": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 304804,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 34
+    },
+    "36": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 300604,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 36
+    },
+    "37": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 304304,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 37
+    },
+    "38": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 304105,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 38
+    },
+    "39": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 300405,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 39
+    },
+    "40": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 303905,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 40
+    },
+    "41": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 305303,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 41
+    },
+    "42": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 305205,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 42
+    },
+    "43": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 302003,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 43
+    },
+    "44": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 300206,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 44
+    },
+    "45": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 304905,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 45
+    },
+    "46": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 303203,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 46
+    },
+    "47": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 302404,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 47
+    },
+    "48": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 306103,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 48
+    },
+    "49": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 303706,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 49
+    },
+    "50": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301403,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 50
+    }
+   }
+  },
+  "705": {
+   "shelves": {
+    "1": {
+     "discount": 100,
+     "itemId": 1081,
+     "itemNum": 1,
+     "payType": 1001,
+     "shelfId": 1
+    },
+    "2": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301708,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 2
+    },
+    "3": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 302607,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 3
+    },
+    "4": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 303205,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 4
+    },
+    "5": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 304608,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 5
+    },
+    "6": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 301305,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 6
+    },
+    "7": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 305904,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 7
+    },
+    "8": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 306804,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 8
+    },
+    "9": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 307504,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 9
+    },
+    "10": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 302405,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 10
+    },
+    "11": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 307403,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 11
+    },
+    "12": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 308403,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 12
+    },
+    "13": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 306804,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 13
+    },
+    "14": {
+     "FreshType": 4,
+     "discount": 100,
+     "itemId": 307403,
+     "itemNum": 1,
+     "payType": 1020,
+     "shelfId": 14
+    }
+   }
+  },
+  "801": {
+   "shelves": {
+    "1": {
+     "hasDouble": true,
+     "shelfId": 1
+    },
+    "2": {
+     "hasDouble": true,
+     "shelfId": 2
+    },
+    "3": {
+     "hasDouble": true,
+     "shelfId": 3
+    },
+    "4": {
+     "hasDouble": true,
+     "shelfId": 4
+    },
+    "5": {
+     "hasDouble": true,
+     "shelfId": 5
+    },
+    "6": {
+     "hasDouble": true,
+     "shelfId": 6
+    },
+    "7": {
+     "FreshType": 4,
+     "hasDouble": true,
+     "shelfId": 7
+    },
+    "8": {
+     "FreshType": 4,
+     "hasDouble": true,
+     "shelfId": 8
+    },
+    "9": {
+     "FreshType": 4,
+     "hasDouble": true,
+     "shelfId": 9
+    },
+    "10": {
+     "FreshType": 4,
+     "hasDouble": true,
+     "shelfId": 10
+    },
+    "11": {
+     "FreshType": 4,
+     "hasDouble": true,
+     "shelfId": 11
+    }
+   }
+  }
+ }
+}

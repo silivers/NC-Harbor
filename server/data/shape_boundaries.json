@@ -1,0 +1,95 @@
+{
+  "note": "shape_parity.py 的已声明边界：官服有、本地故意不发的字段路径。每条必须写 reason；path 是前缀匹配（含所有后代），sc 限定作用命令（省略=全局）。加一条等于「承诺这是取舍而非缺口」，所以宁可写窄不写宽。",
+  "boundaries": [
+    {
+      "sc": [33707],
+      "path": "data",
+      "reason": "微信关注活动：nc_time_patch._patch_wechat 刻意把 33707 清成空包（客户端走「未参与」分支）。理由是真机观察到「带回的旧 token 校验不过 → 客户端重发 33706 后沉默断连」。官服真值是 {data:{1:{followed,redeemed,token}}}；本地不伪造 token，属已取证取舍，要改必须先在真机复验不再断连。"
+    },
+    {
+      "sc": [30302],
+      "path": "detail",
+      "reason": "30302 Start 不重复下发 detail：官服 30302 带完整 detail（epMap/epRoleStc/epBackpack/epClock…），本地改由客户端紧随其后的 30311 Detail（→30312，走 state 分片）提供，避免同一份地图状态在两处维护、切号时互相覆盖。"
+    },
+    {
+      "sc": [30305, 30324, 30330],
+      "path": "syncUpdateDiff.exploration.epMap.width",
+      "reason": "探索地图由客户端本地配置 moduleId=400 生成（server/exploration.py 模块 docstring 的既有结论）。本地只在 epMap 里补被点击的格子与 depth，不下发整图结构，避免与服务端不掌握的 dungeon 配置冲突。"
+    },
+    {
+      "sc": [30305, 30324, 30330],
+      "path": "syncUpdateDiff.exploration.epMap.depth",
+      "reason": "同上：仅当 depth<13 时补到 13（防客户端 SetMapOneRoom 索引越界），不作为整图结构下发。"
+    },
+    {
+      "sc": [30305, 30324, 30330],
+      "path": "syncUpdateDiff.exploration.epMap.logic",
+      "reason": "整图结构字段，由客户端地图配置决定。"
+    },
+    {
+      "sc": [30305, 30324, 30330],
+      "path": "syncUpdateDiff.exploration.epMap.moduleId",
+      "reason": "整图结构字段，由客户端地图配置决定。"
+    },
+    {
+      "sc": [30305, 30324, 30330],
+      "path": "syncUpdateDiff.exploration.epMap.floorId",
+      "reason": "关卡配置字段，随 dungeon 变化；本地不持有全部关卡地图。"
+    },
+    {
+      "sc": [30305, 30324, 30330],
+      "path": "syncUpdateDiff.exploration.epMap.floor",
+      "reason": "关卡进度字段，由客户端地图配置决定。"
+    },
+    {
+      "sc": [30305, 30324, 30330],
+      "path": "syncUpdateDiff.exploration.epMap.discardId",
+      "reason": "关卡配置字段，本地不持有全部关卡地图。"
+    },
+    {
+      "sc": [30305, 30324, 30330],
+      "path": "syncUpdateDiff.exploration.epMap.dungeonId",
+      "reason": "关卡配置字段；本地 epMap 由点击派生，不整图下发。"
+    },
+    {
+      "sc": [30305, 30324, 30330],
+      "path": "syncUpdateDiff.exploration.epMap.skeleton",
+      "reason": "整图结构字段，由客户端地图配置决定。"
+    },
+    {
+      "sc": [30305, 30324, 30330],
+      "path": "syncUpdateDiff.exploration.epMap.lineData",
+      "reason": "支线格布局，由客户端地图配置决定。"
+    },
+    {
+      "sc": [30305],
+      "path": "syncUpdateDiff.exploration.epGrid.evt",
+      "reason": "本地探索格子统一合成为 monster（exploration.py _grid_type_of 无事件表）；官服 evt 格带 eventId/data 是服务端派生的，本地没有事件配置，因此不会出现 evt 格。对应 epGrid.monster 由本地提供。"
+    },
+    {
+      "sc": [30305],
+      "path": "syncUpdateDiff.exploration.epGrid.store",
+      "reason": "同 evt：本地不生成商店格（无货架配置），30361 购买/30363 离开在本地不可达。"
+    },
+    {
+      "sc": [30305, 30324],
+      "path": "syncUpdateDiff.exploration.epGrid.monster.*.redeploy",
+      "reason": "monster 模板来自 data/exploration_base.json 的另一场战斗快照；`redeploy` 是该场怪物专属的可选战术标记（官服自身不同样本也时有时无），不是结构必需字段。"
+    },
+    {
+      "sc": [30362],
+      "path": "syncUpdateDiff",
+      "reason": "商店格在本地不可达：exploration.select() 只合成 monster 格（本地无货架/商店配置），客户端因此永远不会发 30361，30362 是死路径。要补必须先有真实的商店格来源。"
+    },
+    {
+      "sc": [30364],
+      "path": "syncUpdateDiff",
+      "reason": "同 30362：无商店格 → 30363 不可达。"
+    },
+    {
+      "sc": [30402],
+      "path": "syncUpdateDiff",
+      "reason": "事件格在本地不可达：exploration.select() 只合成 monster 格（本地无事件表 evtId/data），客户端因此永远不会发 30401，30402 是死路径。要补必须先有真实的事件格来源。"
+    }
+  ]
+}

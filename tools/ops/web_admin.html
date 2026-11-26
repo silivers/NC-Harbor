@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云图计划 · 离线服务端控制台</title>
+<style>
+:root{
+  --bg:#0f1216; --bg2:#161b22; --panel:#1c232c; --panel2:#222b36;
+  --line:#2b3440; --txt:#e6edf3; --txt2:#9aa7b4; --muted:#6b7785;
+  --brand:#4f7cff; --brand2:#6f9bff; --ok:#3fb950; --warn:#d29922;
+  --err:#f85149; --chip:#263041; --shadow:0 2px 10px rgba(0,0,0,.35);
+}
+:root.light{
+  --bg:#f4f6f9; --bg2:#ffffff; --panel:#ffffff; --panel2:#f0f3f7;
+  --line:#dce3ec; --txt:#1c2530; --txt2:#4a5765; --muted:#8a96a3;
+  --brand:#2f6bff; --brand2:#5a86ff; --ok:#2da44e; --warn:#bf8700;
+  --err:#cf222e; --chip:#e8eef7; --shadow:0 2px 10px rgba(20,40,80,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--bg);color:var(--txt);
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  display:grid;grid-template-columns:200px 1fr 340px;grid-template-rows:48px 1fr;
+  grid-template-areas:"head head head" "nav main side";height:100vh;overflow:hidden;
+}
+header{grid-area:head;display:flex;align-items:center;gap:12px;padding:0 14px;
+  background:var(--bg2);border-bottom:1px solid var(--line)}
+header .logo{font-weight:700;letter-spacing:.5px}
+header .sub{color:var(--muted);font-size:12px}
+header .spacer{flex:1}
+header button,.pillbtn{cursor:pointer;border:1px solid var(--line);background:var(--panel);
+  color:var(--txt);border-radius:8px;padding:5px 10px;font-size:12px}
+header button:hover{background:var(--panel2)}
+nav{grid-area:nav;background:var(--bg2);border-right:1px solid var(--line);overflow:auto;padding:8px}
+.navgrp{margin:10px 0 4px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:0 8px}
+.navitem{padding:7px 10px;border-radius:8px;color:var(--txt2);cursor:pointer;display:flex;
+  align-items:center;gap:8px;font-size:13px}
+.navitem:hover{background:var(--panel)}
+.navitem.active{background:var(--chip);color:var(--txt);font-weight:600}
+main{grid-area:main;overflow:auto;padding:18px}
+#side{grid-area:side;background:var(--bg2);border-left:1px solid var(--line);
+  overflow:auto;padding:10px;display:flex;flex-direction:column}
+section.view{display:none}
+section.view.active{display:block;animation:fade .15s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h1{font-size:18px;margin:0 0 4px}
+h2{font-size:15px;margin:18px 0 8px}
+.desc{color:var(--muted);font-size:12px;margin-bottom:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:12px}
+.grid.c2{grid-template-columns:1fr 1fr}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c4{grid-template-columns:repeat(4,1fr)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--txt);
+  border-radius:8px;padding:7px 12px;font-size:13px}
+.btn:hover{background:var(--panel2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand2)}
+.btn.danger{border-color:var(--err);color:var(--err)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;
+  background:var(--chip);font-size:12px;border:1px solid var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.ok{background:var(--ok)}.dot.err{background:var(--err)}.dot.warn{background:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12px}
+input,select{background:var(--bg);color:var(--txt);border:1px solid var(--line);
+  border-radius:8px;padding:6px 8px;font-size:13px;min-width:120px}
+label.fld{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--txt2)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;
+  overflow:auto;max-height:320px;font-size:12px;white-space:pre-wrap;word-break:break-all}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--panel);border:1px solid var(--line);
+  border-left:3px solid var(--brand);border-radius:8px;padding:10px 14px;box-shadow:var(--shadow);
+  font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;z-index:50;max-width:360px}
+.toast.show{opacity:1;transform:none}
+.toast.ok{border-left-color:var(--ok)}.toast.err{border-left-color:var(--err)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;
+  justify-content:center;z-index:60}
+.modal-bg.show{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;
+  width:min(440px,92vw);box-shadow:var(--shadow)}
+.modal h3{margin:0 0 8px}
+.modal .muted{color:var(--muted);font-size:12px;margin-bottom:12px}
+.traf{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.6}
+.traf .cs{color:var(--brand2)}.traf .sc{color:var(--ok)}
+.traf .err{color:var(--err)}.traf .warn{color:var(--warn)}
+.muted{color:var(--muted)}
+.errtext{color:var(--err)}
+.kpi{font-size:22px;font-weight:700}
+/* 统一验收框架 */
+.vgate{display:inline-block;min-width:30px;text-align:center;padding:2px 5px;border-radius:6px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:12px;cursor:pointer}
+.vgate:hover{border-color:var(--brand)}
+.vgate.on{background:rgba(63,185,80,.16);border-color:var(--ok);color:var(--ok);font-weight:600}
+.vbar{height:6px;background:var(--panel2);border-radius:4px;overflow:hidden;margin-top:6px}
+.vbar>i{display:block;height:100%;background:var(--brand)}
+.vprio{font-size:11px;padding:1px 6px;border-radius:5px;background:var(--chip);color:var(--txt2)}
+.vprio.P0{color:var(--err)}.vprio.P1{color:var(--warn)}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">云图计划</span><span class="sub">离线服务端控制台</span>
+  <span class="spacer"></span>
+  <button id="exportBtn" title="导出当前用户存档为 .ncsave.zip">导出存档</button>
+  <button id="importBtn" title="导入 .ncsave.zip（作为新用户）">导入存档</button>
+  <button id="undoBtn" title="撤销上一次危险操作（还原快照并重启离线栈）" style="display:none">↶ 撤销上次</button>
+  <button id="themeBtn" title="切换主题">🌙</button>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="side">
+  <div class="row" style="justify-content:space-between;margin-bottom:6px">
+    <strong style="font-size:13px">实时日志</strong>
+    <button class="pillbtn" id="trafClear">清空</button>
+  </div>
+  <div class="traf" id="traf">（等待日志…）</div>
+</div>
+
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const API=(p,opt)=>fetch(p,Object.assign({headers:{"Content-Type":"application/json"}},opt))
+  .then(r=>r.json().catch(()=>({error:"bad json"})));
+const GET=p=>API(p);
+const POST=(p,b)=>API(p,{method:"POST",body:JSON.stringify(b||{})});
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const main=document.getElementById("main");
+const nav=document.getElementById("nav");
+const trafBox=document.getElementById("traf");
+
+/* ---------- 主题 ---------- */
+const theme=localStorage.getItem("nc_theme")||"dark";
+function applyTheme(){document.documentElement.className=theme==="light"?"light":"";}
+applyTheme();
+$("#themeBtn").onclick=()=>{localStorage.setItem("nc_theme",theme==="dark"?"light":"dark");
+  location.reload();};
+$("#exportBtn").onclick=globalExport;
+$("#importBtn").onclick=globalImport;
+$("#undoBtn").onclick=doUndo;
+
+/* ---------- toast / modal ---------- */
+let toastT;
+function toast(msg,kind){const t=$("#toast");t.textContent=msg;t.className="toast show "+(kind||"");
+  clearTimeout(toastT);toastT=setTimeout(()=>t.className="toast",2600);}
+function modal(title,bodyHtml,onOk,okText){
+  const m=$("#modal");m.innerHTML="<h3>"+title+"</h3><div class='muted'>"+bodyHtml+"</div><div class='row' style='margin-top:14px;justify-content:flex-end'></div>";
+  const bar=m.querySelector(".row");
+  const cancel=el("button","","取消");cancel.onclick=closeModal;
+  bar.appendChild(cancel);
+  if(onOk){const ok=el("button","primary",okText||"确定");ok.onclick=()=>onOk(closeModal);bar.appendChild(ok);}
+  $("#modalBg").className="modal-bg show";
+}
+function closeModal(){$("#modalBg").className="modal-bg";}
+
+/* ---------- 组件 ---------- */
+function pill(text,state){return "<span class='pill'><span class='dot "+(state||"")+"'></span>"+text+"</span>";}
+function card(title,bodyHtml,ops){const c=el("div","card");
+  if(title){const h=el("div","row");h.style.justifyContent="space-between";
+    h.appendChild(el("strong",null,title));if(ops)h.appendChild(ops);c.appendChild(h);}
+  c.appendChild(el("div",null,bodyHtml));return c;}
+function btn(label,cls,onclick){const b=el("button",cls||"btn",label);if(onclick)b.onclick=onclick;return b;}
+function esc(s){return (s==null?"":String(s)).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+/* ---------- 名称缓存（/api/names，所有页面共用） ---------- */
+const NAMES={hero:{},item:{},fairy:{},gift:{},lang:false};
+GET("/api/names").then(r=>{if(r&&r.hero){NAMES.hero=r.hero||{};NAMES.item=r.item||{};
+  NAMES.fairy=r.fairy||{};NAMES.gift=r.gift||{};NAMES.gift_list=r.gift_list||[];
+  NAMES.lang=!!r.lang_loaded;
+  if(document.querySelector(".view.active"))route();}}).catch(()=>{});
+function nm(kind,id){
+  if(id==null||id==="")return "";
+  const n=(NAMES[kind]||{})[String(id)];
+  return n?esc(n)+" ("+esc(id)+")":esc(id);
+}
+
+/* ---------- 功能操作：抽卡 / 资源 ---------- */
+function featureCS(csCmd, fields, cb){
+  const run=()=>POST("/api/feature",{cs_cmd:csCmd, fields:fields||{}}).then(r=>{
+    if(r.ok)toast("已执行 "+csCmd+(r.summary?("："+r.summary):""),"ok");
+    else toast("失败："+(r.error||"未知"),"err");
+    if(cb)cb(r);
+  });
+  // 危险操作前自动快照，失败不阻断主操作
+  POST("/api/saves/snapshot",{}).then(r=>{ if(r.ok)markDangerous(r.path); return run(); }).catch(()=>run());
+}
+function gachaOp(pool,count,cb){POST("/api/gacha",{pool:pool,count:count}).then(r=>{
+  if(r.ok)toast("抽卡已执行："+(r.summary||""),"ok");else toast("失败："+(r.error||""),"err");
+  if(cb)cb(r);});}
+function resourceOp(items,cb){
+  const run=()=>POST("/api/resource",{items:items}).then(r=>{
+    if(r.ok)toast("资源已发放并推送："+JSON.stringify(r.balances||{}),"ok");
+    else toast("失败："+(r.error||""),"err");
+    if(cb)cb(r);
+  });
+  POST("/api/saves/snapshot",{}).then(r=>{ if(r.ok)markDangerous(r.path); return run(); }).catch(()=>run());
+}
+/* ---------- 危险操作自动快照 / 撤销上次 / 存档导入导出 ---------- */
+let lastSnapshot=null;
+function markDangerous(p){ if(p){ lastSnapshot=p; const u=$("#undoBtn"); if(u)u.style.display=""; } }
+function globalExport(){
+  POST("/api/saves/export",{}).then(r=>{
+    if(r.ok&&r.path){
+      const fn=r.path.split(/[\\/]/).pop();
+      const a=document.createElement("a");
+      a.href="/api/download?file="+encodeURIComponent(fn);
+      a.download=fn;document.body.appendChild(a);a.click();a.remove();
+      toast("已导出并下载："+fn,"ok");
+    } else toast("导出失败","err");
+  }).catch(e=>toast("导出失败："+e,"err"));
+}
+function fileToBase64(file){return new Promise((resolve,reject)=>{
+  const rd=new FileReader();
+  rd.onload=()=>{const buf=new Uint8Array(rd.result);let bin="";
+    for(let i=0;i<buf.length;i++)bin+=String.fromCharCode(buf[i]);
+    try{resolve(btoa(bin));}catch(e){reject(e);}};
+  rd.onerror=()=>reject(new Error("文件读取失败"));
+  rd.readAsArrayBuffer(file);});}
+function globalImport(){
+  modal("导入存档","选择 .ncsave.zip 文件（将作为新用户导入，不影响现有进度）：",()=>{
+    const f=$("#m_file").files[0]; if(!f){toast("请选择文件","err");return;}
+    fileToBase64(f).then(b64=>POST("/api/saves/import",{data_base64:b64}).then(r=>{
+      if(r.ok)toast("已导入新用户","ok"); else toast("导入失败："+(r.detail||""),"err");
+      closeModal();
+    }).catch(e=>{toast("导入失败："+e,"err");closeModal();}))
+    .catch(e=>{toast("读取失败："+e,"err");closeModal();});
+  },"导入");
+  $("#modal").querySelector(".muted").insertAdjacentHTML("beforeend","<br><input id='m_file' type='file' accept='.zip'>");
+}
+function doUndo(){
+  if(!lastSnapshot){toast("没有可撤销的快照","err");return;}
+  const snap=lastSnapshot;
+  modal("撤销上次操作","将把当前用户进度还原到上一次危险操作前的快照，并重启离线栈以加载旧进度。",()=>{
+    POST("/api/saves/restore",{path:snap}).then(r=>{
+      if(r.ok){ lastSnapshot=null; const u=$("#undoBtn"); if(u)u.style.display="none";
+        toast("已还原，正在重启离线栈…","ok");
+        POST("/api/serve/restart",{}).catch(()=>{});
+      } else toast("还原失败","err");
+      closeModal();
+    }).catch(e=>{toast("还原失败："+e,"err");closeModal();});
+  },"立即还原");
+}
+
+/* ---------- 实时日志（右侧栏） ----------
+  增量拉取：首次 tail 一次做种子，之后只拉 since 之后的新记录。
+  旧版每 2.5s 把「最近 40 条」整体重新追加一遍 —— 这正是日志面板
+  无限循环刷同一条目的根因，已废。 */
+let trafTail=[];
+let trafLastT=0;
+let trafSeeded=false;
+function trafFmt(rec){
+  const d=new Date(rec.t*1000);
+  const ts="["+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+":"+String(d.getSeconds()).padStart(2,"0")+"] ";
+  const f=rec.fields||{};
+  if(rec.source==="tcp"){
+    const dirUp=/^CS|请求|上行/.test(rec.msg||"")||f.dir==="up";
+    return ts+"<span class='"+(dirUp?"cs":"sc")+"'>"+esc(rec.msg)+
+      (f.cmd?" "+esc(f.cmd):"")+(f.name?" "+esc(f.name):"")+
+      (f.seq?" seq"+esc(f.seq):"")+(f.bytes?" "+esc(f.bytes)+"B":"")+"</span>";
+  }
+  const cls=rec.level==="error"?"err":(rec.level==="warn"?"warn":"muted");
+  const extra=Object.keys(f).slice(0,4)
+    .map(k=>k+"="+String(f[k]).slice(0,48)).join(" ");
+  return ts+"<span class='"+cls+"'>"+esc(rec.level||"")+" "+esc(rec.msg||"")+
+    (extra?" · "+esc(extra):"")+"</span>";
+}
+function pushTraf(rec){
+  if(!rec||!rec.t)return;
+  trafLastT=Math.max(trafLastT,rec.t);
+  trafTail.push(trafFmt(rec));if(trafTail.length>250)trafTail.shift();
+  trafBox.innerHTML=trafTail.join("<br>");trafBox.scrollTop=trafBox.scrollHeight;
+}
+$("#trafClear").onclick=()=>{trafTail=[];trafBox.innerHTML="（已清空）";};
+function pollTraf(){
+  GET("/api/logs?limit="+(trafSeeded?60:120)+"&since="+trafLastT).then(r=>{
+    (r.logs||[]).forEach(rec=>{pushTraf(rec);trafSeeded=true;});
+  }).catch(()=>{});
+}
+setInterval(pollTraf,2500);pollTraf();
+
+/* ---------- 各页面 ---------- */
+const SECTIONS=[
+  {id:"overview",group:"运营",title:"总览",render:renderOverview},
+  {id:"users",group:"运营",title:"用户",render:renderUsers},
+  {id:"server",group:"运营",title:"本地服",render:renderServer},
+  {id:"logs",group:"运营",title:"日志与自检",render:renderLogs},
+  {id:"verify",group:"运营",title:"统一验收",render:renderVerify},
+  {id:"roster",group:"功能",title:"角色花名册",render:renderRoster},
+  {id:"resource",group:"功能",title:"资源直改",render:renderResource},
+  {id:"fairy",group:"功能",title:"圣灵",render:renderFairy},
+  {id:"gift",group:"功能",title:"礼包与月卡",render:renderGift},
+  {id:"cultivate",group:"功能",title:"养成",render:renderCultivate},
+  {id:"battle",group:"功能",title:"战斗与玩法",render:renderBattle},
+  {id:"activity",group:"功能",title:"活动",render:renderActivity},
+  {id:"unlock",group:"功能",title:"显示解锁",render:renderUnlock},
+  {id:"quickstart",group:"功能",title:"快速开局",render:renderQuickstart},
+];
+/* 角色花名册（只读） */
+function renderRoster(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"角色花名册"));
+  v.appendChild(el("div","desc","当前档位持有的妖精与背包物品（只读）。"));
+  const c=el("div","card");c.id="rosterCard";c.appendChild(el("div","muted","加载中…"));v.appendChild(c);
+  main.appendChild(v);
+  GET("/api/roster").then(r=>{const c=$("#rosterCard");if(!c)return;
+    let h="<h2 style='margin-top:0'>妖精 ("+(r.fairies||[]).length+")</h2><table><thead><tr><th>UID</th><th>名称</th><th>等级</th><th>位阶</th><th>类型</th></tr></thead><tbody>";
+    (r.fairies||[]).forEach(f=>{h+="<tr><td class='muted'>"+esc(f.uid)+"</td><td>"+(f.name?esc(f.name):"—")+"</td><td>"+f.level+"</td><td>"+f.rank+"</td><td>"+nm("fairy",f.dataId)+"</td></tr>";});
+    h+="</tbody></table>";
+    h+="<h2>背包物品 ("+Object.keys(r.items||{}).length+")</h2><div class='grid c4'>";
+    Object.keys(r.items||{}).forEach(k=>{h+="<div class='pill'>"+nm("item",k)+" × "+(r.items[k])+"</div>";});
+    h+="</div>";
+    c.innerHTML=h;}).catch(e=>{$("#rosterCard").innerHTML="<span class='errtext'>加载失败："+e+"</span>";});
+}
+
+/* 资源直改（god-mode） */
+function renderResource(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"资源直改"));
+  v.appendChild(el("div","desc","直接给当前档位发放物品/货币（god-mode），实时背包并立即推送客户端刷新。"));
+  const bar=el("div","row");
+  const idIn=el("input");idIn.placeholder="物品ID";idIn.style.minWidth="100px";
+  const numIn=el("input");numIn.type="number";numIn.value="1";numIn.style.minWidth="90px";
+  bar.appendChild(el("span","muted","物品ID"));bar.appendChild(idIn);
+  bar.appendChild(el("span","muted","数量"));bar.appendChild(numIn);
+  bar.appendChild(btn("+发放","primary",()=>{const id=parseInt(idIn.value);const n=parseInt(numIn.value)||1;
+    if(!id){toast("请输入物品ID","err");return;}resourceOp({[id]:n},loadResource);}));
+  const ctrl=el("div","card");ctrl.appendChild(bar);
+  const c=el("div","card");c.id="resCard";c.appendChild(el("div","muted","加载中…"));
+  v.appendChild(ctrl);v.appendChild(c);main.appendChild(v);
+  function loadResource(){GET("/api/resource").then(r=>{const c=$("#resCard");if(!c)return;
+    if(!r.exists){c.innerHTML="<span class='muted'>无背包数据</span>";return;}
+    let h="<h2 style='margin-top:0'>货币</h2><div class='grid c4'>";
+    Object.keys(r.currency||{}).forEach(k=>h+="<div class='pill'>"+nm("item",k)+" : "+(r.currency[k])+"</div>");
+    h+="</div><h2>背包</h2><div class='grid c4'>";
+    Object.keys(r.backpack||{}).forEach(k=>{const it=r.backpack[k];const n=it&&it.count!=null?it.count:it;h+="<div class='pill'>"+nm("item",k)+" × "+n+"</div>";});
+    h+="</div>";c.innerHTML=h;
+    if(!NAMES.lang)c.insertAdjacentHTML("beforeend","<div class='muted' style='margin-top:8px'>提示：中文语言表未接入（server/data/lang_zh.json 缺失），物品暂以 ID 显示。模拟器恢复后运行 tools/build/extract_lang_zh.py 一键补全。</div>");});}
+  loadResource();
+}
+
+/* 圣灵：改名/升级/进阶 */
+function renderFairy(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"圣灵"));
+  v.appendChild(el("div","desc","圣灵改名 / 升级 / 进阶。操作即时回显并推送客户端。"));
+  const c=el("div","card");
+  const uidIn=el("input");uidIn.placeholder="妖精UID";uidIn.style.minWidth="110px";
+  const nameIn=el("input");nameIn.placeholder="新名称(改名用)";nameIn.style.minWidth="120px";
+  const dogIn=el("input");dogIn.type="number";dogIn.placeholder="材料UID(进阶消耗)";dogIn.style.minWidth="90px";
+  const r=el("div","row");
+  r.appendChild(el("span","muted","UID"));r.appendChild(uidIn);
+  r.appendChild(el("span","muted","名称"));r.appendChild(nameIn);
+  r.appendChild(el("span","muted","材料UID"));r.appendChild(dogIn);
+  r.appendChild(btn("改名(29011)","primary",()=>{const u=parseInt(uidIn.value);if(!u){toast("请输入UID","err");return;}featureCS(29011,{uid:u,name:nameIn.value||""},loadFairy);}));
+  r.appendChild(btn("升级+1(29002)","",()=>{const u=parseInt(uidIn.value);if(!u){toast("请输入UID","err");return;}featureCS(29002,{uid:u},loadFairy);}));
+  r.appendChild(btn("进阶(29004)","",()=>{const u=parseInt(uidIn.value);if(!u){toast("请输入UID","err");return;}featureCS(29004,{uid:u,dogUid:parseInt(dogIn.value)||0},loadFairy);}));
+  c.appendChild(r);
+  c.appendChild(el("div","muted","注：进阶会消耗「材料UID」对应的圣灵；留空则只给主体进阶。"));
+  const list=el("div");list.id="fairyList";list.style.marginTop="12px";list.innerHTML="<span class='muted'>加载中…</span>";c.appendChild(list);
+  v.appendChild(c);main.appendChild(v);
+  function loadFairy(){GET("/api/roster").then(r=>{const L=$("#fairyList");if(!L)return;
+    let h="<table><thead><tr><th>UID</th><th>名称</th><th>等级</th><th>位阶</th></tr></thead><tbody>";
+    (r.fairies||[]).forEach(f=>{h+="<tr><td class='muted'>"+esc(f.uid)+"</td><td>"+(f.name?esc(f.name):"—")+"</td><td>"+f.level+"</td><td>"+f.rank+"</td></tr>";});
+    h+="</tbody></table>";L.innerHTML=h;});}
+  loadFairy();
+}
+
+/* 礼包与月卡 */
+function renderGift(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"礼包与月卡"));
+  v.appendChild(el("div","desc","按 giftId 发放礼包实际内容（支付 4.0）；月卡每日奖励按天补发。"));
+  const c=el("div","card");
+  const gidSel=el("select");gidSel.style.minWidth="220px";
+  gidSel.innerHTML="<option value=''>— 选择礼包 —</option>"+(NAMES.gift_list||[])
+    .map(g=>"<option value='"+g.giftId+"'>"+(g.name?esc(g.name):"礼包 #"+g.giftId)+"</option>").join("");
+  const gidIn=el("input");gidIn.placeholder="giftId";gidIn.style.minWidth="110px";
+  gidSel.onchange=()=>{if(gidSel.value)gidIn.value=gidSel.value;};
+  const r=el("div","row");
+  r.appendChild(el("span","muted","礼包"));r.appendChild(gidSel);
+  r.appendChild(el("span","muted","giftId"));r.appendChild(gidIn);
+  r.appendChild(btn("发放礼包(34500)","primary",()=>{const g=parseInt(gidIn.value);if(!g){toast("请输入giftId","err");return;}featureCS(34500,{giftId:g});}));
+  r.appendChild(btn("月卡每日补发(33504)","",()=>featureCS(33504,{})));
+  c.appendChild(r);
+  c.appendChild(el("div","muted","提示：RMB 礼包由客户端支付回调(10103)二次发奖；道具礼包当场发奖。"));
+  v.appendChild(c);main.appendChild(v);
+}
+
+/* 养成 */
+function renderCultivate(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"养成"));
+  v.appendChild(el("div","desc","人形养成：直升、加经验、碎片合成、编队命名、天赋详情。"));
+  const c=el("div","card");const r=el("div","row");
+  const hidSel=el("select");hidSel.style.minWidth="170px";
+  hidSel.innerHTML="<option value=''>— 选择人形 —</option>"+Object.keys(NAMES.hero)
+    .sort((a,b)=>a-b).map(h=>"<option value='"+h+"'>"+nm("hero",h)+"</option>").join("");
+  const hidIn=el("input");hidIn.placeholder="heroId";hidIn.style.minWidth="90px";
+  hidSel.onchange=()=>{if(hidSel.value)hidIn.value=hidSel.value;};
+  const itemIn=el("input");itemIn.placeholder="itemId(直升/碎片)";itemIn.setAttribute("list","itemList");itemIn.style.minWidth="120px";
+  const dl=el("datalist");dl.id="itemList";
+  dl.innerHTML=Object.keys(NAMES.item).map(i=>"<option value='"+i+"'>"+esc(NAMES.item[i])+"</option>").join("");
+  r.appendChild(el("span","muted","人形"));r.appendChild(hidSel);r.appendChild(hidIn);
+  r.appendChild(el("span","muted","itemId"));r.appendChild(itemIn);r.appendChild(dl);
+  r.appendChild(btn("直升(30025)","primary",()=>{const h=parseInt(hidIn.value);if(!h){toast("请输入heroId","err");return;}featureCS(30025,{heroId:h,itemId:parseInt(itemIn.value)||0});}));
+  r.appendChild(btn("加经验(30031)","",()=>{const h=parseInt(hidIn.value);if(!h){toast("请输入heroId","err");return;}const it={};const i=parseInt(itemIn.value);if(i)it[i]=1;featureCS(30031,{hero:h,items:it});}));
+  r.appendChild(btn("碎片合成(30040)","",()=>{const i=parseInt(itemIn.value);if(!i){toast("请输入碎片itemId","err");return;}featureCS(30040,{itemId:i});}));
+  r.appendChild(btn("编队命名(30042)","",()=>{const h=parseInt(hidIn.value);if(!h){toast("请输入heroId","err");return;}featureCS(30042,{id:h,name:"自定义"});}));
+  r.appendChild(btn("天赋详情(34529)","",()=>featureCS(34529,{})));
+  c.appendChild(r);
+  v.appendChild(c);main.appendChild(v);
+}
+
+/* 战斗与玩法：抽卡 */
+function renderBattle(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"战斗与玩法"));
+  v.appendChild(el("div","desc","抽卡（单抽/十连）走本地演算，结果即时下发。"));
+  const c=el("div","card");
+  const poolIn=el("input");poolIn.placeholder="卡池ID(默认1)";poolIn.value="1";poolIn.style.minWidth="120px";
+  const r=el("div","row");
+  r.appendChild(el("span","muted","卡池"));r.appendChild(poolIn);
+  r.appendChild(btn("单抽(30051)","primary",()=>gachaOp(parseInt(poolIn.value)||1,1)));
+  r.appendChild(btn("十连(30053)","",()=>gachaOp(parseInt(poolIn.value)||1,10)));
+  c.appendChild(r);c.appendChild(el("div","muted","抽卡为离线本地演算（非官服数值）。"));
+  v.appendChild(c);main.appendChild(v);
+}
+
+/* 活动 */
+function renderActivity(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"活动"));
+  v.appendChild(el("div","desc","注入活动进度（CS_ACTIVITY_SingleConcreteInfo 33744 + 活动ID）；战令单显选择。"));
+  const c=el("div","card");
+  const aidIn=el("input");aidIn.placeholder="活动ID";aidIn.style.minWidth="120px";
+  const r=el("div","row");
+  r.appendChild(el("span","muted","活动ID"));r.appendChild(aidIn);
+  r.appendChild(btn("注入活动(33744)","primary",()=>{const a=parseInt(aidIn.value);if(!a){toast("请输入活动ID","err");return;}featureCS(33744,{activityId:a});}));
+  c.appendChild(r);c.appendChild(el("div","muted","离线按 proto + 官服 33742 全量形状推导（server/activity_single.py）。"));
+  v.appendChild(c);
+  /* 战令单显：0=全量；>0=只显示该 id，任务/进度/奖励随之同步切换 */
+  const bp=el("div","card");
+  bp.appendChild(el("h2",null,"战令单显（只显示一个）"));
+  const bpCur=el("div","muted","当前：读取中…");bp.appendChild(bpCur);
+  const bpSel=el("select");bpSel.style.minWidth="240px";
+  [[0,"全量（默认，显示所有战令）"],[64,"64 · 麦戈拉通行栈LV2（可买高级/有周经验，推荐）"],
+   [24,"24 · 麦戈拉通行栈（常驻免费）"]].forEach(([id,label])=>{
+    const o=document.createElement("option");o.value=id;o.textContent=label;bpSel.appendChild(o);});
+  const bpIn=el("input");bpIn.type="number";bpIn.placeholder="或输入战令ID";bpIn.style.minWidth="120px";
+  const rb=el("div","row");
+  rb.appendChild(el("span","muted","显示"));rb.appendChild(bpSel);
+  rb.appendChild(el("span","muted","自定义"));rb.appendChild(bpIn);
+  rb.appendChild(btn("应用并重启","primary",()=>{
+    const raw=bpIn.value.trim();const id=raw?parseInt(raw):parseInt(bpSel.value);
+    if(!isFinite(id)||id<0){toast("战令ID无效","err");return;}
+    POST("/api/config",{"unlock.battlepass_active_id":id}).then(x=>{
+      if(!x.ok){toast("保存失败","err");return;}
+      toast("已设为 "+(id===0?"全量":id)+"，重启离线服务后进游戏生效（重登）","ok");
+      POST("/api/restart",{}).then(()=>loadBpCur());});}));
+  bp.appendChild(rb);
+  bp.appendChild(el("div","muted","切换后游戏内「活动 > 通行栈」只显示一个战令；任务/等级/经验/购买/领奖/进度回灌均随该 id 切换。0=恢复显示全部（旧行为）。仅接受「主战令」（condition=2 战斗通行栈，如 64/24）——选成就栈(2)/主题栈(102)等无法从「标准行动」进入，服务端会自动回落全量。"));
+  v.appendChild(bp);
+  function loadBpCur(){GET("/api/config").then(x=>{
+    const id=((x.unlock||{}).battlepass_active_id)||0;
+    bpCur.textContent="当前："+(id===0?"全量（显示所有战令）":"仅显示战令 id="+id);
+    bpSel.value=String(id);});}
+  loadBpCur();
+  main.appendChild(v);
+}
+
+/* 显示解锁 */
+function renderUnlock(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"显示解锁"));
+  v.appendChild(el("div","desc","切换全解锁分类（英雄/皮肤/剧情/功能/章节）。下次重登生效。"));
+  const c=el("div","card");const r=el("div","row");
+  r.appendChild(btn("全解锁(全部开)","primary",()=>{
+    POST("/api/config",{"unlock.all_heroes":true,"unlock.all_skins":true,"unlock.all_story":true,"unlock.all_functions":true,"unlock.all_chapters":true,"unlock.inject":true}).then(r=>toast(r.ok?"已全解锁（重登生效）":"失败","ok"));}));
+  r.appendChild(btn("重置为纯净","",()=>{
+    POST("/api/config",{"unlock.all_heroes":false,"unlock.all_skins":false,"unlock.all_story":false,"unlock.all_functions":false,"unlock.all_chapters":false,"unlock.inject":false}).then(r=>toast(r.ok?"已重置（重登生效）":"失败","ok"));}));
+  c.appendChild(r);c.appendChild(el("div","muted","解锁分类旋钮（unlock.*）由本页统一承载，重登生效。"));
+  v.appendChild(c);main.appendChild(v);
+}
+
+/* 快速开局：作用于当前账号，不新建账号（2026-11-25 用户视角重构） */
+function renderQuickstart(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"快速开局"));
+  v.appendChild(el("div","desc","把当前账号做成满级爽玩档（93 角色 70 级 5 星 + 主货币拉满）。不新建账号、不碰全局配置，只写进当前账号存档，下次重登生效。"));
+  const c=el("div","card");const r=el("div","row");
+  r.appendChild(btn("当前账号全解锁","primary",()=>{
+    POST("/api/quickstart",{}).then(r=>{
+      if(r.ok){toast("当前账号已全解锁（"+(r.account_id||"")+"）","ok");if(r.note)toast(r.note,"ok");}
+      else toast("失败："+(r.error||""),"err");});}));
+  c.appendChild(r);v.appendChild(c);main.appendChild(v);
+}
+
+/* ---------- 总览（纯状态，操作归「本地服」页） ---------- */
+const MODE_LABEL={offline:"离线",official:"官服",official_dns_broken:"官服(DNS待修)",
+  inconsistent:"状态不一致",unknown:"未知"};
+function renderOverview(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"总览"));
+  v.appendChild(el("div","desc","三服 / 客户端 / 补丁 / 网络模式一览。启动、切换等操作在「本地服」页。"));
+  const g=el("div","grid c4");
+  g.appendChild(card("三服状态",`<div id="ovServe" class="muted">加载中…</div>`));
+  g.appendChild(card("客户端连接",`<div id="ovConn" class="muted">加载中…</div>`));
+  g.appendChild(card("Lua 补丁",`<div id="ovPatch" class="muted">加载中…</div>`));
+  const netCard=card("网络模式",`<div id="ovNet" class="muted">加载中…</div>`);
+  g.appendChild(netCard);
+  v.appendChild(g);
+  main.appendChild(v);
+  loadOverview();
+}
+function loadOverview(){
+  // 三服状态：以 /api/ops/link 的 services 为准（真实端口监听探测）。
+  // 旧版读 /api/status 里不存在的 r.servers 字段 → 三服恒显「离线」。
+  GET("/api/ops/link").then(r=>{
+    const box=$("#ovServe");if(!box)return;
+    if(!r.ok||!r.services){box.innerHTML="<span class='muted'>探测失败（adb 未连？）</span>";return;}
+    let h="";(r.services||[]).forEach(s=>{
+      h+=pill(s.name+(s.listening?" 在线":" 离线"),s.listening?"ok":"err")+" ";});
+    box.innerHTML=h||"<span class='muted'>无数据</span>";
+  }).catch(()=>{const b=$("#ovServe");if(b)b.innerHTML=pill("探测失败","err");});
+  GET("/api/connection").then(r=>{
+    const box=$("#ovConn");if(!box)return;
+    if(r.online)box.innerHTML=pill("已连接 · "+(r.active_id||"?"),"ok")+
+      (r.in_sync?"":" <span class='muted'>(客户端需重登以加载最新档位)</span>");
+    else box.innerHTML=pill("未连接","err")+" <span class='muted'>"+esc(r.error||"")+"</span>";
+  }).catch(()=>{const b=$("#ovConn");if(b)b.innerHTML=pill("查询失败","err");});
+  GET("/api/patches").then(r=>{
+    const box=$("#ovPatch");if(!box)return;
+    let h="";(r.patches||[]).forEach(p=>{h+=pill(p.name,(p.applied===true?"ok":p.applied===false?"err":""))+" ";});
+    box.innerHTML=h||"<span class='muted'>无数据</span>";
+  });
+  GET("/api/net/switch").then(r=>{
+    const box=$("#ovNet");if(!box)return;
+    const m=MODE_LABEL[r.mode]||r.mode||"未知";
+    box.innerHTML=pill("当前："+m,r.mode==="offline"?"ok":(r.mode==="official"?"ok":"warn"))+
+      " <div class='muted' style='margin-top:6px'>切换请到「本地服」页</div>";
+  }).catch(()=>{const b=$("#ovNet");if(b)b.innerHTML=pill("未知","warn");});
+}
+
+/* ---------- 本地服（离线栈启停 + 网络切换 + 显示注入，收纳在一起） ---------- */
+function renderServer(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"本地服"));
+  v.appendChild(el("div","desc","离线栈启停、网络切换（离线 ↔ 官服）与显示层注入，统一入口。"));
+
+  // -- 离线栈控制 --
+  const ctl=card("离线栈（DNS + 网关 + stub）",`
+    <div class="row">
+      <button class="btn primary" id="svStart">启动</button>
+      <button class="btn danger"  id="svStop">停止</button>
+      <button class="btn" id="svRestart">重启</button>
+      <button class="btn" id="svPatch">重打 Lua 补丁</button>
+    </div>
+    <pre id="svOut" style="margin-top:10px;display:none"></pre>`);
+  v.appendChild(ctl);
+
+  // -- 网络切换 --
+  const net=card("网络切换（离线 ↔ 官服）",`
+    <div class="row">
+      <button class="btn primary" id="netToggle">🔄 一键切换</button>
+      <button class="btn" id="netOffline">切到离线</button>
+      <button class="btn" id="netOfficial">切到官服</button>
+      <button class="btn" id="netRefresh">刷新状态</button>
+    </div>
+    <div id="netBox" style="margin-top:10px"><span class="muted">加载中…</span></div>
+    <div class="muted" style="margin-top:6px">切换全程约 20s~2min（含冷启动与补丁）；切官服后 SDK 登录需本人操作。切换期间请勿关闭本页。</div>`);
+  v.appendChild(net);
+
+  // -- 显示注入 --
+  const inj=card("显示注入（frida）",`
+    <div class="row">
+      <button class="btn primary" id="injWait">注入（等游戏启动）</button>
+      <button class="btn" id="injNow">立即注入</button>
+    </div>
+    <div class="muted" style="margin-top:8px">进程级注入解锁显示层；游戏重启后需重新注入。结果见右侧实时日志。</div>`);
+  v.appendChild(inj);
+
+  main.appendChild(v);
+  $("#svStart").onclick=()=>serveAct("start");
+  $("#svStop").onclick=()=>serveAct("stop");
+  $("#svRestart").onclick=()=>serveAct("restart");
+  $("#svPatch").onclick=()=>patchReapply();
+  $("#netToggle").onclick=()=>netSwitch("toggle");
+  $("#netOffline").onclick=()=>netSwitch("offline");
+  $("#netOfficial").onclick=()=>netSwitch("official");
+  $("#netRefresh").onclick=()=>netStatus();
+  $("#injWait").onclick=()=>inject(1);
+  $("#injNow").onclick=()=>inject(0);
+  netStatus();
+}
+function serveAct(a){const ep="/api/serve/"+a;
+  toast("正在"+({start:"启动",stop:"停止",restart:"重启"})[a]+"离线栈…");
+  POST(ep,{}).then(r=>{
+    const out=$("#svOut");
+    if(out){out.style.display="";out.textContent=(r.output||r.error||"(无输出)").trim();}
+    if(r&&r.ok)toast((({start:"已启动",stop:"已停止",restart:"已重启"})[a])+"离线栈","ok");
+    else toast("失败："+(r&&r.error?r.error:"离线栈未响应"),"err");
+  }).catch(e=>toast("失败:"+e,"err"));}
+function patchReapply(){toast("正在重打 4 个 Lua 补丁（约 1~3 分钟）…");
+  POST("/api/patches/reapply",{}).then(r=>{
+    const out=$("#svOut");
+    if(out){out.style.display="";out.textContent=(r.output||r.error||"(无输出)").trim();}
+    toast(r.ok?"补丁重打完成":"补丁重打失败",r.ok?"ok":"err");}).catch(e=>toast("失败:"+e,"err"));}
+const TARGET_LABEL={toggle:"一键切换",offline:"离线",official:"官服"};
+function netSwitch(target){
+  modal("切换网络",
+    target==="official"?"切到官服会断开离线链路并冷启动游戏，SDK 登录需本人操作。确定？":
+    target==="offline"?"切到离线会重启三服、重配设备转发，并冷启动游戏 + 自动打补丁。确定？":
+    "按设备当前模式自动选择方向（离线 ↔ 官服），全程自动收敛。确定？",
+    ()=>{
+      toast("切换任务已提交，后台执行中…");
+      // 后端参数名是 target（旧版前端发 mode，被后端忽略后永远走 toggle）。
+      // 切换是异步任务：POST 立即返回，进度轮询 /api/net/switch/job。
+      POST("/api/net/switch",{target:target}).then(r=>{
+        if(!r.ok){toast("切换失败："+(r.detail||r.error||""),"err");netStatus();return;}
+        if(!r.async){toast("已切换："+(r.detail||""),"ok");netStatus();return;}
+        _pollSwitchJob(0);
+      }).catch(e=>{toast("切换失败:"+e,"err");netStatus();});
+    },"切换");
+}
+function _pollSwitchJob(n){
+  GET("/api/net/switch/job").then(j=>{
+    if(j.running){
+      const box=$("#netBox");
+      if(box)box.innerHTML="<div class='muted'>⚙ 切换任务执行中（"+esc(TARGET_LABEL[j.target]||j.target||"")+
+        "，已 "+(j.elapsed||0)+"s）… 冷启游戏与补丁约 1~4 分钟，可离开本页</div>";
+      if(n<150)setTimeout(()=>_pollSwitchJob(n+1),3000);
+      else netStatus();
+      return;
+    }
+    const r=j.result||{};
+    toast(r.ok?"已切换："+(r.detail||TARGET_LABEL[j.target]||"")
+              :"切换失败："+(r.detail||"（无返回）"),r.ok?"ok":"err");
+    netStatus();
+  }).catch(()=>netStatus());
+}
+function netStatus(){GET("/api/net/switch").then(r=>{
+  const box=$("#netBox");if(!box)return;
+  if(!r||!r.mode){box.innerHTML="<span class='errtext'>探测失败："+esc((r&&r.detail)||"adb 未连接？")+"</span>";return;}
+  const m=MODE_LABEL[r.mode]||r.mode;
+  const state=(r.mode==="offline")?"ok":(r.mode==="official")?"ok":"warn";
+  let h=pill("当前模式："+m,state);
+  (r.reasons||[]).forEach(x=>h+="<div class='muted' style='margin-top:6px'>· "+esc(x)+"</div>");
+  if(r.services&&!r.services_up)h+="<div class='errtext' style='margin-top:6px'>三服未全部在线（启动/重启见上方「离线栈」）</div>";
+  (r.next_actions||[]).slice(0,4).forEach(x=>h+="<div class='muted' style='margin-top:4px'>→ "+esc(x)+"</div>");
+  box.innerHTML=h;
+}).catch(e=>{const box=$("#netBox");if(box)box.innerHTML="<span class='errtext'>探测失败："+e+"</span>";});}
+
+/* 显示注入 */
+function inject(wait){toast(wait?"等待游戏进程后注入…请启动游戏":"立即注入中…");
+  POST("/api/inject",{wait_game:wait}).then(r=>{
+    toast(r.ok?"已触发注入，结果见右侧实时日志":"触发失败",r.ok?"ok":"err");});}
+
+/* ---------- 用户（多用户独立进度，无密码） ---------- */
+function renderUsers(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"用户"));
+  v.appendChild(el("div","desc","多用户本地档位：每个用户一份独立离线进度，切换即换目录，无密码、无登录。"));
+  const bar=el("div","row");
+  // 2026-11-25 用户视角重构：建号只留一个入口，固定建真·新号开局。
+  // 角色数量/资源等在「功能」页调整，建号阶段不再选模板。
+  bar.appendChild(btn("新建用户（真·新号开局）","primary",userCreate));
+  bar.appendChild(btn("快照当前","",()=>userSnap()));
+  bar.appendChild(btn("导入 .ncsave.zip","",userImport));
+  v.appendChild(bar);
+  const c=el("div","card");c.id="userCard";c.appendChild(el("div","muted","加载中…"));
+  v.appendChild(c);main.appendChild(v);loadUsers();
+}
+function loadUsers(){
+  GET("/api/saves").then(r=>{
+    const c=$("#userCard");if(!c)return;let h="<table><thead><tr><th>★</th><th>名称</th><th>ID</th><th>角色</th><th>皮肤</th><th>最后游玩</th><th>操作</th></tr></thead><tbody>";
+    (r.profiles||[]).forEach(p=>{
+      h+="<tr><td>"+(p.active?"★":"")+"</td><td>"+esc(p.name||p.id)+"</td><td class='muted'>"+esc(p.id)+"</td><td>"+(p.heroes||0)+"</td><td>"+(p.skins||0)+"</td><td class='muted'>"+esc(p.last_played||"—")+"</td><td class='row'>";
+      h+="<button class='btn' data-sw='"+p.id+"'>切换</button> ";
+      h+="<button class='btn' data-rn='"+p.id+"'>改名</button> ";
+      h+="<button class='btn danger' data-del='"+p.id+"'>删除</button> ";
+      h+="<button class='btn' data-exp='"+p.id+"'>导出</button></td></tr>";});
+    h+="</tbody></table>";
+    c.innerHTML=h;
+    c.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>userSwitch(b.dataset.sw));
+    c.querySelectorAll("[data-rn]").forEach(b=>b.onclick=()=>userRename(b.dataset.rn));
+    c.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>userDelete(b.dataset.del));
+    c.querySelectorAll("[data-exp]").forEach(b=>b.onclick=()=>userExport(b.dataset.exp));
+  });
+}
+function userCreate(){
+  // 2026-11-25 用户视角重构：取消模板选择，固定建真·新号开局。
+  // 账号建好后在「功能」页调整角色数量/资源，建号阶段只需填名字。
+  const body="<div style='color:var(--color-text-primary)'>"
+    +"显示名称 <input id='m_in' placeholder='名称（可留空）' style='width:180px'><br>"
+    +"<div class='muted' style='margin-top:6px'>固定建真·新号开局（按官服全新账号抓包真值：3 角色 / 29 功能 / 42 背包 / 370 已接任务）。</div></div>";
+  modal("新建用户（真·新号开局）",body,close=>{
+    const name=($("#m_in").value||"").trim();
+    POST("/api/saves/create",{name:name}).then(r=>{
+      if(!r.ok){toast("创建失败："+(r.error||""),"err");return;}
+      toast("已创建真·新号（"+(r.profile&&r.profile.id||"")+"）","ok");loadUsers();close();
+    }).catch(e=>toast("创建失败："+e,"err"));
+  },"创建");
+}
+function userSwitch(id){POST("/api/saves/switch",{id}).then(r=>{toast(r.ok?"已切换":"切换失败:"+(r.detail||""),"ok");loadUsers();});}
+function userRename(id){modal("改名",id,()=>{const nm=$("#m_in").value;
+  POST("/api/saves/rename",{id, name:nm}).then(()=>{toast("已改名","ok");loadUsers();closeModal();});},"改名");
+  $("#modal").querySelector(".muted").insertAdjacentHTML("beforeend","<br><input id='m_in' placeholder='新名称'>");}
+function userDelete(id){modal("删除用户","确定删除 "+id+"？此操作不可撤销。",()=>{
+  POST("/api/saves/delete",{id}).then(r=>{toast(r.ok?"已删除":"删除失败","ok");loadUsers();closeModal();});},"删除","danger");}
+function userSnap(){POST("/api/saves/snapshot",{}).then(r=>{toast(r.ok?"已快照":"失败","ok");});}
+function userExport(id){POST("/api/saves/export",{id}).then(r=>{
+  if(r.ok&&r.path){const fn=r.path.split(/[\\/]/).pop();
+    const a=document.createElement("a");a.href="/api/download?file="+encodeURIComponent(fn);
+    a.download=fn;document.body.appendChild(a);a.click();a.remove();
+    toast("已导出并下载："+fn,"ok");
+  } else toast("导出失败","err");});}
+function userImport(){modal("导入存档","选择 .ncsave.zip 文件：",()=>{
+  const f=$("#m_file").files[0];if(!f){toast("请选择文件","err");return;}
+  fileToBase64(f).then(b64=>POST("/api/saves/import",{data_base64:b64}).then(()=>{
+    toast("已导入","ok");loadUsers();closeModal();
+  }).catch(e=>{toast("导入失败："+e,"err");closeModal();}))
+  .catch(e=>{toast("读取失败："+e,"err");closeModal();});
+  },"导入");
+  $("#modal").querySelector(".muted").insertAdjacentHTML("beforeend","<br><input id='m_file' type='file' accept='.zip'>");}
+
+/* 日志与自检 */
+function renderLogs(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"日志与自检"));
+  v.appendChild(el("div","desc","统一事件日志（文件为真相源）；按来源过滤。"));
+  const bar=el("div","row");
+  const sel=el("select");
+  sel.innerHTML="<option value=''>全部来源</option><option value='tcp'>协议(tcp)</option><option value='web'>面板(web)</option><option value='system'>系统(system)</option>";
+  sel.onchange=()=>{logSource=sel.value;loadLogs();};
+  bar.appendChild(el("label","fld","来源"));bar.appendChild(sel);
+  bar.appendChild(btn("刷新","",loadLogs));
+  v.appendChild(bar);
+  const c=el("div","card");c.appendChild(el("pre",null,"<span class='muted'>加载中…</span>"));c.id="logPre";
+  v.appendChild(c);main.appendChild(v);loadLogs();
+}
+let logSource="";
+function loadLogs(){GET("/api/logs?limit=200"+(logSource?"&source="+logSource:"")).then(r=>{
+  const p=$("#logPre");if(!p)return;let h="";(r.logs||[]).forEach(x=>{
+    const d=new Date((x.t||0)*1000).toLocaleTimeString();
+    const f=x.fields||{};
+    const extra=Object.keys(f).slice(0,5).map(k=>k+"="+String(f[k]).slice(0,60)).join(" ");
+    h+=d+" ["+(x.source||"?")+"/"+(x.level||"?")+"] "+(x.msg||"")+(extra?"  {"+extra+"}":"")+"\n";});
+  p.textContent=h||"（无日志）";p.scrollTop=p.scrollHeight;});}
+/* ---------- 统一验收框架 ---------- */
+const VGATE={G1:"进得去",G2:"看得见",G3:"点得动",G4:"有真反馈",G5:"关得掉",G6:"留得住"};
+const VSTATUS={"✅":"ok","🟡":"warn","🔴":"err","⚪":"","🔵":""};
+let verifyTimer=null;
+function renderVerify(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"统一验收"));
+  v.appendChild(el("div","desc","判据来自内置机器真源；自动门禁上限 🟡，✅ 必须人工附四证（截图 / logcat / 上下行 / 账本）确认。"));
+  const kp=el("div","grid c4");kp.id="verifyKpi";v.appendChild(kp);
+  const tabs=el("div","row");tabs.id="verifyTabs";tabs.style.margin="10px 0";
+  tabs.innerHTML="<button class='btn primary' id='vtabScene' onclick='switchVerifyView(\"scene\")'>场景视图（14 动线）</button>"+
+    "<button class='btn' id='vtabFeature' onclick='switchVerifyView(\"feature\")'>功能项视图 <span class='muted' id='vFeatureCount'></span></button>";
+  v.appendChild(tabs);
+  const bar=el("div","card");const row=el("div","row");
+  row.appendChild(btn("跑全量门禁","primary",()=>runVerify(["all"])));
+  row.appendChild(btn("lint",null,()=>runVerify(["lint"])));
+  row.appendChild(btn("doctor",null,()=>runVerify(["doctor"])));
+  const st=el("span","muted","");st.id="verifyProgress";row.appendChild(st);
+  bar.appendChild(row);
+  const pre=el("pre");pre.id="verifyGatePre";pre.style.marginTop="10px";pre.textContent="最近门禁：加载中…";
+  bar.appendChild(pre);v.appendChild(bar);
+  const tc=el("div","card");tc.id="verifyTable";tc.innerHTML="<span class='muted'>加载中…</span>";v.appendChild(tc);
+  const fc=el("div","card");fc.id="verifyFeatureTable";fc.style.display="none";fc.innerHTML="<span class='muted'>加载中…</span>";v.appendChild(fc);
+  main.appendChild(v);loadVerify();
+}
+function switchVerifyView(which){
+  const s=$("#verifyTable"),f=$("#verifyFeatureTable"),a=$("#vtabScene"),b=$("#vtabFeature");
+  if(!s||!f)return;const feat=which==="feature";
+  s.style.display=feat?"none":"";f.style.display=feat?"":"none";
+  if(a)a.className=feat?"btn":"btn primary";if(b)b.className=feat?"btn primary":"btn";
+}
+function renderFeatureTable(r){
+  const box=$("#verifyFeatureTable");if(!box)return;
+  let h="<div class='muted' style='margin-bottom:8px'>系统 → 功能项下钻；G1~G6 直接挂在功能项上。一个功能项可跨系统（多父）。</div>";
+  (r.systems||[]).forEach(sys=>{
+    const list=(r.features||[]).filter(f=>(f.systems||[]).indexOf(sys)>=0);if(!list.length)return;
+    h+="<h2>"+esc(sys)+" <span class='muted' style='font-size:12px'>"+list.length+" 项</span></h2>"+
+      "<table><thead><tr><th>功能项（用户/工程双视角）</th><th>可见反馈</th><th>协议</th><th>落盘 / 自检</th>"+
+      "<th>G1</th><th>G2</th><th>G3</th><th>G4</th><th>G5</th><th>G6</th><th>状态</th></tr></thead><tbody>";
+    list.forEach(f=>{
+      h+="<tr><td><a href='javascript:;' style='color:var(--brand2)' onclick='verifyDetail(\""+f.id+"\")'>"+esc(f.id)+" "+esc(f.title)+"</a>"+
+        "<div class='muted' style='font-size:11px'>"+esc(f.user_action||"")+"</div></td>"+
+        "<td style='font-size:11px'>"+esc(f.user_visible||"")+"</td>"+
+        "<td style='font-size:11px'>"+esc((f.eng_cmds||[]).join(","))+"</td>"+
+        "<td style='font-size:11px'>"+esc((f.eng_state||[]).join(","))+"<br><span class='muted'>"+esc((f.eng_selftests||[]).join(","))+"</span></td>";
+      Object.keys(VGATE).forEach(g=>{const st=f.gates[g]||{},on=st.confirmed&&st.evidence_ok;
+        h+="<td style='text-align:center'><span class='vgate "+(on?"on":"")+"' onclick='verifyConfirm(\""+f.id+"\",\""+g+"\")' title='"+esc(VGATE[g])+"'>"+(on?"✓":"·")+"</span></td>";});
+      h+="<td>"+pill(f.display,VSTATUS[f.display]||"")+"</td></tr>";
+    });
+    h+="</tbody></table>";
+  });
+  box.innerHTML=h;
+}
+function loadVerify(){
+  GET("/api/verify").then(r=>{
+    if(!r||r.error){toast("验收视图失败："+((r&&r.error)||"未知错误"),"err");return;}
+    const kp=$("#verifyKpi");if(!kp)return;
+    const s=r.summary||{},cnt=s.status_counts||{};
+    const pct=s.gate_total?Math.round(s.confirmed_total*100/s.gate_total):0;
+    kp.innerHTML=
+      "<div class='card'><div class='muted'>模块状态</div><div class='kpi'>"+(cnt["✅"]||0)+" <span style='font-size:12px;color:var(--muted)'>✅</span></div>"+
+      "<div class='row' style='margin-top:4px'>"+pill("🟡 "+(cnt["🟡"]||0),"warn")+pill("🔴 "+(cnt["🔴"]||0),"err")+pill("⚪ "+(cnt["⚪"]||0),"")+"</div></div>"+
+      "<div class='card'><div class='muted'>玩家视角 6 关确认</div><div class='kpi'>"+s.confirmed_total+" / "+s.gate_total+"</div>"+
+      "<div class='vbar'><i style='width:"+pct+"%'></i></div></div>"+
+      "<div class='card'><div class='muted'>最近离线门禁</div><div class='kpi' style='color:"+(s.gate_ok?"var(--ok)":"var(--err)")+"'>"+(s.gate_ok==null?"未跑":(s.gate_ok?"通过":"失败"))+"</div>"+
+      "<div class='muted' style='font-size:11px'>"+(s.gate_at?new Date(s.gate_at*1000).toLocaleString():"—")+"</div></div>"+
+      "<div class='card'><div class='muted'>验收真源（只读解析）</div><div style='font-size:12px;line-height:1.8'>"+esc(r.source.criteria)+"<br>"+esc(r.source.issues)+"</div></div>";
+    const lr=r.latest_run,pre=$("#verifyGatePre");
+    if(pre)pre.textContent=lr?lr.results.map(x=>"["+(x.ok?"OK":"FAIL")+"] "+x.kind+" :: "+((x.summary&&x.summary.label)||"")+" ("+x.elapsed+"s)").join("\n"):"尚未跑门禁";
+    let h="<table><thead><tr><th>状态</th><th>优先</th><th>玩家动线模块</th><th>G1 进</th><th>G2 看</th><th>G3 点</th><th>G4 反馈</th><th>G5 关</th><th>G6 冷启</th><th>关联问题</th></tr></thead><tbody>";
+    (r.modules||[]).forEach(m=>{
+      h+="<tr><td>"+pill(m.display,VSTATUS[m.display]||"")+"</td><td><span class='vprio "+esc(m.priority||"")+"'>"+esc(m.priority||"—")+"</span></td>"+
+        "<td><a href='javascript:;' style='color:var(--brand2)' onclick='verifyDetail(\""+m.id+"\")'>"+esc(m.id)+" "+esc(m.title)+"</a></td>";
+      Object.keys(VGATE).forEach(g=>{const st=m.gates[g]||{},on=st.confirmed&&st.evidence_ok;
+        h+="<td style='text-align:center'><span class='vgate "+(on?"on":"")+"' onclick='verifyConfirm(\""+m.id+"\",\""+g+"\")' title='"+esc(VGATE[g])+(on?" · 已人工确认":" · 点击确认")+"'>"+(on?"✓":"·")+"</span></td>";});
+      h+="<td style='font-size:11px'>"+(m.issues||[]).map(i=>esc(i.id)+" "+esc(i.status||"")).join(" / ")+"</td></tr>";
+    });
+    h+="</tbody></table>";const tb=$("#verifyTable");if(tb)tb.innerHTML=h;
+    renderFeatureTable(r);
+    const fc=$("#vFeatureCount");if(fc)fc.textContent="("+(s.feature_count||0)+" 项 / "+s.feature_confirmed_total+"/"+s.feature_gate_total+" 关)";
+  }).catch(e=>{const tb=$("#verifyTable");if(tb)tb.innerHTML="<span class='errtext'>加载失败："+esc(e)+"</span>";});
+}
+function runVerify(kinds){
+  POST("/api/verify/run",{kinds:kinds}).then(r=>{
+    if(!r||!r.ok){toast((r&&r.error)||"启动失败","err");return;}
+    toast("验收门禁已启动");const p=$("#verifyProgress");if(p)p.textContent="运行中…";
+    clearInterval(verifyTimer);
+    verifyTimer=setInterval(()=>{
+      GET("/api/verify/run/job").then(j=>{
+        const q=$("#verifyProgress");if(!q){clearInterval(verifyTimer);return;}
+        if(j.running){q.textContent="运行中 "+(j.elapsed||0)+"s";return;}
+        clearInterval(verifyTimer);q.textContent="完成";const res=j.result||{};
+        const pre=$("#verifyGatePre");
+        if(pre&&res.results)pre.textContent=res.results.map(x=>"["+(x.ok?"OK":"FAIL")+"] "+x.kind+" :: "+((x.summary&&x.summary.label)||"")+"\n"+(x.tail||"").split("\n").slice(-3).join("\n")).join("\n\n");
+        toast(res.ok?"门禁通过":"门禁存在失败",res.ok?"ok":"err");loadVerify();
+      }).catch(()=>{});
+    },1500);
+  }).catch(e=>toast("启动失败："+e,"err"));
+}
+function verifyConfirm(mid,gid){
+  GET("/api/verify").then(r=>{
+    const m=(r.modules||[]).find(x=>x.id===mid)||(r.features||[]).find(x=>x.id===mid);if(!m)return;
+    const g=m.gates[gid]||{},ev=g.evidence||{};
+    const inp=(id,label,val)=>"<label class='fld' style='margin-bottom:6px'>"+label+"<input id='"+id+"' value='"+esc(val||"")+"' placeholder='相对仓库根或绝对路径'></label>";
+    const html=inp("vShot","① 真机截图",ev.screenshot)+inp("vLog","② logcat（零 LUA Error）",ev.logcat)+
+      inp("vTraf","③ 上下行留证",ev.traffic)+inp("vLedger","④ 账本前后",ev.ledger)+
+      "<label class='fld'>操作者（留空 = local）<input id='vOp'></label>"+
+      "<label class='fld'>备注<input id='vNote' value='"+esc(g.note||"")+"'></label>";
+    modal("人工确认 · "+mid+" "+gid+" "+VGATE[gid],html,close=>{
+      const proof={screenshot:$("#vShot").value.trim(),logcat:$("#vLog").value.trim(),
+        traffic:$("#vTraf").value.trim(),ledger:$("#vLedger").value.trim()};
+      if(Object.keys(proof).some(k=>!proof[k])){toast("四证路径必须全部填写","err");return;}
+      POST("/api/verify/confirm",{module:mid,gate:gid,evidence:proof,note:$("#vNote").value.trim(),operator:$("#vOp").value.trim()||"local"}).then(x=>{
+        if(!x||!x.ok){toast("确认失败："+((x&&x.error)||"证据不齐"),"err");return;}
+        close();toast("已记录人工确认","ok");loadVerify();
+      }).catch(e=>toast("提交失败："+e,"err"));
+    },"确认通过");
+  });
+}
+function verifyDetail(mid){
+  GET("/api/verify").then(r=>{
+    const m=(r.modules||[]).find(x=>x.id===mid)||(r.features||[]).find(x=>x.id===mid);if(!m)return;
+    let html;
+    if(m.user_action!==undefined){
+      html="<div><b>用户视角 · 动作</b><br>"+esc(m.user_action||"—")+"</div>"+
+        "<div style='margin-top:8px'><b>用户视角 · 可见反馈</b><br>"+esc(m.user_visible||"—")+"</div>"+
+        "<div style='margin-top:8px'><b>工程视角 · 协议/qid</b><br>"+esc((m.eng_cmds||[]).join(", ")||"—")+"</div>"+
+        "<div style='margin-top:8px'><b>工程视角 · 落盘域</b><br>"+esc((m.eng_state||[]).join(", ")||"—")+"</div>"+
+        "<div style='margin-top:8px'><b>工程视角 · 关联命令</b><br>"+esc((m.eng_selftests||[]).join(", ")||"—")+"</div>"+
+        "<div style='margin-top:8px'><b>所属系统 / 场景入口</b><br>"+esc((m.systems||[]).join(" & ")||"—")+" / "+esc((m.scenes||[]).join(", ")||"—")+"</div>"+
+        "<div style='margin-top:8px'><b>6 关确认</b><br>"+Object.keys(VGATE).map(g=>g+" "+((m.gates[g]||{}).confirmed?"✓":"·")).join("　")+"</div>";
+    }else{
+      html="<div><b>玩家动作</b><br>"+esc(m.action)+"</div><div style='margin-top:8px'><b>应见</b><br>"+esc(m.expect)+"</div>"+
+        "<div style='margin-top:8px'><b>常见陷阱</b><br>"+esc(m.traps||"—")+"</div><div style='margin-top:8px'><b>复跑命令</b><br>"+esc(m.commands||"—")+"</div>"+
+        "<div style='margin-top:8px'><b>文档状态</b><br>"+esc(m.doc_status||"—")+" "+esc(m.status_text||"")+"</div>";
+    }
+    modal(m.id+" · "+m.title,html,null);
+  });
+}
+
+/* ---------- 导航 / 路由 ---------- */
+function buildNav(){
+  nav.innerHTML="";let cur=null;
+  SECTIONS.forEach(s=>{
+    if(cur!==s.group){cur=s.group;nav.appendChild(el("div","navgrp",s.group));}
+    const item=el("div","navitem",s.title);
+    item.dataset.id=s.id;item.onclick=()=>location.hash="#/"+s.id;
+    nav.appendChild(item);
+  });
+}
+function route(){
+  let id=(location.hash||"#/overview").replace("#/","");
+  const s=SECTIONS.find(x=>x.id===id)||SECTIONS[0];
+  document.querySelectorAll(".navitem").forEach(it=>it.classList.toggle("active",it.dataset.id===s.id));
+  s.render();
+}
+window.onhashchange=route;
+
+/* ---------- 启动 ---------- */
+buildNav();route();
+</script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+{
+ "_note": "官服无尽塔详情基线：SC_DUNGEONTOWER_Detail.towerData（towerId 1=广域寻奇200层 / 101=微子裂变 / 102=能级跃迁，均带 racing 计时段）。运行时 currentCompletedId/frame 由本地进度覆盖。",
+ "_source": "server/state/sections.json#35004（录制基线）",
+ "towerData": {
+  "towers": [
+   {
+    "towerId": 1,
+    "currentCompletedId": 125,
+    "frame": 778
+   },
+   {
+    "towerId": 101,
+    "currentCompletedId": 10,
+    "frame": 2775,
+    "racing": {
+     "floorInfo": [
+      {
+       "floorId": 1,
+       "frame": 1008,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442003"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 2,
+       "frame": 664,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442005"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 3,
+       "frame": 1051,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442007"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 4,
+       "frame": 2239,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442009"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 5,
+       "frame": 589,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442011"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 6,
+       "frame": 916,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442013"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 7,
+       "frame": 3483,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442015"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 8,
+       "frame": 1288,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442017"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 9,
+       "frame": 1263,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442019"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 10,
+       "frame": 2775,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442021"
+       ],
+       "version": "2.0.3.5"
+      }
+     ]
+    },
+    "rewardMask": 6
+   },
+   {
+    "towerId": 102,
+    "currentCompletedId": 9,
+    "frame": 810,
+    "racing": {
+     "floorInfo": [
+      {
+       "floorId": 1,
+       "frame": 529,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442023"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 2,
+       "frame": 603,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442025"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 3,
+       "frame": 573,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442027"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 4,
+       "frame": 1471,
+       "heroIds": [
+        1011,
+        1018
+       ],
+       "battleIds": [
+        "19508003451442049"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 5,
+       "frame": 602,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442051"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 6,
+       "frame": 750,
+       "heroIds": [
+        1018,
+        1011
+       ],
+       "battleIds": [
+        "19508003451442053"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 7,
+       "frame": 1800,
+       "heroIds": [
+        1018,
+        1011
+       ],
+       "battleIds": [
+        "19508003451442055"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 8,
+       "frame": 603,
+       "heroIds": [
+        1018,
+        1065
+       ],
+       "battleIds": [
+        "19508003451442057"
+       ],
+       "version": "2.0.3.5"
+      },
+      {
+       "floorId": 9,
+       "frame": 810,
+       "heroIds": [
+        1018,
+        1011
+       ],
+       "battleIds": [
+        "19508003451442061"
+       ],
+       "version": "2.0.3.5"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

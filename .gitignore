@@ -1,0 +1,33 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 运行日志
+gateway/logs/*.log
+server/logs/*.log
+server/state/logs/*.jsonl
+
+# 抓包产物
+server/captures/*
+*.pcap
+*.session.json
+
+# 账本 / 上行日志（运行时追加，持续变化）
+*.jsonl
+
+# 网关运行时状态（端口/链路会随操作变化，运行时重建）
+gateway/state.json
+
+# 证书私钥（安装时本机生成，绝不入库）
+gateway/*.key
+gateway/*.crt
+gateway/sysca_*.0
+
+# 验收 / 生成中间物
+reports/
+gateway/lua/.gen/
+server/state/verify/
+
+# 工作区数据（非发布内容）
+.workbuddy/

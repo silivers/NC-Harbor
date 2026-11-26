@@ -1,0 +1,18 @@
+{
+  "_comment": "由 boot.pcap 真实流量校准（2026-10-07）。服务器 47.95.218.202:7001，客户端 v3.0.1。",
+  "_layout": "[u32 BE total_len(含自身4字节)][u32 BE cmd][u32 BE seq][protobuf body]",
+  "_evidence": "第一帧 00 00 00 26(=38) + 00 00 27 12(cmd=10002 SC_Login) + 00 00 00 00(seq=0) + 26B protobuf，总计 38B 吻合；后续 seq 严格递增 0,1,2,...；39/39 帧 cmd 全部命中 cmdmap",
+  "name": "nc_real_len32_cmd32_seq32_BE",
+  "endian": ">",
+  "header_size": 12,
+  "len_off": 0,
+  "len_type": "u32",
+  "len_includes_header": true,
+  "cmd_off": 4,
+  "cmd_type": "u32",
+  "seq_off": 8,
+  "seq_type": "u32",
+  "body_off": 12,
+  "magic": null,
+  "xor_key": null
+}

@@ -1,0 +1,15 @@
+# 云图计划离线服务端 · 运行时依赖（真机部署只需这些）
+# ----------------------------------------------------------------------------
+# 部署方式（不再使用任何虚拟环境，直接用一台装有 Python 3.13 的电脑跑）：
+#   1) 安装 Python 3.13 并加入 PATH（命令行 `python --version` 能看见）
+#   2) `pip install -r requirements.txt`
+#   3) 运行 run.bat（Windows）/ run.sh（Linux/macOS）启动离线服务 + Web 面板
+#
+# 说明：本项目的离线服务端是「单一 Python」模型——stub / 网关 / Web 面板 / frida
+# 显示层注入全部跑在同一个 Python 解释器里，不再区分「venv vs 系统 Python」。
+# ----------------------------------------------------------------------------
+
+protobuf==7.36.2      # 协议编解码 / json_format（stub 必需，API 已对齐 7.x）
+cryptography==46.0.3  # 首次安装生成本地网关 CA / 服务器证书
+frida==17.22.2        # 显示层 Lua 补丁注入（须与设备端 frida-server 17.x 同大版本）
+frida-tools==14.11.0  # frida CLI（可选，便于手动排查；须与 frida 17.x 同代）

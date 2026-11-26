@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "counters": {
+  "quest.cycle:15001:20261126": {
+   "value": 1,
+   "updatedAt": 1795700135,
+   "source": "login",
+   "cap": 1
+  },
+  "quest.task:1": {
+   "value": 1,
+   "updatedAt": 1795701179,
+   "source": "story:30233"
+  }
+ },
+ "completed": {},
+ "claimed": {
+  "quest.claim:15001:20261126": {
+   "at": 1795701179,
+   "rewardKey": "quest_reward",
+   "source": "story:30239",
+   "idemKey": "claim:cycle:15001:20261126"
+  }
+ },
+ "idem": {
+  "advance:cycle:login:20261126:15001": {
+   "at": 1795700135,
+   "result": {
+    "key": "quest.cycle:15001:20261126",
+    "value": 1,
+    "delta": 1,
+    "cap": 1,
+    "level": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795700135,
+    "reason": "cycle_task",
+    "source": "login",
+    "idem_key": "cycle:login:20261126:15001"
+   }
+  },
+  "advance:mainline:story:1": {
+   "at": 1795701179,
+   "result": {
+    "key": "quest.task:1",
+    "value": 1,
+    "delta": 1,
+    "cap": null,
+    "level": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795701179,
+    "reason": "mainline",
+    "source": "story:30233",
+    "idem_key": "mainline:story:1"
+   }
+  },
+  "claim:claim:cycle:15001:20261126": {
+   "at": 1795701179,
+   "result": {
+    "key": "quest.claim:15001:20261126",
+    "value": null,
+    "delta": 0,
+    "cap": null,
+    "level": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795701179,
+    "reason": "cycle_claim",
+    "source": "story:30239",
+    "idem_key": "claim:cycle:15001:20261126",
+    "reward_key": "quest_reward"
+   }
+  }
+ }
+}

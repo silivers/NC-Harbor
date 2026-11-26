@@ -1,0 +1,205 @@
+{
+ "30278": {
+  "cmd": 30278,
+  "name": "proto_csmsg.CS_SECTOR_Detail",
+  "extra": 1,
+  "bytes": "",
+  "json": {}
+ },
+ "31201": {
+  "cmd": 31201,
+  "name": "proto_csmsg.CS_ENDLESS_Detail",
+  "extra": 2,
+  "bytes": "",
+  "json": {}
+ },
+ "30311": {
+  "cmd": 30311,
+  "name": "proto_csmsg.CS_EXPLORATION_Detail",
+  "extra": 3,
+  "bytes": "",
+  "json": {}
+ },
+ "37021": {
+  "cmd": 37021,
+  "name": "proto_csmsg.CS_WarChess_Brief_Detail",
+  "extra": 4,
+  "bytes": "",
+  "json": {}
+ },
+ "37035": {
+  "cmd": 37035,
+  "name": "proto_csmsg.CS_WarChess_GetSeasonBackup",
+  "extra": 5,
+  "bytes": "",
+  "json": {}
+ },
+ "30077": {
+  "cmd": 30077,
+  "name": "proto_csmsg.CS_BUILDING_Detail",
+  "extra": 6,
+  "bytes": "",
+  "json": {}
+ },
+ "30931": {
+  "cmd": 30931,
+  "name": "proto_csmsg.CS_EFFECTOR_ResourceGenerator",
+  "extra": 7,
+  "bytes": "",
+  "json": {}
+ },
+ "33321": {
+  "cmd": 33321,
+  "name": "proto_csmsg.CS_COUNTER_Detail",
+  "extra": 8,
+  "bytes": "",
+  "json": {}
+ },
+ "30271": {
+  "cmd": 30271,
+  "name": "proto_csmsg.CS_SECTOR_Achievement",
+  "extra": 9,
+  "bytes": "",
+  "json": {}
+ },
+ "33701": {
+  "cmd": 33701,
+  "name": "proto_csmsg.CS_ACTIVITY_Detail",
+  "extra": 10,
+  "bytes": "",
+  "json": {}
+ },
+ "35305": {
+  "cmd": 35305,
+  "name": "proto_csmsg.CS_MainInterface_Detail",
+  "extra": 11,
+  "bytes": "",
+  "json": {}
+ },
+ "30501": {
+  "cmd": 30501,
+  "name": "proto_csmsg.CS_ACHIEVEMENT_Detail",
+  "extra": 12,
+  "bytes": "",
+  "json": {}
+ },
+ "30619": {
+  "cmd": 30619,
+  "name": "proto_csmsg.CS_MAIL_Detail_Batch",
+  "extra": 13,
+  "bytes": "",
+  "json": {}
+ },
+ "30521": {
+  "cmd": 30521,
+  "name": "proto_csmsg.CS_QUESTPERIOD_Detail",
+  "extra": 14,
+  "bytes": "",
+  "json": {}
+ },
+ "30701": {
+  "cmd": 30701,
+  "name": "proto_csmsg.CS_ATH_Detail",
+  "extra": 15,
+  "bytes": "",
+  "json": {}
+ },
+ "31001": {
+  "cmd": 31001,
+  "name": "proto_csmsg.CS_INTIMACY_Detail",
+  "extra": 16,
+  "bytes": "",
+  "json": {}
+ },
+ "31171": {
+  "cmd": 31171,
+  "name": "proto_csmsg.CS_DUNGEON_STATIC_Detail",
+  "extra": 24,
+  "bytes": "",
+  "json": {}
+ },
+ "35003": {
+  "cmd": 35003,
+  "name": "proto_csmsg.CS_DUNGEONTOWER_Detail",
+  "extra": 18,
+  "bytes": "",
+  "json": {}
+ },
+ "33504": {
+  "cmd": 33504,
+  "name": "proto_csmsg.CS_MONTH_CARD_Detail",
+  "extra": 19,
+  "bytes": "",
+  "json": {}
+ },
+ "34002": {
+  "cmd": 34002,
+  "name": "proto_csmsg.CS_WEEKLYCHALLENGE_Detail",
+  "extra": 20,
+  "bytes": "",
+  "json": {}
+ },
+ "29000": {
+  "cmd": 29000,
+  "name": "proto_csmsg.CS_Fairy_Detail",
+  "extra": 21,
+  "bytes": "",
+  "json": {}
+ },
+ "30107": {
+  "cmd": 30107,
+  "name": "proto_csmsg.CS_FACTORY_Detail",
+  "extra": 22,
+  "bytes": "",
+  "json": {}
+ },
+ "30058": {
+  "cmd": 30058,
+  "name": "proto_csmsg.CS_LOTTERY_Detail",
+  "extra": 23,
+  "bytes": "",
+  "json": {}
+ },
+ "33600": {
+  "cmd": 33600,
+  "name": "proto_csmsg.CS_BATTLEPASS_Detail",
+  "extra": 26,
+  "bytes": "",
+  "json": {}
+ },
+ "34051": {
+  "cmd": 34051,
+  "name": "proto_csmsg.CS_SIGNACTIVITY_Detail",
+  "extra": 27,
+  "bytes": "",
+  "json": {}
+ },
+ "33741": {
+  "cmd": 33741,
+  "name": "proto_csmsg.CS_ACTIVITY_ConcreteInfos",
+  "extra": 28,
+  "bytes": "",
+  "json": {}
+ },
+ "31173": {
+  "cmd": 31173,
+  "name": "proto_csmsg.CS_DUNGEON_Dync_Detail",
+  "extra": 29,
+  "bytes": "",
+  "json": {}
+ },
+ "10101": {
+  "cmd": 10101,
+  "name": "proto_csmsg.CS_PING",
+  "extra": 0,
+  "bytes": "",
+  "json": {}
+ },
+ "30273": {
+  "cmd": 30273,
+  "name": "proto_csmsg.CS_SECTOR_ChipSet",
+  "extra": 45,
+  "bytes": "",
+  "json": {}
+ }
+}

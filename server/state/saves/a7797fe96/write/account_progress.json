@@ -1,0 +1,17 @@
+{
+ "schema": 2,
+ "created": "2026-11-26T21:30:34",
+ "achievement": {
+  "level_picked": {},
+  "finished": {}
+ },
+ "player": {},
+ "unlock": {
+  "mode": "all",
+  "heroes": [],
+  "skins": [],
+  "stories": [],
+  "functions": []
+ },
+ "fresh": false
+}

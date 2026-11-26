@@ -1,0 +1,1612 @@
+{
+ "features": [
+  {
+   "eng_cmds": [
+    "33742",
+    "33745"
+   ],
+   "eng_selftests": [
+    "selftest_activity_answer.py"
+   ],
+   "eng_state": [
+    "activity_answer.json"
+   ],
+   "id": "F-QA-01",
+   "scenes": [
+    "1.10"
+   ],
+   "status_char": "🟡",
+   "status_text": "数据链实证，UI未点开",
+   "systems": [
+    "问答活动"
+   ],
+   "title": "答题页可见",
+   "user_action": "主城→活动→问答卡",
+   "user_visible": "题目区非空，无占位符、无LUA Error"
+  },
+  {
+   "eng_cmds": [
+    "35230",
+    "35231"
+   ],
+   "eng_selftests": [
+    "selftest_activity_answer.py"
+   ],
+   "eng_state": [
+    "activity_answer.json"
+   ],
+   "id": "F-QA-02",
+   "scenes": [
+    "1.10"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "问答活动"
+   ],
+   "title": "答对记分",
+   "user_action": "看题→选正确项→提交",
+   "user_visible": "答对数+1，同题重发不重复计"
+  },
+  {
+   "eng_cmds": [
+    "15026"
+   ],
+   "eng_selftests": [
+    "selftest_cycle_truth.py"
+   ],
+   "eng_state": [
+    "progress.json"
+   ],
+   "id": "F-QA-03",
+   "scenes": [
+    "1.9"
+   ],
+   "status_char": "🟡",
+   "status_text": "扇出真写，门控fail-open",
+   "systems": [
+    "任务系统/周常",
+    "问答活动"
+   ],
+   "title": "答对10题周任务15026",
+   "user_action": "进任务页「周常」看15026",
+   "user_visible": "进度与本期答对数一致、10/10封顶"
+  },
+  {
+   "eng_cmds": [
+    "35232",
+    "35233"
+   ],
+   "eng_selftests": [
+    "selftest_activity_answer.py"
+   ],
+   "eng_state": [
+    "activity_answer.json",
+    "ledger.jsonl"
+   ],
+   "id": "F-QA-04",
+   "scenes": [
+    "1.10"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "问答活动"
+   ],
+   "title": "按分数领奖",
+   "user_action": "达到档位→点领奖",
+   "user_visible": "背包当场真涨、重开不重复领"
+  },
+  {
+   "eng_cmds": [
+    "33600",
+    "33601"
+   ],
+   "eng_selftests": [
+    "selftest_bp_active.py"
+   ],
+   "eng_state": [
+    "battlepass_state.json"
+   ],
+   "id": "F-BP-01",
+   "scenes": [
+    "1.11"
+   ],
+   "status_char": "✅",
+   "status_text": "已修验",
+   "systems": [
+    "标准行动（战令24）"
+   ],
+   "title": "入口可进可退",
+   "user_action": "主城左侧标准行动→返回",
+   "user_visible": "战令页渲染、返回键能退大厅"
+  },
+  {
+   "eng_cmds": [
+    "33602",
+    "33603"
+   ],
+   "eng_selftests": [
+    "selftest_battlepass_fullchain.py"
+   ],
+   "eng_state": [
+    "battlepass_state.json",
+    "ledger.jsonl"
+   ],
+   "id": "F-BP-02",
+   "scenes": [
+    "1.11"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "标准行动（战令24）"
+   ],
+   "title": "等级奖励领取",
+   "user_action": "点等级奖励格",
+   "user_visible": "背包真涨、格子变灰、无空橙崩溃"
+  },
+  {
+   "eng_cmds": [
+    "33610",
+    "33611",
+    "33612",
+    "33613"
+   ],
+   "eng_selftests": [
+    "selftest_explore_fund.py"
+   ],
+   "eng_state": [
+    "explore_fund.json"
+   ],
+   "id": "F-FUND-01",
+   "scenes": [
+    "1.8"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过，真机未点",
+   "systems": [
+    "活动中心 type38"
+   ],
+   "title": "意识升维基金页签",
+   "user_action": "活动中心→基金→云端探索页签",
+   "user_visible": "高级档到账3001而非默认货币"
+  },
+  {
+   "eng_cmds": [
+    "30114",
+    "30118"
+   ],
+   "eng_selftests": [
+    "selftest_factory_collect.py"
+   ],
+   "eng_state": [
+    "factory.json",
+    "progress.json"
+   ],
+   "id": "F-FAC-01",
+   "scenes": [
+    "1.2"
+   ],
+   "status_char": "🟡",
+   "status_text": "真机冷启点验待补",
+   "systems": [
+    "加工厂"
+   ],
+   "title": "订单收取与扇出",
+   "user_action": "加工厂→收取订单",
+   "user_visible": "背包与任务扇出一致、冷启保持"
+  },
+  {
+   "eng_cmds": [
+    "30841",
+    "30842"
+   ],
+   "eng_selftests": [
+    "selftest_dorm_comfort_grant.py"
+   ],
+   "eng_state": [
+    "dorm.json",
+    "ledger.jsonl"
+   ],
+   "id": "F-DORM-01",
+   "scenes": [
+    "1.7"
+   ],
+   "status_char": "✅",
+   "status_text": "真机验过",
+   "systems": [
+    "宿舍/家园"
+   ],
+   "title": "舒适度档位领奖",
+   "user_action": "宿舍→领舒适度奖",
+   "user_visible": "背包真涨、不再弹已领"
+  },
+  {
+   "eng_cmds": [
+    "347xx"
+   ],
+   "eng_selftests": [
+    "selftest_p3_friend.py"
+   ],
+   "eng_state": [
+    "无落盘(单机边界)"
+   ],
+   "id": "F-SOC-01",
+   "scenes": [
+    "1.13"
+   ],
+   "status_char": "⚪",
+   "status_text": "已裁定单机长期搁置",
+   "systems": [
+    "社交/公会（单机边界）"
+   ],
+   "title": "好友助战不可用边界",
+   "user_action": "点好友/公会/助战入口",
+   "user_visible": "明确提示不可用或无害空ack，不假装联机"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(10005+33702/33742/33601帧)"
+   ],
+   "eng_selftests": [
+    "selftest_feature_restore.py"
+   ],
+   "eng_state": [
+    "sections.json",
+    "account_progress.json"
+   ],
+   "id": "F-LOGIN-01",
+   "scenes": [
+    "1.1"
+   ],
+   "status_char": "🟡",
+   "status_text": "真机多轮过，四证未附",
+   "systems": [
+    "登录栈 / 主城"
+   ],
+   "title": "冷启进主城",
+   "user_action": "标题→开始游戏→主城",
+   "user_visible": "一次前置数据完毕、主城可见无断线"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(NCPOP补丁)"
+   ],
+   "eng_selftests": [
+    "selftest_patch_inject.py"
+   ],
+   "eng_state": [
+    "无(显示层)"
+   ],
+   "id": "F-LOGIN-02",
+   "scenes": [
+    "1.1"
+   ],
+   "status_char": "✅",
+   "status_text": "UX-11真机验过",
+   "systems": [
+    "登录栈 / 弹窗"
+   ],
+   "title": "弹窗墙收敛",
+   "user_action": "冷启进主城后看自动弹窗",
+   "user_visible": "无连环弹窗墙、主城可直接点"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(切号域)"
+   ],
+   "eng_selftests": [
+    "selftest_account_isolation.py"
+   ],
+   "eng_state": [
+    "state/saves/<id>/write/"
+   ],
+   "id": "F-ACCT-01",
+   "scenes": [
+    "1.1"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "账号管理"
+   ],
+   "title": "切号不串档",
+   "user_action": "面板切账号→冷启重登",
+   "user_visible": "背包/进度/已领与本账号一致"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(10005 patch链)"
+   ],
+   "eng_selftests": [
+    "selftest_verify_framework.py"
+   ],
+   "eng_state": [
+    "account_progress.json",
+    "guide.json"
+   ],
+   "id": "F-FRESH-01",
+   "scenes": [
+    "1.1"
+   ],
+   "status_char": "🟡",
+   "status_text": "静态过，真机复验待完成",
+   "systems": [
+    "账号管理 / 真·新号"
+   ],
+   "title": "建号→开局→取名引导链",
+   "user_action": "新建用户→取名→引导→主城",
+   "user_visible": "3角色/30功能/371任务、不播老号引导"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(帧驱动)"
+   ],
+   "eng_selftests": [
+    "selftest_progress_mainline.py"
+   ],
+   "eng_state": [
+    "timing_pick.json",
+    "sector_stage.json"
+   ],
+   "id": "F-MAIN-01",
+   "scenes": [
+    "1.2"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "主线关卡"
+   ],
+   "title": "选关进本",
+   "user_action": "章节选关→进入战斗",
+   "user_visible": "进正确关卡、不白屏不转圈"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(战斗结算域)"
+   ],
+   "eng_selftests": [
+    "selftest_settlement_writeback.py"
+   ],
+   "eng_state": [
+    "story_state.json",
+    "resource.json",
+    "ledger.jsonl"
+   ],
+   "id": "F-MAIN-02",
+   "scenes": [
+    "1.2"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "主线关卡"
+   ],
+   "title": "首通奖励落包",
+   "user_action": "胜利→结算→看背包",
+   "user_visible": "首通道具进包、只发一次"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(帧驱动)"
+   ],
+   "eng_selftests": [
+    "selftest_progress_stage.py"
+   ],
+   "eng_state": [
+    "progress.json",
+    "sector_stage.json"
+   ],
+   "id": "F-MAIN-03",
+   "scenes": [
+    "1.2"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "主线关卡"
+   ],
+   "title": "关卡解锁推进",
+   "user_action": "首通后重看章节列表",
+   "user_visible": "下一关解锁、进度条更新"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(扇出域)"
+   ],
+   "eng_selftests": [
+    "selftest_progress_replay.py"
+   ],
+   "eng_state": [
+    "progress.json"
+   ],
+   "id": "F-MAIN-04",
+   "scenes": [
+    "1.2"
+   ],
+   "status_char": "🟡",
+   "status_text": "扇出可用≠门控可开",
+   "systems": [
+    "主线关卡 / 任务系统"
+   ],
+   "title": "首通扇出",
+   "user_action": "首通后看任务/成就页",
+   "user_visible": "任务与成就同步推进"
+  },
+  {
+   "eng_cmds": [
+    "10007(触发同步)"
+   ],
+   "eng_selftests": [
+    "selftest_hero_state.py"
+   ],
+   "eng_state": [
+    "hero_state.json",
+    "hero_levels.json"
+   ],
+   "id": "F-HERO-01",
+   "scenes": [
+    "1.3"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "角色养成"
+   ],
+   "title": "详情打开与属性查看",
+   "user_action": "花名册→人形详情",
+   "user_visible": "详情面板非空、属性真实"
+  },
+  {
+   "eng_cmds": [
+    "30029/30030",
+    "30034/30035",
+    "30044/30045"
+   ],
+   "eng_selftests": [
+    "selftest_hero_growth_cost.py"
+   ],
+   "eng_state": [
+    "hero_levels.json",
+    "hero_stars.json",
+    "hero_potentials.json"
+   ],
+   "id": "F-HERO-02",
+   "scenes": [
+    "1.3"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "角色养成"
+   ],
+   "title": "常规升级/升星/潜能",
+   "user_action": "详情→升级/升星/潜能",
+   "user_visible": "等级星级当场变、背包扣除真实"
+  },
+  {
+   "eng_cmds": [
+    "30025/30026"
+   ],
+   "eng_selftests": [
+    "selftest_hero_growth.py"
+   ],
+   "eng_state": [
+    "hero_levels.json",
+    "resource.json"
+   ],
+   "id": "F-HERO-03",
+   "scenes": [
+    "1.3"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "角色养成"
+   ],
+   "title": "一键升级",
+   "user_action": "详情→经验卡一键升级",
+   "user_visible": "等级按配置真值跳、不倒退"
+  },
+  {
+   "eng_cmds": [
+    "30728"
+   ],
+   "eng_selftests": [
+    "selftest_ath_full_object.py"
+   ],
+   "eng_state": [
+    "ath_overlay.json",
+    "chip_layout.json"
+   ],
+   "id": "F-HERO-04",
+   "scenes": [
+    "1.3"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "角色养成"
+   ],
+   "title": "算法装配",
+   "user_action": "详情→装配算法",
+   "user_visible": "算法真装上、无ArithmeticData卡死"
+  },
+  {
+   "eng_cmds": [
+    "30728"
+   ],
+   "eng_selftests": [
+    "selftest_ath_full_object.py"
+   ],
+   "eng_state": [
+    "ath_state.json",
+    "ath_overlay.json"
+   ],
+   "id": "F-ATH-01",
+   "scenes": [
+    "1.4"
+   ],
+   "status_char": "🟡",
+   "status_text": "真机取证过",
+   "systems": [
+    "芯片 / ATH"
+   ],
+   "title": "进芯片页看完整对象",
+   "user_action": "队员→芯片页",
+   "user_visible": "列表非空、属性数值正确、无nil崩"
+  },
+  {
+   "eng_cmds": [
+    "30728"
+   ],
+   "eng_selftests": [
+    "selftest_ath_full_object.py"
+   ],
+   "eng_state": [
+    "ath_state.json",
+    "chip_layout.json"
+   ],
+   "id": "F-ATH-02",
+   "scenes": [
+    "1.4"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "芯片 / ATH"
+   ],
+   "title": "批量安装/卸载",
+   "user_action": "批量安装→看属性",
+   "user_visible": "数量与属性变化一致、无卡死"
+  },
+  {
+   "eng_cmds": [
+    "30733/30734"
+   ],
+   "eng_selftests": [
+    "selftest_ath_full_object.py"
+   ],
+   "eng_state": [
+    "ath_state.json"
+   ],
+   "id": "F-ATH-03",
+   "scenes": [
+    "1.4"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "芯片 / ATH"
+   ],
+   "title": "芯片重构保存",
+   "user_action": "进重构→保存",
+   "user_visible": "芯片dict由权威形状覆盖、重开正确"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(冷启验证)"
+   ],
+   "eng_selftests": [
+    "selftest_ath_full_object.py"
+   ],
+   "eng_state": [
+    "ath_state.json",
+    "ath_overlay.json"
+   ],
+   "id": "F-ATH-04",
+   "scenes": [
+    "1.4"
+   ],
+   "status_char": "🟡",
+   "status_text": "待真机冷启",
+   "systems": [
+    "芯片 / ATH"
+   ],
+   "title": "冷启保持",
+   "user_action": "force-stop重进→芯片页",
+   "user_visible": "安装与重构结果仍在、零新增LUA Error"
+  },
+  {
+   "eng_cmds": [
+    "30058/30059"
+   ],
+   "eng_selftests": [
+    "selftest_gacha_wire.py"
+   ],
+   "eng_state": [
+    "lottery.json"
+   ],
+   "id": "F-GACHA-01",
+   "scenes": [
+    "1.5"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "检索 / 抽卡"
+   ],
+   "title": "抽卡详情页可见",
+   "user_action": "主城→检索",
+   "user_visible": "卡池列表非空、选中有卡池"
+  },
+  {
+   "eng_cmds": [
+    "30051/30052"
+   ],
+   "eng_selftests": [
+    "selftest_gacha_wire.py"
+   ],
+   "eng_state": [
+    "lottery.json",
+    "resource.json",
+    "ledger.jsonl"
+   ],
+   "id": "F-GACHA-02",
+   "scenes": [
+    "1.5"
+   ],
+   "status_char": "🟡",
+   "status_text": "真机验过，四证未附",
+   "systems": [
+    "检索 / 抽卡"
+   ],
+   "title": "单抽演出与落包",
+   "user_action": "选池→单抽",
+   "user_visible": "演出出卡与背包一致、券真扣"
+  },
+  {
+   "eng_cmds": [
+    "30053/30054"
+   ],
+   "eng_selftests": [
+    "selftest_gacha_wire.py"
+   ],
+   "eng_state": [
+    "lottery.json",
+    "resource.json"
+   ],
+   "id": "F-GACHA-03",
+   "scenes": [
+    "1.5"
+   ],
+   "status_char": "🟡",
+   "status_text": "数值本地演算",
+   "systems": [
+    "检索 / 抽卡"
+   ],
+   "title": "十连",
+   "user_action": "选池→十连",
+   "user_visible": "10卡一致入包、扣费正确"
+  },
+  {
+   "eng_cmds": [
+    "30056/30057",
+    "30065/30066"
+   ],
+   "eng_selftests": [
+    "selftest_gacha_guide.py"
+   ],
+   "eng_state": [
+    "lottery.json",
+    "resource.json"
+   ],
+   "id": "F-GACHA-04",
+   "scenes": [
+    "1.5"
+   ],
+   "status_char": "🟡",
+   "status_text": "真机验过，四证未附",
+   "systems": [
+    "检索 / 抽卡"
+   ],
+   "title": "定向池与第三档券",
+   "user_action": "选定向池→抽",
+   "user_visible": "定向池正确、1283无余额真值不扣"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(帧驱动)"
+   ],
+   "eng_selftests": [
+    "selftest_fairy_state.py"
+   ],
+   "eng_state": [
+    "fairy.json"
+   ],
+   "id": "F-FAIRY-01",
+   "scenes": [
+    "1.6"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "圣灵"
+   ],
+   "title": "进圣灵页看列表",
+   "user_action": "主城→圣灵",
+   "user_visible": "列表非空、技能位不空"
+  },
+  {
+   "eng_cmds": [
+    "29002/29003",
+    "29017"
+   ],
+   "eng_selftests": [
+    "selftest_fairy_fastupgrade.py"
+   ],
+   "eng_state": [
+    "fairy.json",
+    "resource.json"
+   ],
+   "id": "F-FAIRY-02",
+   "scenes": [
+    "1.6"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "圣灵"
+   ],
+   "title": "升级/快速升级",
+   "user_action": "圣灵→升级/快速升级",
+   "user_visible": "等级当场变、材料真扣"
+  },
+  {
+   "eng_cmds": [
+    "29004/29005"
+   ],
+   "eng_selftests": [
+    "selftest_fairy_state.py"
+   ],
+   "eng_state": [
+    "fairy.json",
+    "fairy_deleted.json"
+   ],
+   "id": "F-FAIRY-03",
+   "scenes": [
+    "1.6"
+   ],
+   "status_char": "🔴",
+   "status_text": "客户端UINFairySkillItem空槽nil未修",
+   "systems": [
+    "圣灵"
+   ],
+   "title": "进阶（空技能槽缺陷）",
+   "user_action": "进阶带技能圣灵",
+   "user_visible": "星级+1、列表变化、无空槽nil崩"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(帧驱动)"
+   ],
+   "eng_selftests": [
+    "selftest_fairy_dorm_skin.py"
+   ],
+   "eng_state": [
+    "fairy.json"
+   ],
+   "id": "F-FAIRY-04",
+   "scenes": [
+    "1.6"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "圣灵"
+   ],
+   "title": "改名/归返",
+   "user_action": "改名→归返",
+   "user_visible": "名称保存、归还材料进包"
+  },
+  {
+   "eng_cmds": [
+    "30251/30252"
+   ],
+   "eng_selftests": [
+    "selftest_store_refresh.py"
+   ],
+   "eng_state": [
+    "store_bought.json"
+   ],
+   "id": "F-SHOP-01",
+   "scenes": [
+    "1.8"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "商店 / 常驻物资"
+   ],
+   "title": "货架可见",
+   "user_action": "补给站→常驻物资",
+   "user_visible": "货架非空；常驻店freeFreshTm=0是官服原值"
+  },
+  {
+   "eng_cmds": [
+    "30251/30252"
+   ],
+   "eng_selftests": [
+    "selftest_store_refresh_shelves.py"
+   ],
+   "eng_state": [
+    "store_bought.json",
+    "resource.json"
+   ],
+   "id": "F-SHOP-02",
+   "scenes": [
+    "1.8"
+   ],
+   "status_char": "🟡",
+   "status_text": "已修待真机点验",
+   "systems": [
+    "商店 / 刷新店"
+   ],
+   "title": "刷新出真货",
+   "user_action": "刷新店→刷新",
+   "user_visible": "freeFreshTm未来值、货架非空"
+  },
+  {
+   "eng_cmds": [
+    "30260/30261"
+   ],
+   "eng_selftests": [
+    "selftest_store_purchase_batch.py"
+   ],
+   "eng_state": [
+    "store_bought.json",
+    "ledger.jsonl"
+   ],
+   "id": "F-SHOP-03",
+   "scenes": [
+    "1.8"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "商店 / 常驻物资"
+   ],
+   "title": "批量购买",
+   "user_action": "选商品→购买",
+   "user_visible": "背包真涨、限购生效"
+  },
+  {
+   "eng_cmds": [
+    "34500/34501",
+    "20003/10105→10103",
+    "33500/33501/33504/33505"
+   ],
+   "eng_selftests": [
+    "selftest_pay_catalog.py"
+   ],
+   "eng_state": [
+    "pay_gift.json",
+    "month_card.json",
+    "recharge.json",
+    "ledger.jsonl"
+   ],
+   "id": "F-SHOP-04",
+   "scenes": [
+    "1.8"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "礼包 / 月卡 / 支付"
+   ],
+   "title": "支付绕过与到账",
+   "user_action": "点礼包→假充值→月卡领",
+   "user_visible": "不跳真支付、道具按catalog到账"
+  },
+  {
+   "eng_cmds": [
+    "30522/30523",
+    "30525/30526",
+    "30532"
+   ],
+   "eng_selftests": [
+    "selftest_quest_claim_ledger.py"
+   ],
+   "eng_state": [
+    "quest_extra.json",
+    "progress.json",
+    "resource.json"
+   ],
+   "id": "F-TASK-01",
+   "scenes": [
+    "1.9"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "任务系统 / 主线任务"
+   ],
+   "title": "提交与领奖",
+   "user_action": "任务页→提交/领奖",
+   "user_visible": "背包真涨、已领变灰"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(配置帧)"
+   ],
+   "eng_selftests": [
+    "selftest_progress_achievement.py"
+   ],
+   "eng_state": [
+    "progress.json",
+    "resource.json"
+   ],
+   "id": "F-ACHV-01",
+   "scenes": [
+    "1.9"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "成就"
+   ],
+   "title": "等级奖领取",
+   "user_action": "成就页→领等级奖",
+   "user_visible": "奖励真发、不重复"
+  },
+  {
+   "eng_cmds": [
+    "30600/30601",
+    "30607",
+    "30608/30609",
+    "30611"
+   ],
+   "eng_selftests": [
+    "selftest_mail_claim.py"
+   ],
+   "eng_state": [
+    "quest_extra.json",
+    "ledger.jsonl"
+   ],
+   "id": "F-MAIL-01",
+   "scenes": [
+    "1.9"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "邮件"
+   ],
+   "title": "领取/删除/收藏",
+   "user_action": "邮件页→操作",
+   "user_visible": "奖励入包、邮件移走、收藏正确"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(配置帧)"
+   ],
+   "eng_selftests": [
+    "selftest_sign_daily.py"
+   ],
+   "eng_state": [
+    "sign_activity.json",
+    "resource.json"
+   ],
+   "id": "F-SIGN-01",
+   "scenes": [
+    "1.9"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "签到"
+   ],
+   "title": "按天签到",
+   "user_action": "签到页→领今日",
+   "user_visible": "按天真发、不重复"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(配置帧)"
+   ],
+   "eng_selftests": [
+    "selftest_quest_active.py"
+   ],
+   "eng_state": [
+    "quest_extra.json",
+    "resource.json"
+   ],
+   "id": "F-ACT-01",
+   "scenes": [
+    "1.9"
+   ],
+   "status_char": "🟡",
+   "status_text": "15027/15028已回填",
+   "systems": [
+    "任务系统 / 活跃度"
+   ],
+   "title": "日常活跃度档位领奖",
+   "user_action": "活跃度页→领档位奖",
+   "user_visible": "进度正确、奖励真发"
+  },
+  {
+   "eng_cmds": [
+    "30107/30108"
+   ],
+   "eng_selftests": [
+    "selftest_exploration_flow.py"
+   ],
+   "eng_state": [
+    "expl_session.json"
+   ],
+   "id": "F-EXPL-01",
+   "scenes": [
+    "1.12"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "探索"
+   ],
+   "title": "进探索走层",
+   "user_action": "主城→探索→进层",
+   "user_visible": "楼层与事件有内容"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(帧驱动)"
+   ],
+   "eng_selftests": [
+    "selftest_exploration_flow.py"
+   ],
+   "eng_state": [
+    "expl_session.json",
+    "chip_layout.json"
+   ],
+   "id": "F-EXPL-02",
+   "scenes": [
+    "1.12"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "探索"
+   ],
+   "title": "选芯片",
+   "user_action": "层内→选芯片",
+   "user_visible": "芯片列表非空、可点"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(帧驱动)"
+   ],
+   "eng_selftests": [
+    "selftest_exploration_drop_idem.py"
+   ],
+   "eng_state": [
+    "exploration_drop.json",
+    "ledger.jsonl"
+   ],
+   "id": "F-EXPL-03",
+   "scenes": [
+    "1.12"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "探索"
+   ],
+   "title": "结算奖励",
+   "user_action": "探索结算",
+   "user_visible": "奖励入包、冷启保持"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(帧驱动)"
+   ],
+   "eng_selftests": [
+    "selftest_battle_warchess.py"
+   ],
+   "eng_state": [
+    "warchess_session.json",
+    "warchess_season.json"
+   ],
+   "id": "F-WC-01",
+   "scenes": [
+    "1.12"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "战棋"
+   ],
+   "title": "开局与落子",
+   "user_action": "战棋→落子",
+   "user_visible": "棋盘可交互、回合推进"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(帧驱动)"
+   ],
+   "eng_selftests": [
+    "selftest_notice_persist.py"
+   ],
+   "eng_state": [
+    "无(配置帧)"
+   ],
+   "id": "F-MISC-01",
+   "scenes": [
+    "1.14"
+   ],
+   "status_char": "🟡",
+   "status_text": "真机验过，四证未附",
+   "systems": [
+    "公告"
+   ],
+   "title": "第一眼有正文",
+   "user_action": "主城→公告",
+   "user_visible": "正文非空、不是白页"
+  },
+  {
+   "eng_cmds": [
+    "30012"
+   ],
+   "eng_selftests": [
+    "selftest_user_brief_replay.py"
+   ],
+   "eng_state": [
+    "user_profile.json"
+   ],
+   "id": "F-MISC-02",
+   "scenes": [
+    "1.14"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "用户名片/签名"
+   ],
+   "title": "保存生效",
+   "user_action": "改签名→重开",
+   "user_visible": "修改保存并保持"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(显示层)"
+   ],
+   "eng_selftests": [
+    "selftest_feature_restore.py"
+   ],
+   "eng_state": [
+    "无(显示层)"
+   ],
+   "id": "F-MISC-03",
+   "scenes": [
+    "1.14"
+   ],
+   "status_char": "🟡",
+   "status_text": "UX-16真机验过",
+   "systems": [
+    "主城 / 倒计时"
+   ],
+   "title": "倒计时非占位符",
+   "user_action": "主城看活动倒计时",
+   "user_visible": "显示真实时间而非占位符"
+  },
+  {
+   "eng_cmds": [
+    "无独立cmd(帧驱动)"
+   ],
+   "eng_selftests": [
+    "selftest_fairy_dorm_skin.py"
+   ],
+   "eng_state": [
+    "无(显示层)"
+   ],
+   "id": "F-MISC-04",
+   "scenes": [
+    "1.14"
+   ],
+   "status_char": "🟡",
+   "status_text": "离线过",
+   "systems": [
+    "换肤"
+   ],
+   "title": "即时生效",
+   "user_action": "皮肤页→购买/换肤",
+   "user_visible": "换肤即时生效、冷启保持"
+  }
+ ],
+ "issue_states": {
+  "BND-01": "⚪",
+  "BND-02": "⚪",
+  "BND-03": "⚪",
+  "BND-04": "⚪",
+  "BND-05": "⚪",
+  "BND-06": "⚪",
+  "BND-07": "⚪",
+  "BND-08": "⚪",
+  "BND-09": "⚪",
+  "BUG-01": "✅",
+  "BUG-02": "🔵",
+  "BUG-03": "✅",
+  "BUG-04": "🟡",
+  "BUG-05": "✅",
+  "BUG-06": "✅",
+  "BUG-07": "✅",
+  "BUG-08": "✅",
+  "BUG-09": "✅",
+  "BUG-10": "✅",
+  "BUG-11": "🔴",
+  "BUG-12": "✅",
+  "BUG-13": "🟡",
+  "BUG-14": "✅",
+  "DEBT-01": "🔴",
+  "DEBT-02": "🟡",
+  "DEBT-03": "✅",
+  "DEBT-04": "🔴",
+  "DEBT-05": "🔴",
+  "DEBT-06": "🔴",
+  "DEBT-07": "⚪",
+  "DEBT-08": "🟡",
+  "DEBT-09": "✅",
+  "DEC-01": "🔵",
+  "DEC-02": "🔵",
+  "DEC-03": "🔵",
+  "DEC-04": "🔵",
+  "DEC-05": "🔵",
+  "DEV-01": "🟡",
+  "DEV-02": "🟡",
+  "DEV-03": "✅",
+  "DEV-04": "✅",
+  "DEV-05": "🟡",
+  "DEV-06": "🟡",
+  "DEV-07": "✅",
+  "DEV-08": "🟡",
+  "FAKE-01": "✅",
+  "FAKE-02": "✅",
+  "FAKE-03": "✅",
+  "FAKE-04": "✅",
+  "FAKE-05": "✅",
+  "FAKE-06": "✅",
+  "FAKE-07": "✅",
+  "FAKE-08": "🔵",
+  "FAKE-09": "🔵",
+  "FAKE-10": "✅",
+  "FAKE-11": "⚪",
+  "GAP-01": "✅",
+  "GAP-02": "✅",
+  "GAP-03": "✅",
+  "GAP-04": "✅",
+  "GAP-05": "✅",
+  "GAP-06": "✅",
+  "GAP-07": "✅",
+  "GAP-08": "✅",
+  "GAP-09": "🟡",
+  "GAP-10": "✅",
+  "GAP-11": "✅",
+  "GAP-12": "✅",
+  "GAP-13": "✅",
+  "GAP-14": "✅",
+  "GAP-15": "✅",
+  "GAP-16": "✅",
+  "GAP-17": "✅",
+  "GAP-18": "🟡",
+  "GAP-19": "🟡",
+  "GAP-20": "🟡",
+  "GAP-21": "✅",
+  "GAP-22": "✅",
+  "GAP-23": "✅",
+  "GAP-24": "✅",
+  "GAP-25": "✅",
+  "GATE-01": "🟡",
+  "GATE-02": "🟡",
+  "GATE-03": "⚪",
+  "GATE-04": "⚪",
+  "GATE-05": "🟡",
+  "STA-01": "🔴",
+  "STA-02": "⚪",
+  "STA-03": "🔴",
+  "STA-04": "🔴",
+  "STA-05": "⚪",
+  "STA-06": "🔴",
+  "STA-07": "🔴",
+  "STA-08": "🔴",
+  "STA-09": "🔴",
+  "STA-10": "🔴",
+  "STA-11": "🔴",
+  "STA-12": "⚪",
+  "STA-13": "⚪",
+  "UX-01": "✅",
+  "UX-02": "✅",
+  "UX-03": "✅",
+  "UX-04": "✅",
+  "UX-05": "✅",
+  "UX-06": "🟡",
+  "UX-07": "🟡",
+  "UX-08": "✅",
+  "UX-09": "✅",
+  "UX-10": "⚪",
+  "UX-11": "✅",
+  "UX-12": "✅",
+  "UX-13": "🟡",
+  "UX-14": "✅",
+  "UX-15": "🟡",
+  "UX-16": "✅",
+  "UX-17": "🟡"
+ },
+ "modules": [
+  {
+   "action": "冷启 → 标题页 → 开始游戏 → 进主城 → 关掉所有自动弹窗。",
+   "commands": "`nc.py serve status` · `nc.py state coverage` · `logcat | grep \"接受前置数据完毕\"`",
+   "domain": "A",
+   "expect": "一次「接受前置数据完毕」，主城直接可见，无连环弹窗；换账号重登数据不串。",
+   "id": "1.1",
+   "issue_ids": [
+    "UX-11"
+   ],
+   "priority": "P3",
+   "status": "🟡 弹窗墙已修（NCPOP + FAR_FUTURE_TM 真机验过），多账号隔离离线验过，冷启全链路待重跑。",
+   "status_char": "🟡",
+   "status_text": "弹窗墙已修（NCPOP + FAR_FUTURE_TM 真机验过），多账号隔离离线验过，冷启全链路待重跑。",
+   "title": "登录 / 账号 / 存档",
+   "traps": "弹窗墙（UX-11）、多账号串档、`OpenState` 不对导致 `os.date` 崩。"
+  },
+  {
+   "action": "选关 → 进战斗 → 胜利 → 结算 → 回关卡列表 → 冷启重进。",
+   "commands": "`nc.py test settlement_writeback` · `probe_p2_gates.py`",
+   "domain": "B",
+   "expect": "关卡解锁推进、首通奖励进包、章节进度条更新、冷启保持。",
+   "id": "1.2",
+   "issue_ids": [],
+   "priority": "P2",
+   "status": "🟡 P0/P1 首通闭环离线验过（共享 `first_clear:<stageId>` + 扇出），真机结算走查待补。",
+   "status_char": "🟡",
+   "status_text": "P0/P1 首通闭环离线验过（共享 `first_clear:<stageId>` + 扇出），真机结算走查待补。",
+   "title": "主线推图 / 战斗",
+   "traps": "`win=False` 也写通关、首通奖励只填 SC 不落背包、结算不扇出任务/成就。"
+  },
+  {
+   "action": "打开人形详情 → 升级/升星/技能升级/算法装配 → 返回 → 重开详情 → 冷启。",
+   "commands": "`probe_hero_state.py` · `probe_ath_full_object.py` · `nc.py test ath_full_object`",
+   "domain": "C",
+   "expect": "等级/星级/技能等级当场变、芯片/算法真实装上、重开和冷启都保持。",
+   "id": "1.3",
+   "issue_ids": [],
+   "priority": "P1",
+   "status": "🟡 亲密度/心智扩容/ATH/一键装配均代码层已修，真机逐项验收见 `HERO_STATE_LIVE_REGRESSION_2026_11_23.md`。",
+   "status_char": "🟡",
+   "status_text": "亲密度/心智扩容/ATH/一键装配均代码层已修，真机逐项验收见 `HERO_STATE_LIVE_REGRESSION_2026_11_23.md`。",
+   "title": "角色 / 人形养成",
+   "traps": "升级回包只 `ret=0` 不更新 hero diff（界面不刷）、算法装配回残缺芯片对象触发 `ArithmeticData error` 卡死（已修，30728 完整对象）。"
+  },
+  {
+   "action": "进芯片页 → 批量安装/卸载 → 看属性数值 → 冷启。",
+   "commands": "`probe_ath_full_object.py` · `nc.py test ath_full_object`",
+   "domain": "D",
+   "expect": "芯片列表数量正确、属性变化真实、无 `ArithmeticData`/nil 崩溃。",
+   "id": "1.4",
+   "issue_ids": [],
+   "priority": "P1",
+   "status": "🟡 完整对象方案已落地并真机取证（`probe_ath_full_object`），UI 逐页走查待补。",
+   "status_char": "🟡",
+   "status_text": "完整对象方案已落地并真机取证（`probe_ath_full_object`），UI 逐页走查待补。",
+   "title": "装备 / 芯片 ATH",
+   "traps": "`batchSize` 硬编码 0 让整页空白（已修）、残缺芯片对象导致卡死（已修）。"
+  },
+  {
+   "action": "进检索页 → 单抽/十连/定向 → 看演出 → 打开背包核对 → 冷启。",
+   "commands": "`nc.py test p2` · 真机演出截图",
+   "domain": "E",
+   "expect": "演出出卡与背包一致、券/货币真实扣除（有真值才扣）、冷启保持。",
+   "id": "1.5",
+   "issue_ids": [
+    "FAKE-03"
+   ],
+   "priority": "P3",
+   "status": "✅ 单抽/定向真机验过（11-14，3012 券真扣、卡真进包）；十连部分数值本地演算。",
+   "status_char": "✅",
+   "status_text": "单抽/定向真机验过（11-14，3012 券真扣、卡真进包）；十连部分数值本地演算。",
+   "title": "检索 / 抽卡",
+   "traps": "`rewardCards` 回包有卡但背包不涨（FAKE-03 已修）、券 1283 服务端无余额真值故不扣（诚实边界）。"
+  },
+  {
+   "action": "进圣灵页 → 改名/升级/进阶/归返 → 看列表 → 重开 → 冷启。",
+   "commands": "`probe_fairy_dorm_state.py`",
+   "domain": "F",
+   "expect": "列表数量变化、星级/技能真实更新、无 `UINFairySkillItem` 空槽 nil 崩溃。",
+   "id": "1.6",
+   "issue_ids": [],
+   "priority": "P3",
+   "status": "✅ 进阶真机验过（11-14，列表 55→54、★★→★★★、冷启保持）；改名/归返离线过。",
+   "status_char": "✅",
+   "status_text": "进阶真机验过（11-14，列表 55→54、★★→★★★、冷启保持）；改名/归返离线过。",
+   "title": "圣灵 / Fairy",
+   "traps": ""
+  },
+  {
+   "action": "进宿舍 → 摆件/编辑 → 领舒适度奖励 → 看背包 → 冷启。",
+   "commands": "`nc.py test dorm_comfort_grant`",
+   "domain": "G",
+   "expect": "布局保存、奖励按档真发（弹窗与背包一致）、不再弹「已领」。",
+   "id": "1.7",
+   "issue_ids": [
+    "FAKE-02"
+   ],
+   "priority": "P3",
+   "status": "✅ 舒适度领奖真机验过；摆件编辑离线过。",
+   "status_char": "✅",
+   "status_text": "舒适度领奖真机验过；摆件编辑离线过。",
+   "title": "宿舍 / 家园",
+   "traps": "舒适度领奖只记日志不发货（FAKE-02 已修）。"
+  },
+  {
+   "action": "进商店 → 标准购置/刷新 → 领道具礼包/月卡 → 意识升维基金解锁领取 → 看背包 → 冷启。",
+   "commands": "`nc.py test explore_fund` · `nc.py test pay_catalog` · `probe_p2_gates.py`",
+   "domain": "H",
+   "expect": "货架非空、刷新出真货、礼包按实际内容到账、点解锁**不跳真支付**而直接假充值成功、基金高级档到账 3001 而非默认货币、限购生效。",
+   "id": "1.8",
+   "issue_ids": [
+    "FAKE-10",
+    "UX-01"
+   ],
+   "priority": "P0",
+   "status": "🟡 商店/月卡/礼包离线+部分真机验过；**基金真机 UI 待点验**（服务端 32 项自检 + 直连烟测过，入口被弹窗遮挡未点到）。",
+   "status_char": "🟡",
+   "status_text": "商店/月卡/礼包离线+部分真机验过；**基金真机 UI 待点验**（服务端 32 项自检 + 直连烟测过，入口被弹窗遮挡未点到）。",
+   "title": "商店 / 付费",
+   "traps": "`freeFreshTm=0` 让整页白（UX-01 已修）、批量购买空包（FAKE-10 已修）、基金落 `__default__` 货币（本轮已修）、基金 diff 被清成空包（本轮补登记）。"
+  },
+  {
+   "action": "打开任务 → 提交/领奖 → 成就页领等级奖 → 邮件领取/删除/收藏 → 签到 → 看背包 → 冷启。",
+   "commands": "`nc.py test quest_claim_ledger` · `nc.py test progress_achievement` · `nc.py test mail_claim`",
+   "domain": "I",
+   "expect": "奖励按配置真发、已领变灰、邮件从列表移走、签到按天不重复、冷启保持。",
+   "id": "1.9",
+   "issue_ids": [
+    "BND-02"
+   ],
+   "priority": "P1",
+   "status": "🟡 6 条任务/成就领奖 + 3 条邮件已离线修；**16 领奖 + 2 结算仍卡 BND-02 无真值**（不造进度）。",
+   "status_char": "🟡",
+   "status_text": "6 条任务/成就领奖 + 3 条邮件已离线修；**16 领奖 + 2 结算仍卡 BND-02 无真值**（不造进度）。",
+   "title": "任务 / 成就 / 邮件 / 签到",
+   "traps": "弹窗有奖励背包不加（假发货）、领完邮件还在（30607/30611 diff 被清，已登记）、`_CLAIMED=set()` 冷启失效（P0 已修）。"
+  },
+  {
+   "action": "主界面进问答活动 → 看到题目 → 答对 → 看进度/答对数 → 领奖 → 冷启。",
+   "commands": "直连探 33742/33745 · `nc.py test activity_answer` · `nc.py test cycle_truth`",
+   "domain": "J",
+   "expect": "题目区非空（不是整片空白）、答对进度+1、奖励按答对数真发、无 `QAData nil` 崩溃。",
+   "id": "1.10",
+   "issue_ids": [
+    "UX-17"
+   ],
+   "priority": "P0",
+   "status": "🟡 **数据链真机已实证**（33742 回 `activityAnswer actId=6/order=151/choice=0`，解包条件成立即显示）；**答题页 UI 可见性未点开验证**。",
+   "status_char": "🟡",
+   "status_text": "**数据链真机已实证**（33742 回 `activityAnswer actId=6/order=151/choice=0`，解包条件成立即显示）；**答题页 UI 可见性未点开验证**。",
+   "title": "麦戈拉知识问答 / 限时周问答",
+   "traps": "旧 order 144 过期被剥离导致 `_dataDic` 空（UX-17，本轮已修）；1760「答对10题」无真值（本轮已接 provider）；33707 空帧让公众号页崩（已修）。"
+  },
+  {
+   "action": "进活动页 → 横滑卡片 → 点各活动卡 → 点底 tab → 返回主城 → 冷启。",
+   "commands": "`net_switch offline --relaunch-game` 后按 UX-15 复跑路径走查",
+   "domain": "J",
+   "expect": "卡片有图有字、点哪张进哪张、底 tab 切换正常、返回可用、回主城不弹窗、不偶发卡死。",
+   "id": "1.11",
+   "issue_ids": [
+    "UX-03",
+    "UX-04",
+    "UX-15"
+   ],
+   "priority": "P0",
+   "status": "🟡 UX-03/04 已修验；UX-15 未修（有复现路径与日志，因果未证明）；公众号页卡死本轮已修并真机零 Error。",
+   "status_char": "🟡",
+   "status_text": "UX-03/04 已修验；UX-15 未修（有复现路径与日志，因果未证明）；公众号页卡死本轮已修并真机零 Error。",
+   "title": "活动中心",
+   "traps": "页签挤成红方块（UX-03 已修）、活动主窗口 stale id 点不进（UX-04 已修）、**偶发 UI 交互层卡死（UX-15 🟡，根因待定，1/4 轮复现）**。"
+  },
+  {
+   "action": "进探索 → 走层 → 选芯片 → 结算 → 战棋开局/落子 → 冷启。",
+   "commands": "`nc.py test exploration_flow` · `nc.py test battle_warchess`",
+   "domain": "B/M",
+   "expect": "地图/事件有内容、选芯片界面不空、战棋棋盘可交互、结算奖励进包。",
+   "id": "1.12",
+   "issue_ids": [],
+   "priority": "P2",
+   "status": "🟡 探索层流程 4 条真机验过；地图/事件数值仍本地占位（诚实边界）。",
+   "status_char": "🟡",
+   "status_text": "探索层流程 4 条真机验过；地图/事件数值仍本地占位（诚实边界）。",
+   "title": "探索 / 战斗演出 / 战棋",
+   "traps": "diff 被清导致 chipList 空、30305 被清成 0B 点格子没反应（已登记白名单）。"
+  },
+  {
+   "action": "进好友/公会页 → 点助战/申请 → 看反馈。",
+   "commands": "",
+   "domain": "K",
+   "expect": "单机离线不该假装联机；要么明确提示不可用，要么回空包不崩。",
+   "id": "1.13",
+   "issue_ids": [],
+   "priority": "",
+   "status": "⚪ 已裁定单机长期搁置；347xx 好友助战 10 条已无害化回空 ack。**不列为可玩验收项**。",
+   "status_char": "⚪",
+   "status_text": "已裁定单机长期搁置；347xx 好友助战 10 条已无害化回空 ack。**不列为可玩验收项**。",
+   "title": "社交 / 公会 / 好友",
+   "traps": ""
+  },
+  {
+   "action": "打开公告 → 看正文 → 改签名/名片 → 拍照买皮肤 → 换肤 → 冷启。",
+   "commands": "`nc.py test archive` · `nc.py test user_brief_replay`",
+   "domain": "L",
+   "expect": "公告第一眼有正文（不是白页）、签名/名片保存、换肤即时生效。",
+   "id": "1.14",
+   "issue_ids": [
+    "UX-12",
+    "UX-16"
+   ],
+   "priority": "P3",
+   "status": "🟡 公告/倒计时真机验过；档案室 11 类写协议离线过。",
+   "status_char": "🟡",
+   "status_text": "公告/倒计时真机验过；档案室 11 类写协议离线过。",
+   "title": "系统杂项",
+   "traps": "公告默认页签空导致白页（UX-12 已修验）、倒计时占位符（UX-16 已修验）。"
+  }
+ ],
+ "source": {
+  "criteria": "server/data/verify_source.json",
+  "feature_columns": 10,
+  "generator": "tools/ops/gen_machine_inputs.py",
+  "issues": "server/data/issues_registry.json"
+ },
+ "systems": [
+  "问答活动",
+  "任务系统/周常",
+  "标准行动（战令24）",
+  "活动中心 type38",
+  "加工厂",
+  "宿舍/家园",
+  "社交/公会（单机边界）",
+  "登录栈 / 主城",
+  "登录栈 / 弹窗",
+  "账号管理",
+  "账号管理 / 真·新号",
+  "主线关卡",
+  "主线关卡 / 任务系统",
+  "角色养成",
+  "芯片 / ATH",
+  "检索 / 抽卡",
+  "圣灵",
+  "商店 / 常驻物资",
+  "商店 / 刷新店",
+  "礼包 / 月卡 / 支付",
+  "任务系统 / 主线任务",
+  "成就",
+  "邮件",
+  "签到",
+  "任务系统 / 活跃度",
+  "探索",
+  "战棋",
+  "公告",
+  "用户名片/签名",
+  "主城 / 倒计时",
+  "换肤"
+ ]
+}

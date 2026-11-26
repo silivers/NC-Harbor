@@ -1,0 +1,1001 @@
+{
+ "areas": {
+  "BND": {
+   "allowed": [
+    "⚪"
+   ],
+   "label": "BND 已裁定",
+   "overview": [
+    9,
+    0,
+    0,
+    0,
+    0,
+    9
+   ]
+  },
+  "BUG": {
+   "allowed": [
+    "✅",
+    "🔴",
+    "🔵",
+    "🟡"
+   ],
+   "label": "BUG 工程缺陷",
+   "overview": [
+    14,
+    1,
+    2,
+    10,
+    1,
+    0
+   ]
+  },
+  "DEBT": {
+   "allowed": [
+    "⚪",
+    "✅",
+    "🔴",
+    "🟡"
+   ],
+   "label": "DEBT 技术债",
+   "overview": [
+    9,
+    4,
+    2,
+    2,
+    0,
+    1
+   ]
+  },
+  "DEC": {
+   "allowed": [
+    "🔵"
+   ],
+   "label": "DEC 待决策",
+   "overview": [
+    5,
+    0,
+    0,
+    0,
+    5,
+    0
+   ]
+  },
+  "DEV": {
+   "allowed": [
+    "✅",
+    "🟡"
+   ],
+   "label": "DEV 待真机",
+   "overview": [
+    8,
+    0,
+    5,
+    3,
+    0,
+    0
+   ]
+  },
+  "FAKE": {
+   "allowed": [
+    "⚪",
+    "✅",
+    "🔴",
+    "🔵"
+   ],
+   "label": "FAKE 假成功",
+   "overview": [
+    11,
+    0,
+    0,
+    8,
+    2,
+    1
+   ]
+  },
+  "GAP": {
+   "allowed": [
+    "✅",
+    "🔴",
+    "🟡"
+   ],
+   "label": "GAP 协议缺口",
+   "overview": [
+    25,
+    0,
+    4,
+    21,
+    0,
+    0
+   ]
+  },
+  "GATE": {
+   "allowed": [
+    "⚪",
+    "🟡"
+   ],
+   "label": "GATE 前置校验",
+   "overview": [
+    5,
+    0,
+    3,
+    0,
+    0,
+    2
+   ]
+  },
+  "STA": {
+   "allowed": [
+    "⚪",
+    "🔴"
+   ],
+   "label": "STA 状态回灌",
+   "overview": [
+    13,
+    9,
+    0,
+    0,
+    0,
+    4
+   ]
+  },
+  "UX": {
+   "allowed": [
+    "⚪",
+    "✅",
+    "🔴",
+    "🟡"
+   ],
+   "label": "UX 用户可感知",
+   "overview": [
+    17,
+    0,
+    5,
+    11,
+    0,
+    1
+   ]
+  }
+ },
+ "declared_total": 116,
+ "rows": [
+  {
+   "area": "UX",
+   "id": "UX-01",
+   "md_refs": [],
+   "num": 1,
+   "status": "✅"
+  },
+  {
+   "area": "UX",
+   "id": "UX-02",
+   "md_refs": [],
+   "num": 2,
+   "status": "✅"
+  },
+  {
+   "area": "UX",
+   "id": "UX-03",
+   "md_refs": [],
+   "num": 3,
+   "status": "✅"
+  },
+  {
+   "area": "UX",
+   "id": "UX-04",
+   "md_refs": [],
+   "num": 4,
+   "status": "✅"
+  },
+  {
+   "area": "UX",
+   "id": "UX-05",
+   "md_refs": [],
+   "num": 5,
+   "status": "✅"
+  },
+  {
+   "area": "UX",
+   "id": "UX-06",
+   "md_refs": [],
+   "num": 6,
+   "status": "🟡"
+  },
+  {
+   "area": "UX",
+   "id": "UX-07",
+   "md_refs": [],
+   "num": 7,
+   "status": "🟡"
+  },
+  {
+   "area": "UX",
+   "id": "UX-08",
+   "md_refs": [],
+   "num": 8,
+   "status": "✅"
+  },
+  {
+   "area": "UX",
+   "id": "UX-09",
+   "md_refs": [],
+   "num": 9,
+   "status": "✅"
+  },
+  {
+   "area": "UX",
+   "id": "UX-10",
+   "md_refs": [],
+   "num": 10,
+   "status": "⚪"
+  },
+  {
+   "area": "UX",
+   "id": "UX-11",
+   "md_refs": [],
+   "num": 11,
+   "status": "✅"
+  },
+  {
+   "area": "UX",
+   "id": "UX-12",
+   "md_refs": [],
+   "num": 12,
+   "status": "✅"
+  },
+  {
+   "area": "UX",
+   "id": "UX-13",
+   "md_refs": [],
+   "num": 13,
+   "status": "🟡"
+  },
+  {
+   "area": "UX",
+   "id": "UX-14",
+   "md_refs": [],
+   "num": 14,
+   "status": "✅"
+  },
+  {
+   "area": "UX",
+   "id": "UX-15",
+   "md_refs": [],
+   "num": 15,
+   "status": "🟡"
+  },
+  {
+   "area": "UX",
+   "id": "UX-16",
+   "md_refs": [],
+   "num": 16,
+   "status": "✅"
+  },
+  {
+   "area": "UX",
+   "id": "UX-17",
+   "md_refs": [
+    "功能说明"
+   ],
+   "num": 17,
+   "status": "🟡"
+  },
+  {
+   "area": "FAKE",
+   "id": "FAKE-01",
+   "md_refs": [],
+   "num": 1,
+   "status": "✅"
+  },
+  {
+   "area": "FAKE",
+   "id": "FAKE-02",
+   "md_refs": [],
+   "num": 2,
+   "status": "✅"
+  },
+  {
+   "area": "FAKE",
+   "id": "FAKE-03",
+   "md_refs": [],
+   "num": 3,
+   "status": "✅"
+  },
+  {
+   "area": "FAKE",
+   "id": "FAKE-04",
+   "md_refs": [
+    "状态说明"
+   ],
+   "num": 4,
+   "status": "✅"
+  },
+  {
+   "area": "FAKE",
+   "id": "FAKE-05",
+   "md_refs": [],
+   "num": 5,
+   "status": "✅"
+  },
+  {
+   "area": "FAKE",
+   "id": "FAKE-06",
+   "md_refs": [
+    "状态说明"
+   ],
+   "num": 6,
+   "status": "✅"
+  },
+  {
+   "area": "FAKE",
+   "id": "FAKE-07",
+   "md_refs": [
+    "状态说明"
+   ],
+   "num": 7,
+   "status": "✅"
+  },
+  {
+   "area": "FAKE",
+   "id": "FAKE-08",
+   "md_refs": [],
+   "num": 8,
+   "status": "🔵"
+  },
+  {
+   "area": "FAKE",
+   "id": "FAKE-09",
+   "md_refs": [],
+   "num": 9,
+   "status": "🔵"
+  },
+  {
+   "area": "FAKE",
+   "id": "FAKE-10",
+   "md_refs": [],
+   "num": 10,
+   "status": "✅"
+  },
+  {
+   "area": "FAKE",
+   "id": "FAKE-11",
+   "md_refs": [],
+   "num": 11,
+   "status": "⚪"
+  },
+  {
+   "area": "GATE",
+   "id": "GATE-01",
+   "md_refs": [],
+   "num": 1,
+   "status": "🟡"
+  },
+  {
+   "area": "GATE",
+   "id": "GATE-02",
+   "md_refs": [],
+   "num": 2,
+   "status": "🟡"
+  },
+  {
+   "area": "GATE",
+   "id": "GATE-03",
+   "md_refs": [],
+   "num": 3,
+   "status": "⚪"
+  },
+  {
+   "area": "GATE",
+   "id": "GATE-04",
+   "md_refs": [],
+   "num": 4,
+   "status": "⚪"
+  },
+  {
+   "area": "GATE",
+   "id": "GATE-05",
+   "md_refs": [],
+   "num": 5,
+   "status": "🟡"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-01",
+   "md_refs": [],
+   "num": 1,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-02",
+   "md_refs": [],
+   "num": 2,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-03",
+   "md_refs": [],
+   "num": 3,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-04",
+   "md_refs": [],
+   "num": 4,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-05",
+   "md_refs": [],
+   "num": 5,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-06",
+   "md_refs": [],
+   "num": 6,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-07",
+   "md_refs": [],
+   "num": 7,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-08",
+   "md_refs": [],
+   "num": 8,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-09",
+   "md_refs": [],
+   "num": 9,
+   "status": "🟡"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-10",
+   "md_refs": [],
+   "num": 10,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-11",
+   "md_refs": [],
+   "num": 11,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-12",
+   "md_refs": [],
+   "num": 12,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-13",
+   "md_refs": [],
+   "num": 13,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-14",
+   "md_refs": [],
+   "num": 14,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-15",
+   "md_refs": [],
+   "num": 15,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-16",
+   "md_refs": [],
+   "num": 16,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-17",
+   "md_refs": [],
+   "num": 17,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-18",
+   "md_refs": [],
+   "num": 18,
+   "status": "🟡"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-19",
+   "md_refs": [],
+   "num": 19,
+   "status": "🟡"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-20",
+   "md_refs": [],
+   "num": 20,
+   "status": "🟡"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-21",
+   "md_refs": [],
+   "num": 21,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-22",
+   "md_refs": [],
+   "num": 22,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-23",
+   "md_refs": [],
+   "num": 23,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-24",
+   "md_refs": [],
+   "num": 24,
+   "status": "✅"
+  },
+  {
+   "area": "GAP",
+   "id": "GAP-25",
+   "md_refs": [],
+   "num": 25,
+   "status": "✅"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-01",
+   "md_refs": [],
+   "num": 1,
+   "status": "✅"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-02",
+   "md_refs": [],
+   "num": 2,
+   "status": "🔵"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-03",
+   "md_refs": [],
+   "num": 3,
+   "status": "✅"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-04",
+   "md_refs": [],
+   "num": 4,
+   "status": "🟡"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-05",
+   "md_refs": [],
+   "num": 5,
+   "status": "✅"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-06",
+   "md_refs": [],
+   "num": 6,
+   "status": "✅"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-07",
+   "md_refs": [],
+   "num": 7,
+   "status": "✅"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-08",
+   "md_refs": [],
+   "num": 8,
+   "status": "✅"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-09",
+   "md_refs": [],
+   "num": 9,
+   "status": "✅"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-10",
+   "md_refs": [],
+   "num": 10,
+   "status": "✅"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-11",
+   "md_refs": [],
+   "num": 11,
+   "status": "🔴"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-12",
+   "md_refs": [],
+   "num": 12,
+   "status": "✅"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-13",
+   "md_refs": [],
+   "num": 13,
+   "status": "🟡"
+  },
+  {
+   "area": "BUG",
+   "id": "BUG-14",
+   "md_refs": [],
+   "num": 14,
+   "status": "✅"
+  },
+  {
+   "area": "STA",
+   "id": "STA-01",
+   "md_refs": [],
+   "num": 1,
+   "status": "🔴"
+  },
+  {
+   "area": "STA",
+   "id": "STA-02",
+   "md_refs": [],
+   "num": 2,
+   "status": "⚪"
+  },
+  {
+   "area": "STA",
+   "id": "STA-03",
+   "md_refs": [],
+   "num": 3,
+   "status": "🔴"
+  },
+  {
+   "area": "STA",
+   "id": "STA-04",
+   "md_refs": [],
+   "num": 4,
+   "status": "🔴"
+  },
+  {
+   "area": "STA",
+   "id": "STA-05",
+   "md_refs": [],
+   "num": 5,
+   "status": "⚪"
+  },
+  {
+   "area": "STA",
+   "id": "STA-06",
+   "md_refs": [],
+   "num": 6,
+   "status": "🔴"
+  },
+  {
+   "area": "STA",
+   "id": "STA-07",
+   "md_refs": [],
+   "num": 7,
+   "status": "🔴"
+  },
+  {
+   "area": "STA",
+   "id": "STA-08",
+   "md_refs": [],
+   "num": 8,
+   "status": "🔴"
+  },
+  {
+   "area": "STA",
+   "id": "STA-09",
+   "md_refs": [],
+   "num": 9,
+   "status": "🔴"
+  },
+  {
+   "area": "STA",
+   "id": "STA-10",
+   "md_refs": [],
+   "num": 10,
+   "status": "🔴"
+  },
+  {
+   "area": "STA",
+   "id": "STA-11",
+   "md_refs": [],
+   "num": 11,
+   "status": "🔴"
+  },
+  {
+   "area": "STA",
+   "id": "STA-12",
+   "md_refs": [],
+   "num": 12,
+   "status": "⚪"
+  },
+  {
+   "area": "STA",
+   "id": "STA-13",
+   "md_refs": [],
+   "num": 13,
+   "status": "⚪"
+  },
+  {
+   "area": "DEC",
+   "id": "DEC-01",
+   "md_refs": [],
+   "num": 1,
+   "status": "🔵"
+  },
+  {
+   "area": "DEC",
+   "id": "DEC-02",
+   "md_refs": [],
+   "num": 2,
+   "status": "🔵"
+  },
+  {
+   "area": "DEC",
+   "id": "DEC-03",
+   "md_refs": [],
+   "num": 3,
+   "status": "🔵"
+  },
+  {
+   "area": "DEC",
+   "id": "DEC-04",
+   "md_refs": [],
+   "num": 4,
+   "status": "🔵"
+  },
+  {
+   "area": "DEC",
+   "id": "DEC-05",
+   "md_refs": [],
+   "num": 5,
+   "status": "🔵"
+  },
+  {
+   "area": "BND",
+   "id": "BND-01",
+   "md_refs": [
+    "边界说明"
+   ],
+   "num": 1,
+   "status": "⚪"
+  },
+  {
+   "area": "BND",
+   "id": "BND-02",
+   "md_refs": [],
+   "num": 2,
+   "status": "⚪"
+  },
+  {
+   "area": "BND",
+   "id": "BND-03",
+   "md_refs": [
+    "边界说明"
+   ],
+   "num": 3,
+   "status": "⚪"
+  },
+  {
+   "area": "BND",
+   "id": "BND-04",
+   "md_refs": [],
+   "num": 4,
+   "status": "⚪"
+  },
+  {
+   "area": "BND",
+   "id": "BND-05",
+   "md_refs": [],
+   "num": 5,
+   "status": "⚪"
+  },
+  {
+   "area": "BND",
+   "id": "BND-06",
+   "md_refs": [],
+   "num": 6,
+   "status": "⚪"
+  },
+  {
+   "area": "BND",
+   "id": "BND-07",
+   "md_refs": [],
+   "num": 7,
+   "status": "⚪"
+  },
+  {
+   "area": "BND",
+   "id": "BND-08",
+   "md_refs": [],
+   "num": 8,
+   "status": "⚪"
+  },
+  {
+   "area": "BND",
+   "id": "BND-09",
+   "md_refs": [],
+   "num": 9,
+   "status": "⚪"
+  },
+  {
+   "area": "DEV",
+   "id": "DEV-01",
+   "md_refs": [],
+   "num": 1,
+   "status": "🟡"
+  },
+  {
+   "area": "DEV",
+   "id": "DEV-02",
+   "md_refs": [],
+   "num": 2,
+   "status": "🟡"
+  },
+  {
+   "area": "DEV",
+   "id": "DEV-03",
+   "md_refs": [],
+   "num": 3,
+   "status": "✅"
+  },
+  {
+   "area": "DEV",
+   "id": "DEV-04",
+   "md_refs": [],
+   "num": 4,
+   "status": "✅"
+  },
+  {
+   "area": "DEV",
+   "id": "DEV-05",
+   "md_refs": [],
+   "num": 5,
+   "status": "🟡"
+  },
+  {
+   "area": "DEV",
+   "id": "DEV-06",
+   "md_refs": [],
+   "num": 6,
+   "status": "🟡"
+  },
+  {
+   "area": "DEV",
+   "id": "DEV-07",
+   "md_refs": [],
+   "num": 7,
+   "status": "✅"
+  },
+  {
+   "area": "DEV",
+   "id": "DEV-08",
+   "md_refs": [
+    "状态说明"
+   ],
+   "num": 8,
+   "status": "🟡"
+  },
+  {
+   "area": "DEBT",
+   "id": "DEBT-01",
+   "md_refs": [],
+   "num": 1,
+   "status": "🔴"
+  },
+  {
+   "area": "DEBT",
+   "id": "DEBT-02",
+   "md_refs": [],
+   "num": 2,
+   "status": "🟡"
+  },
+  {
+   "area": "DEBT",
+   "id": "DEBT-03",
+   "md_refs": [],
+   "num": 3,
+   "status": "✅"
+  },
+  {
+   "area": "DEBT",
+   "id": "DEBT-04",
+   "md_refs": [],
+   "num": 4,
+   "status": "🔴"
+  },
+  {
+   "area": "DEBT",
+   "id": "DEBT-05",
+   "md_refs": [],
+   "num": 5,
+   "status": "🔴"
+  },
+  {
+   "area": "DEBT",
+   "id": "DEBT-06",
+   "md_refs": [],
+   "num": 6,
+   "status": "🔴"
+  },
+  {
+   "area": "DEBT",
+   "id": "DEBT-07",
+   "md_refs": [],
+   "num": 7,
+   "status": "⚪"
+  },
+  {
+   "area": "DEBT",
+   "id": "DEBT-08",
+   "md_refs": [],
+   "num": 8,
+   "status": "🟡"
+  },
+  {
+   "area": "DEBT",
+   "id": "DEBT-09",
+   "md_refs": [],
+   "num": 9,
+   "status": "✅"
+  }
+ ],
+ "source": {
+  "generator": "tools/ops/gen_machine_inputs.py",
+  "registry": "server/data/issues_registry.json"
+ },
+ "statuses": [
+  "🔴",
+  "🟡",
+  "✅",
+  "🔵",
+  "⚪"
+ ]
+}

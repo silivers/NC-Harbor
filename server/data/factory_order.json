@@ -1,0 +1,597 @@
+{
+  "_source": "LuaConfigs.factory_order.lua (xLua Lua5.3 chunk, runtime-header + lupa.lua53 加载)",
+  "_sha256": "3cc84f12003e17d9113aeff9436bf603956e54d3fe6f8c4d53b30de5d22c3572",
+  "_NOTICE": "官服官方配方真值；outPutItemNum/raw_material/time_cost 缺省由表 metatable __index 补齐（缺省 outPutItemNum=1, raw_material={}, time_cost=360），不是 nil/0，已用 lupa.lua53 运行时加载官方 chunk 实测；产出 = outPutItemNum × num。勿手改，用 tools/ops/dump_factory_order.py 重生成。",
+  "orders": {
+    "1": {
+      "outPutItemId": 1003,
+      "outPutItemNum": 1200,
+      "time_cost": 7200,
+      "raw_material": {}
+    },
+    "2": {
+      "outPutItemId": 1004,
+      "outPutItemNum": 50,
+      "time_cost": 7200,
+      "raw_material": {}
+    },
+    "3": {
+      "outPutItemId": 1113,
+      "outPutItemNum": 1,
+      "time_cost": 120,
+      "raw_material": {}
+    },
+    "4": {
+      "outPutItemId": 1101,
+      "outPutItemNum": 1,
+      "time_cost": 120,
+      "raw_material": {}
+    },
+    "5": {
+      "outPutItemId": 1107,
+      "outPutItemNum": 1,
+      "time_cost": 120,
+      "raw_material": {}
+    },
+    "6": {
+      "outPutItemId": 1102,
+      "outPutItemNum": 1,
+      "time_cost": 240,
+      "raw_material": {}
+    },
+    "7": {
+      "outPutItemId": 1108,
+      "outPutItemNum": 1,
+      "time_cost": 240,
+      "raw_material": {}
+    },
+    "8": {
+      "outPutItemId": 1114,
+      "outPutItemNum": 1,
+      "time_cost": 240,
+      "raw_material": {}
+    },
+    "9": {
+      "outPutItemId": 1103,
+      "outPutItemNum": 1,
+      "time_cost": 360,
+      "raw_material": {}
+    },
+    "10": {
+      "outPutItemId": 1115,
+      "outPutItemNum": 1,
+      "time_cost": 360,
+      "raw_material": {}
+    },
+    "11": {
+      "outPutItemId": 1109,
+      "outPutItemNum": 1,
+      "time_cost": 360,
+      "raw_material": {}
+    },
+    "12": {
+      "outPutItemId": 5001,
+      "outPutItemNum": 1,
+      "time_cost": 60,
+      "raw_material": {
+        "1101": 3,
+        "1113": 2,
+        "1107": 2
+      }
+    },
+    "13": {
+      "outPutItemId": 5002,
+      "outPutItemNum": 1,
+      "time_cost": 360,
+      "raw_material": {
+        "1108": 7,
+        "1107": 9,
+        "1103": 6
+      }
+    },
+    "14": {
+      "outPutItemId": 3005,
+      "outPutItemNum": 1,
+      "time_cost": 30,
+      "raw_material": {
+        "1101": 12,
+        "1113": 12,
+        "1107": 12
+      }
+    },
+    "15": {
+      "outPutItemId": 6003,
+      "outPutItemNum": 1,
+      "time_cost": 30,
+      "raw_material": {
+        "1004": 100,
+        "1008": 150
+      }
+    },
+    "16": {
+      "outPutItemId": 8030,
+      "outPutItemNum": 1,
+      "time_cost": 360,
+      "raw_material": {
+        "1004": 20,
+        "1008": 50
+      }
+    },
+    "17": {
+      "outPutItemId": 8031,
+      "outPutItemNum": 1,
+      "time_cost": 720,
+      "raw_material": {
+        "1004": 50,
+        "1008": 100
+      }
+    },
+    "18": {
+      "outPutItemId": 8032,
+      "outPutItemNum": 1,
+      "time_cost": 1440,
+      "raw_material": {
+        "1004": 100,
+        "1008": 150
+      }
+    },
+    "19": {
+      "outPutItemId": 3100,
+      "outPutItemNum": 1,
+      "time_cost": 1200,
+      "raw_material": {
+        "1101": 6,
+        "1113": 8,
+        "1107": 6
+      }
+    },
+    "20": {
+      "outPutItemId": 3103,
+      "outPutItemNum": 1,
+      "time_cost": 1200,
+      "raw_material": {
+        "1101": 6,
+        "1113": 6,
+        "1107": 8
+      }
+    },
+    "21": {
+      "outPutItemId": 3106,
+      "outPutItemNum": 1,
+      "time_cost": 1200,
+      "raw_material": {
+        "1101": 4,
+        "1113": 6,
+        "1107": 10
+      }
+    },
+    "22": {
+      "outPutItemId": 3109,
+      "outPutItemNum": 1,
+      "time_cost": 1200,
+      "raw_material": {
+        "1101": 6,
+        "1113": 10,
+        "1107": 4
+      }
+    },
+    "23": {
+      "outPutItemId": 3110,
+      "outPutItemNum": 1,
+      "time_cost": 1200,
+      "raw_material": {
+        "1101": 10,
+        "1113": 4,
+        "1107": 6
+      }
+    },
+    "24": {
+      "outPutItemId": 3115,
+      "outPutItemNum": 1,
+      "time_cost": 1200,
+      "raw_material": {
+        "1101": 4,
+        "1113": 8,
+        "1107": 8
+      }
+    },
+    "25": {
+      "outPutItemId": 3118,
+      "outPutItemNum": 1,
+      "time_cost": 1200,
+      "raw_material": {
+        "1101": 4,
+        "1113": 10,
+        "1107": 6
+      }
+    },
+    "26": {
+      "outPutItemId": 3121,
+      "outPutItemNum": 1,
+      "time_cost": 1200,
+      "raw_material": {
+        "1101": 6,
+        "1113": 4,
+        "1107": 10
+      }
+    },
+    "27": {
+      "outPutItemId": 3101,
+      "outPutItemNum": 1,
+      "time_cost": 2280,
+      "raw_material": {
+        "1108": 8,
+        "1102": 12,
+        "1114": 8
+      }
+    },
+    "28": {
+      "outPutItemId": 3104,
+      "outPutItemNum": 1,
+      "time_cost": 2280,
+      "raw_material": {
+        "1108": 8,
+        "1102": 8,
+        "1114": 12
+      }
+    },
+    "29": {
+      "outPutItemId": 3107,
+      "outPutItemNum": 1,
+      "time_cost": 2280,
+      "raw_material": {
+        "1108": 10,
+        "1102": 10,
+        "1114": 8
+      }
+    },
+    "30": {
+      "outPutItemId": 3111,
+      "outPutItemNum": 1,
+      "time_cost": 2280,
+      "raw_material": {
+        "1108": 6,
+        "1102": 12,
+        "1114": 10
+      }
+    },
+    "31": {
+      "outPutItemId": 3112,
+      "outPutItemNum": 1,
+      "time_cost": 2280,
+      "raw_material": {
+        "1108": 8,
+        "1102": 10,
+        "1114": 10
+      }
+    },
+    "32": {
+      "outPutItemId": 3116,
+      "outPutItemNum": 1,
+      "time_cost": 2280,
+      "raw_material": {
+        "1108": 10,
+        "1102": 8,
+        "1114": 10
+      }
+    },
+    "33": {
+      "outPutItemId": 3119,
+      "outPutItemNum": 1,
+      "time_cost": 2280,
+      "raw_material": {
+        "1108": 8,
+        "1102": 12,
+        "1114": 8
+      }
+    },
+    "34": {
+      "outPutItemId": 3122,
+      "outPutItemNum": 1,
+      "time_cost": 2280,
+      "raw_material": {
+        "1108": 12,
+        "1102": 8,
+        "1114": 8
+      }
+    },
+    "35": {
+      "outPutItemId": 3102,
+      "outPutItemNum": 1,
+      "time_cost": 5940,
+      "raw_material": {
+        "1109": 12,
+        "1115": 14,
+        "1103": 20
+      }
+    },
+    "36": {
+      "outPutItemId": 3105,
+      "outPutItemNum": 1,
+      "time_cost": 5940,
+      "raw_material": {
+        "1109": 20,
+        "1115": 12,
+        "1103": 14
+      }
+    },
+    "37": {
+      "outPutItemId": 3108,
+      "outPutItemNum": 1,
+      "time_cost": 5940,
+      "raw_material": {
+        "1109": 14,
+        "1115": 12,
+        "1103": 20
+      }
+    },
+    "38": {
+      "outPutItemId": 3113,
+      "outPutItemNum": 1,
+      "time_cost": 5940,
+      "raw_material": {
+        "1109": 12,
+        "1115": 20,
+        "1103": 14
+      }
+    },
+    "39": {
+      "outPutItemId": 3114,
+      "outPutItemNum": 1,
+      "time_cost": 5940,
+      "raw_material": {
+        "1109": 20,
+        "1115": 14,
+        "1103": 12
+      }
+    },
+    "40": {
+      "outPutItemId": 3117,
+      "outPutItemNum": 1,
+      "time_cost": 5940,
+      "raw_material": {
+        "1109": 14,
+        "1115": 12,
+        "1103": 20
+      }
+    },
+    "41": {
+      "outPutItemId": 3120,
+      "outPutItemNum": 1,
+      "time_cost": 5940,
+      "raw_material": {
+        "1109": 12,
+        "1115": 20,
+        "1103": 14
+      }
+    },
+    "42": {
+      "outPutItemId": 3123,
+      "outPutItemNum": 1,
+      "time_cost": 5940,
+      "raw_material": {
+        "1109": 20,
+        "1115": 14,
+        "1103": 12
+      }
+    },
+    "43": {
+      "outPutItemId": 1821,
+      "outPutItemNum": 1,
+      "time_cost": 360,
+      "raw_material": {
+        "1816": 3,
+        "1102": 15,
+        "1115": 13
+      }
+    },
+    "44": {
+      "outPutItemId": 1822,
+      "outPutItemNum": 1,
+      "time_cost": 360,
+      "raw_material": {
+        "1108": 15,
+        "1109": 13,
+        "1817": 3
+      }
+    },
+    "45": {
+      "outPutItemId": 1823,
+      "outPutItemNum": 1,
+      "time_cost": 360,
+      "raw_material": {
+        "1818": 3,
+        "1102": 15,
+        "1103": 13
+      }
+    },
+    "46": {
+      "outPutItemId": 1824,
+      "outPutItemNum": 1,
+      "time_cost": 360,
+      "raw_material": {
+        "1819": 3,
+        "1114": 15,
+        "1103": 13
+      }
+    },
+    "47": {
+      "outPutItemId": 1825,
+      "outPutItemNum": 1,
+      "time_cost": 360,
+      "raw_material": {
+        "1108": 15,
+        "1820": 3,
+        "1115": 13
+      }
+    },
+    "48": {
+      "outPutItemId": 6001,
+      "outPutItemNum": 1,
+      "time_cost": 60,
+      "raw_material": {
+        "1004": 20,
+        "1008": 2
+      }
+    },
+    "49": {
+      "outPutItemId": 6002,
+      "outPutItemNum": 1,
+      "time_cost": 180,
+      "raw_material": {
+        "1004": 100,
+        "1008": 10
+      }
+    },
+    "50": {
+      "outPutItemId": 1502,
+      "outPutItemNum": 1,
+      "time_cost": 14400,
+      "raw_material": {
+        "1004": 300,
+        "1114": 34,
+        "1108": 26
+      }
+    },
+    "51": {
+      "outPutItemId": 8108,
+      "outPutItemNum": 1,
+      "time_cost": 2400,
+      "raw_material": {
+        "1004": 100,
+        "1114": 20,
+        "1003": 6000
+      }
+    },
+    "52": {
+      "outPutItemId": 8109,
+      "outPutItemNum": 1,
+      "time_cost": 3600,
+      "raw_material": {
+        "1108": 30,
+        "1103": 30,
+        "1003": 10000
+      }
+    },
+    "53": {
+      "outPutItemId": 1826,
+      "outPutItemNum": 1,
+      "time_cost": 10,
+      "raw_material": {
+        "1821": 3,
+        "1103": 1,
+        "1003": 6000
+      }
+    },
+    "54": {
+      "outPutItemId": 1827,
+      "outPutItemNum": 1,
+      "time_cost": 10,
+      "raw_material": {
+        "1115": 1,
+        "1822": 3,
+        "1003": 6000
+      }
+    },
+    "55": {
+      "outPutItemId": 1828,
+      "outPutItemNum": 1,
+      "time_cost": 10,
+      "raw_material": {
+        "1109": 1,
+        "1823": 3,
+        "1003": 6000
+      }
+    },
+    "56": {
+      "outPutItemId": 1829,
+      "outPutItemNum": 1,
+      "time_cost": 10,
+      "raw_material": {
+        "1824": 3,
+        "1103": 1,
+        "1003": 6000
+      }
+    },
+    "57": {
+      "outPutItemId": 1830,
+      "outPutItemNum": 1,
+      "time_cost": 10,
+      "raw_material": {
+        "1109": 1,
+        "1825": 3,
+        "1003": 6000
+      }
+    },
+    "58": {
+      "outPutItemId": 1505,
+      "outPutItemNum": 1,
+      "time_cost": 10800,
+      "raw_material": {
+        "1004": 1000,
+        "1504": 30,
+        "1115": 100
+      }
+    },
+    "59": {
+      "outPutItemId": 1503,
+      "outPutItemNum": 10,
+      "time_cost": 9000,
+      "raw_material": {
+        "1004": 300,
+        "1501": 300,
+        "1102": 30
+      }
+    },
+    "60": {
+      "outPutItemId": 1816,
+      "outPutItemNum": 1,
+      "time_cost": 120,
+      "raw_material": {
+        "1004": 100,
+        "1605": 4000,
+        "1102": 10
+      }
+    },
+    "61": {
+      "outPutItemId": 1817,
+      "outPutItemNum": 1,
+      "time_cost": 120,
+      "raw_material": {
+        "1004": 100,
+        "1114": 10,
+        "1604": 4000
+      }
+    },
+    "62": {
+      "outPutItemId": 1818,
+      "outPutItemNum": 1,
+      "time_cost": 120,
+      "raw_material": {
+        "1004": 100,
+        "1102": 10,
+        "1603": 4000
+      }
+    },
+    "63": {
+      "outPutItemId": 1819,
+      "outPutItemNum": 1,
+      "time_cost": 120,
+      "raw_material": {
+        "1004": 100,
+        "1601": 4000,
+        "1114": 10
+      }
+    },
+    "64": {
+      "outPutItemId": 1820,
+      "outPutItemNum": 1,
+      "time_cost": 120,
+      "raw_material": {
+        "1004": 100,
+        "1602": 4000,
+        "1108": 10
+      }
+    }
+  }
+}

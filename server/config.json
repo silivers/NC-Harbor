@@ -1,0 +1,233 @@
+{
+  "mode": "stub",
+  "_comment_account": "多账号：active_account 指定服务端启动后加载哪个本地存档账号（id 或 显示名）。也可用启动参数 --account <id|name> 覆盖。账号由 account_manager.py 创建/切换；离线单机无真实账号体系，选档在运营侧完成（见 账号说明）。",
+  "active_account": "a7797fe96",
+  "_comment_ports": "只监听 7001。6783 是加密鉴权通道(54.223.123.57)，曾经把它也重定向到 stub 导致客户端 SDK 收到乱码判定鉴权失败——这是断连假设 H1 的来源。6783 必须放行到真实服务器或保持不重定向。",
+  "listen": {
+    "host": "0.0.0.0",
+    "tcp_ports": [
+      17001
+    ],
+    "http_port": 8080
+  },
+  "frame_format": "auto",
+  "_comment_post_push": "Go 版迁移(2026-10-10)的购买/消费补推时序：12 个 CS 应答成功后追加一帧 SC_RESOURCE_SyncUpdateDiff(30012)。⚠️ P3(2026-11-15) 语义修正：旧实现取 sections.json 里烧死的 9999999 静态满值帧，与货币语义 3.0「花掉就花掉」冲突；现由 _post_push 改推 LiveState.res_diff_payload() 的扣后真实绝对余额，**不再刷满**。保留键是为了不破坏客户端 HandleDiff 的刷新时序（删掉会晚一帧），置空 {} 则完全关闭补推。键=CS cmd，值=要追加推送的 SC cmd 列表。",
+  "post_push": {
+    "30253": [
+      30012
+    ],
+    "30260": [
+      30012
+    ],
+    "30257": [
+      30012
+    ],
+    "30361": [
+      30012
+    ],
+    "30441": [
+      30012
+    ],
+    "30445": [
+      30012
+    ],
+    "33500": [
+      30012
+    ],
+    "33605": [
+      30012
+    ],
+    "33607": [
+      30012
+    ],
+    "33610": [
+      30012
+    ],
+    "35421": [
+      30012
+    ],
+    "30813": [
+      30012
+    ]
+  },
+  "_comment_cheat": "Go 版 cheat.json 迁移。Go 侧该文件其实未被代码读取（死配置），真正生效的是服务端构造/注入烧好的 9999999；这里保留语义以便后续扩展。currency_amount 与 unlock.resource_amount 取其一即可。",
+  "cheat": {
+    "enabled": true,
+    "pay_bypass": true,
+    "pay_refund": true,
+    "free_gacha": false,
+    "grant_on_login": true,
+    "default_currency_amount": 9999999
+  },
+  "_comment_state_first": "P3：state_first=true 时，读类请求优先由 PlayerState(read_handlers.StateReplier) 编码应答，失败再回退 proto 空消息兜底。STATE_SKIP 里的 SC(登录/同步/战斗/换肤回包) 由专用 handler 处理，不会被抢答。设为 false 可整体关闭，回退到纯 proto 空消息兜底。",
+  "state_first": true,
+  "_comment_live": "P0 实时状态层（server/live_state.py）：关卡进度 / 背包货币 / 密钥。落盘在账号 write 目录（sector_stage.json / resource.json / stm.json），覆盖 10005 / 30279 / 30302 / 30310 / 30324 / 30932 / 35306 七个下行 SC。**密钥不是独立数值**：客户端 StaminaData 取的是「背包物品 1007（ConstGlobalItem.SKey）数量 + 自动恢复生成器 ARG 的 startTm/frag」（见 analysis/luascripts_dec/Game.Effector.Data.AutoResourceGeneratorData.lua），所以每次下发都要把背包 1007 的数量和 30932/30302 的 startTm 一起刷成当前值，否则基线里 2024 年的老 startTm 会让客户端一路算到上限、界面永远 250/250。stm_max / stm_cost / stm_speed 是**本地约定**（上限 250 与客户端 bonus 下发一致，扣 5 与每 300 秒回 1 点为本地取值）：上限来自玩家 bonus 的 ResourceLimit，进图消耗与恢复速度官方值未还原。push_diff=true 时战斗胜利额外推 30277 关卡增量（默认关，靠 30279 覆盖即可）。",
+  "live": {
+    "stm": true,
+    "stm_max": 250,
+    "stm_cost": 5,
+    "stm_speed": 300,
+    "push_diff": false,
+    "_comment_starter_items": "启动补给（本地约定，非官方产出）：离线单人环境没有活动/商店产出，而按钮可用性由客户端本地按 GetItemCount 判定，服务端无法绕过。所以按「只补不扣、补到下限」幂等发一批消耗品。3002 = 心智检索/圣灵显现的抽卡券（lottery_para 池 999 的 costId1/costId2，单抽 1 张 / 十连 10 张）；3005、3009 是常规池消耗（1500 / 1）。",
+    "_comment_spec_weapon": "武装印记（专武）材料。客户端「激活印记/升阶」按钮本地校验材料，缺料时直接变灰显示「材料不足」且不发 CS，服务端 handler 再正确也到不了。id 集合来自 LuaConfigs.spec_weapon_step.lua 的 cost_ids 与 spec_weapon_basic_config.lua 的 costIdDic：1503/1505 为通用印记材料（单把专武升满共需 1505×210），2502/2505…2574 为各角色专属材料（单把升满各需 100）。此处按够升多把的量一次性发放。",
+    "_comment_growth_materials": "心智扩容/技能升级材料（本地约定，非官方产出，与 starter_items/专武材料同口径）。2026-11-24 真机实测：点「心智扩容」转圈卡死，根因不是 handler 缺失（30044 回 ret=BACKPACK_NO_ENOUGH_ITEM），而是官服基线背包里没有 hero_potential 配置要求的 1801–1830 扩容道具、也没有技能升级消耗的 1502，客户端按本地配置显示材料足够、服务端真值却缺料，双方不一致。id 来自 LuaConfigs.hero_potential.lua 的 cost 表（1801–1830，各角色按阶梯取用）与 LuaConfigs.hero_skill_level.lua 的 itemIdList（1003/1501/1502，1003/1501 基线已有）。补到够 6 阶扩容与多次技能升级的下限，一次性发放；不造角色进度、不改星级/技能等级真值。",
+    "starter_items": {
+      "1247": 40,
+      "1248": 40,
+      "1249": 40,
+      "1250": 40,
+      "1251": 40,
+      "3002": 500,
+      "3005": 20000,
+      "3009": 20,
+      "1503": 2000,
+      "1505": 2000,
+      "2502": 500,
+      "2505": 500,
+      "2506": 500,
+      "2507": 500,
+      "2508": 500,
+      "2509": 500,
+      "2510": 500,
+      "2511": 500,
+      "2514": 500,
+      "2516": 500,
+      "2518": 500,
+      "2519": 500,
+      "2521": 500,
+      "2522": 500,
+      "2525": 500,
+      "2528": 500,
+      "2529": 500,
+      "2531": 500,
+      "2534": 500,
+      "2536": 500,
+      "2537": 500,
+      "2539": 500,
+      "2540": 500,
+      "2541": 500,
+      "2542": 500,
+      "2544": 500,
+      "2546": 500,
+      "2548": 500,
+      "2550": 500,
+      "2551": 500,
+      "2554": 500,
+      "2555": 500,
+      "2557": 500,
+      "2558": 500,
+      "2559": 500,
+      "2560": 500,
+      "2561": 500,
+      "2562": 500,
+      "2565": 500,
+      "2570": 500,
+      "2571": 500,
+      "2572": 500,
+      "2574": 500,
+      "1502": 8000,
+      "1801": 6000,
+      "1802": 6000,
+      "1803": 6000,
+      "1804": 6000,
+      "1805": 6000,
+      "1806": 6000,
+      "1807": 6000,
+      "1808": 6000,
+      "1809": 6000,
+      "1810": 6000,
+      "1811": 6000,
+      "1812": 6000,
+      "1813": 6000,
+      "1814": 6000,
+      "1815": 6000,
+      "1816": 6000,
+      "1817": 6000,
+      "1818": 6000,
+      "1819": 6000,
+      "1820": 6000,
+      "1821": 6000,
+      "1822": 6000,
+      "1823": 6000,
+      "1824": 6000,
+      "1825": 6000,
+      "1826": 6000,
+      "1827": 6000,
+      "1828": 6000,
+      "1829": 6000,
+      "1830": 6000
+    }
+  },
+  "auto_reply_unknown": true,
+  "player": {
+    "name": "教授",
+    "id": 100000001,
+    "version": "3.0.0.22"
+  },
+  "_comment_unlock": "inject=true 时，登录推送的 SC_SyncUserData 会被 UnlockInjector 改写：用配置表把「<player>」真实存档(55角色/17皮肤组/310剧情)补齐为全内容(93角色/536皮肤/2139剧情/207功能)。hero_level/star 是新增角色的初始养成数值。",
+  "unlock": {
+    "inject": true,
+    "_comment_battlepass_active_id": "战令单显：0=保持全量（78 个战令，兼容旧行为）；>0=游戏内只显示该 battlepass id 的战令。经 33601 infos + 33702 actCat=1 帧两处收敛，任务/进度/奖励自动跟随（都从这两个数据源派生）。必须为「主战令」condition=2（标准行动入口依赖 GetMainBattlePass），如 64/24；选 2/102 会回落全量；Web 面板「活动」页可改，重启离线服务生效。",
+    "battlepass_active_id": 64,
+    "all_heroes": true,
+    "all_skins": true,
+    "all_story": true,
+    "all_chapters": true,
+    "all_functions": true,
+    "_comment_story": "P0 剧情链路（FEATURE_GAPS E1/E2/E3）。全解锁会把 2143 条 AVG 全标已读，而客户端 AvgController:CompleteAllAvg 只在 not IsAvgPlayed() 时才发 31021 —— 剧情永远不会播完上报，结算逻辑再正确也测不到。story.playable=true 时保留一小段未读窗口（默认 story_rules.json 的第一章 sectorId=1 共 16 条），其余全解锁不变；结算过的 AVG 会写回已读、完成的主线任务写回 quest.mainLineQuest（冷启动保持）。设 playable=false 可回到「全已读、档案室全开」的旧行为。",
+    "story": {
+      "playable": true,
+      "playable_avg_ids": [],
+      "side_playable": true,
+      "_comment_side_playable": "E4 支线剧情（活动互动/妖精/人形/战棋）各留一小段未读，解除全解锁把 2143 条 AVG 全标已读导致支线一帧都播不了的问题；false = 只留主线第一章 16 条"
+    },
+    "activity_mode": "open",
+    "_comment_open_framework": "通用开放域框架（server/open_scope.py）。有 unlock.open 段时优先用它，activity_mode/lottery_open_ids 仅作旧配置回退。mode: none=全关 / whitelist=只开 include / visible=只开带客户端入口(ct)的 / all=全开(减 exclude 与 safety 护栏)。后续「开放所有活动」只需把 activity.mode 改成 all，无需改注入代码；safety=true 会排除 actCat=30(ActvtLimitTask 单例崩溃)。当前 lottery.mode=all 即「开放所有卡池」，是本地单人约定状态、非官方运营状态，⚠️ 495 池全开尚未真机验证，若抽卡界面异常把 mode 改回 whitelist 即可回退。",
+    "open": {
+      "lottery": {
+        "mode": "all",
+        "include": [],
+        "exclude": [],
+        "safety": true
+      },
+      "activity": {
+        "mode": "all",
+        "include": [],
+        "exclude": [],
+        "safety": true,
+        "_comment_permanent_open": "永久开放 + 探索>活动 显示。true 时所有 do_open 且带 ct 的活动帧 durationTm=0，客户端 ActivityFrameController:UpdateActivity 才会把它们放进 activityStateCollect → __OpenActivitys → __DealCouldShowInfo 建立 _openEnteryDic/_openCatDic，进而让 IsNeedShowActEntrance() 为真、UINSEActPage 排出卡片。仅改时间窗（durationTm=ft>0）是不够的：那种帧被当成「可重置循环活动」，首帧不自动开，列表恒空（PITFALLS P 章 / 288a182）。",
+        "permanent_open": true,
+        "_comment_danger_cats": "不进 OpenState 的 actCat 护栏（仅影响 durationTm，时间窗仍永久）：7=DungeonDouble 的 ChangeFunc 在找不到 activity_double[actId] 时 error()，且 47 帧全部无 ct、入口不在活动列表；30=ActvtLimitTask 多帧同时 OpenState 会二次 InitActLimitTaskCtrl 单例 error 断连（已由 safety 排除，这里显式保留便于审计）；9=SectorI open 无条件发 CS_ACTIVITYSECTORI_Detail（盲目 CS）；11=SectorII / 12=WhiteDay / 13=RefreshDun / 39=ShortTheatre open 调 GetXxxDataByActId 取离线未还原活动详情 → nil 报错（均见 ActivityFrameChangeFunc.lua 实证）。这些类别保留 cond 锁死（显示为卡片但点不进，避免 ChangeFunc 崩溃/盲目 CS）——即「诚实边界」。actCat=10(HeroGrow)：2026-11-18 真机确认——移除后 ActivityDailyFlushFunc 定时器回调访问未初始化的 ActivityHeroGrow._dailyTaskFullRewardDic → attempt to index a nil value（见 状态说明）。已加回护栏。actCat=21(signInMiniGame)：3 张卡同时 OpenState 会二次 InitCtrl → Cant support more limit signInMiniGame，已加护栏并由 anchor_act_ids[21]=[1] 精确开放 1 张（其余 2 张可显不可进）。actCat=28(AngelaGift)：ChangeFunc 取 PayGift controller nil 崩溃（同 29），数据未初始化致大厅 ValidCouldOpenActivityAngelaGiftPopup 遍历 nil error，加护栏后该卡可显不可进。actCat=44(EventLadderGift)：同 28 的 PayGift nil ChangeFunc 崩溃，6 张卡加护栏可显不可进。⚠️ 同理，若真机确认 9/11/12/13/39 的活动详情已还原且无需发 CS，可逐个移除以开放进入；29=Gift 的 ChangeFunc 在 isOpen=true 时取 PayGift controller 未传 allowCreate，返回 nil 后直接索引 giftlist 崩溃（ActivityFrameChangeFunc.lua:601-604），会中断整批 UpdateActivity 使其余活动帧（31 Season / 33 Carnival23 / 40 Anniversary23 / 42 ActBlackHole 等）全部不初始化，故加入护栏——仅这 3 张 Gift 卡显示为卡片但点不进。",
+        "danger_cats": [7, 9, 10, 11, 12, 13, 21, 28, 29, 30, 39, 44],
+        "_comment_generic_reward": "活动玩法通用应答（activity_handler.py）的可选占位奖励。默认关：153 条玩法 CS 只回合法 ack + 账号级动作落盘，不编造官方数值。打开后仅对名字含 Pick/Reward/Award/Claim/Settle 的 CS 发一份离线占位奖励（1002:20），并在日志标注 placeholder。",
+        "generic_reward": {"enabled": false, "items": {"1002": 20}},
+        "_comment_anchor_cats": "每类至少强制 1 个最新活动帧真正进入 OpenState（durationTm=0）。默认 [1]=BattlePass：客户端 SkinController:GetActFrameDataBySkinCfg 会 pairs(GetShowByActType(BattlePass)) 且不判 nil，_openCatDic[1] 为空会让图灵等角色的皮肤界面抛 LuaException 卡死。置 [] 可关闭（仅调试）。",
+        "anchor_cats": [1],
+        "_comment_anchor_act_ids": "按「actCat+actId」精确指定「必须真正 OpenState」的活动帧。例 {\"4\": [1]} = actCat=4(SevenDayLogin) 的 actId=1(新手签到, sign_type=1)。为什么不用纯 actId：actId 在不同 actCat 间会重号（基线 786 帧里 actCat=4/59/5 都有 actId=1 的帧），全局匹配会被 id 更大的其它类别帧抢占。为什么不用 anchor_cats：它取该类 id 最大的帧，actCat=4 会落到节日签到 actId=22。根因：客户端 PlayerDataCenter:343 只有 IsExistOpenActByActType(SevenDayLogin) 为真才发 CS_SIGNACTIVITY_Detail(34051)，而 _openCatDic[4] 只在 durationTm<=0 的帧进 __OpenActivitys 时才建立。",
+        "anchor_act_ids": {
+          "4": [1],
+          "21": [1]
+        },
+        "_comment_full_open_cats": "这些类别的**全部**开放帧都真正 OpenState。默认 []：actCat=4 全开会让客户端对每个签到帧触发 ActivityFrameOpenFunc[4] → AddAutoShowGuide(NoviceSign)，连续弹 N 次签到引导。确需整类全开再填（例：[4]）。",
+        "full_open_cats": []
+      }
+    },
+    "_comment_lottery_open_ids": "旧版抽卡池白名单，仅在 unlock.open 段缺失时生效。901/999 是配置表里唯二的 pool_type=3(fairy/妖精) 池，不开放会让 UINHomeRight:RefreshFairyBtn 报 can't get fairyLotteryPoolData。",
+    "lottery_open_ids": [
+      901,
+      999
+    ],
+    "hero_level": 70,
+    "hero_star": 5,
+    "hero_potential": 5,
+    "resource_amount": 9999999
+  },
+  "_comment_activity_mode": "活动解锁模式：\"open\"(默认)=把带客户端入口(ct)的活动 + lottery_open_ids 白名单里的抽卡池置 OpenState 且时间窗改为『无限』(长期开放)；不带 ct 的其余活动(actCat=7 双倍、actCat=8 等)保持 WaitState。统一说明：actCat=5 是抽卡(Lotter)，其入口在抽卡界面不在活动列表，所以 actCat=5 一律由 lottery_open_ids 决定，不走 ct 判定。\"wait\"=全部置 WaitState(未开始/敬请期待)，最保守。\"open_all\"=连无 ct 与全部抽卡池一起开(⚠️极大概率触发限时任务单例崩溃，仅调试)。",
+  "_comment_lottery_open_ids": "开放抽卡池的 id（= lottery_para 的 lottery_id = 活动帧 actId），实际放在 unlock.lottery_open_ids。901/999 是配置表里唯二的 pool_type=3(fairy/妖精) 池，不开会导致主界面妖精入口报 can't get fairyLotteryPoolData。加普通池需先确认 SC_LOTTERY_Detail 能给对应 pool 数据。",
+  "_comment_maxhex": "P0 已知明文攻击需要看到完整上行密文，故放大到 512（同时 captures/upcap.jsonl 会全量落盘）。",
+  "log": {
+    "level": "info",
+    "hex_dump": true,
+    "max_hex": 512
+  }
+}

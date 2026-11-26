@@ -1,0 +1,4753 @@
+{
+ "version": 1,
+ "heroes": {
+  "1001": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1002": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1003": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1004": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1005": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1006": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1007": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1008": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1009": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1010": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1011": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1012": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1013": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1014": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1015": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1016": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1017": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1018": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1019": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795701077,
+   "skin": 301903
+  },
+  "1020": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1021": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1022": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1023": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1024": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1025": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1026": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1027": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1028": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1029": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699842
+  },
+  "1030": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1031": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1032": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1033": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1034": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1035": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1036": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1037": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1038": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1039": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1040": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1041": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1042": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1043": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1044": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1045": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1046": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1047": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1048": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1049": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1050": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1051": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1052": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1053": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1054": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1055": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1056": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1057": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1058": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1059": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1060": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1061": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1062": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1063": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1064": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1065": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1066": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1067": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1068": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1069": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1070": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1071": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1072": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1073": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1074": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1075": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1076": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1077": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1078": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1079": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1080": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1081": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699843
+  },
+  "1082": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699844
+  },
+  "1083": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699844
+  },
+  "1084": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699844
+  },
+  "1085": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699844
+  },
+  "1086": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699844
+  },
+  "1087": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699844
+  },
+  "1088": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699844
+  },
+  "1089": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699844
+  },
+  "1090": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699844
+  },
+  "1091": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699844
+  },
+  "1092": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699844
+  },
+  "1093": {
+   "star": 5,
+   "level": 70,
+   "potential": 5,
+   "updatedAt": 1795699844
+  }
+ },
+ "favored": [],
+ "merges": {},
+ "idem": {
+  "set_level:preset:full:level:1001": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1001",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1001"
+   }
+  },
+  "set_star:preset:full:star:1001": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1001",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1001"
+   }
+  },
+  "set_potential:preset:full:potential:1001": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1001",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1001"
+   }
+  },
+  "set_level:preset:full:level:1002": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1002",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1002"
+   }
+  },
+  "set_star:preset:full:star:1002": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1002",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1002"
+   }
+  },
+  "set_potential:preset:full:potential:1002": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1002",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1002"
+   }
+  },
+  "set_level:preset:full:level:1003": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1003",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1003"
+   }
+  },
+  "set_star:preset:full:star:1003": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1003",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1003"
+   }
+  },
+  "set_potential:preset:full:potential:1003": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1003",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1003"
+   }
+  },
+  "set_level:preset:full:level:1004": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1004",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1004"
+   }
+  },
+  "set_star:preset:full:star:1004": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1004",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1004"
+   }
+  },
+  "set_potential:preset:full:potential:1004": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1004",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1004"
+   }
+  },
+  "set_level:preset:full:level:1005": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1005",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1005"
+   }
+  },
+  "set_star:preset:full:star:1005": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1005",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1005"
+   }
+  },
+  "set_potential:preset:full:potential:1005": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1005",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1005"
+   }
+  },
+  "set_level:preset:full:level:1006": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1006",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1006"
+   }
+  },
+  "set_star:preset:full:star:1006": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1006",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1006"
+   }
+  },
+  "set_potential:preset:full:potential:1006": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1006",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1006"
+   }
+  },
+  "set_level:preset:full:level:1007": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1007",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1007"
+   }
+  },
+  "set_star:preset:full:star:1007": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1007",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1007"
+   }
+  },
+  "set_potential:preset:full:potential:1007": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1007",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1007"
+   }
+  },
+  "set_level:preset:full:level:1008": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1008",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1008"
+   }
+  },
+  "set_star:preset:full:star:1008": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1008",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1008"
+   }
+  },
+  "set_potential:preset:full:potential:1008": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1008",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1008"
+   }
+  },
+  "set_level:preset:full:level:1009": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1009",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1009"
+   }
+  },
+  "set_star:preset:full:star:1009": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1009",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1009"
+   }
+  },
+  "set_potential:preset:full:potential:1009": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1009",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1009"
+   }
+  },
+  "set_level:preset:full:level:1010": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1010",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1010"
+   }
+  },
+  "set_star:preset:full:star:1010": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1010",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1010"
+   }
+  },
+  "set_potential:preset:full:potential:1010": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1010",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1010"
+   }
+  },
+  "set_level:preset:full:level:1011": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1011",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1011"
+   }
+  },
+  "set_star:preset:full:star:1011": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1011",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1011"
+   }
+  },
+  "set_potential:preset:full:potential:1011": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1011",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1011"
+   }
+  },
+  "set_level:preset:full:level:1012": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1012",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1012"
+   }
+  },
+  "set_star:preset:full:star:1012": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1012",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1012"
+   }
+  },
+  "set_potential:preset:full:potential:1012": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1012",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1012"
+   }
+  },
+  "set_level:preset:full:level:1013": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1013",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1013"
+   }
+  },
+  "set_star:preset:full:star:1013": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1013",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1013"
+   }
+  },
+  "set_potential:preset:full:potential:1013": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1013",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1013"
+   }
+  },
+  "set_level:preset:full:level:1014": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1014",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1014"
+   }
+  },
+  "set_star:preset:full:star:1014": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1014",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1014"
+   }
+  },
+  "set_potential:preset:full:potential:1014": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1014",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1014"
+   }
+  },
+  "set_level:preset:full:level:1015": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1015",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1015"
+   }
+  },
+  "set_star:preset:full:star:1015": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1015",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1015"
+   }
+  },
+  "set_potential:preset:full:potential:1015": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1015",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1015"
+   }
+  },
+  "set_level:preset:full:level:1016": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1016",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1016"
+   }
+  },
+  "set_star:preset:full:star:1016": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1016",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1016"
+   }
+  },
+  "set_potential:preset:full:potential:1016": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1016",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1016"
+   }
+  },
+  "set_level:preset:full:level:1017": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1017",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1017"
+   }
+  },
+  "set_star:preset:full:star:1017": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1017",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1017"
+   }
+  },
+  "set_potential:preset:full:potential:1017": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1017",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1017"
+   }
+  },
+  "set_level:preset:full:level:1018": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1018",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1018"
+   }
+  },
+  "set_star:preset:full:star:1018": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1018",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1018"
+   }
+  },
+  "set_potential:preset:full:potential:1018": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1018",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1018"
+   }
+  },
+  "set_level:preset:full:level:1019": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1019",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1019"
+   }
+  },
+  "set_star:preset:full:star:1019": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1019",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1019"
+   }
+  },
+  "set_potential:preset:full:potential:1019": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1019",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1019"
+   }
+  },
+  "set_level:preset:full:level:1020": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1020",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1020"
+   }
+  },
+  "set_star:preset:full:star:1020": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1020",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1020"
+   }
+  },
+  "set_potential:preset:full:potential:1020": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1020",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1020"
+   }
+  },
+  "set_level:preset:full:level:1021": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1021",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1021"
+   }
+  },
+  "set_star:preset:full:star:1021": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1021",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1021"
+   }
+  },
+  "set_potential:preset:full:potential:1021": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1021",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1021"
+   }
+  },
+  "set_level:preset:full:level:1022": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1022",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1022"
+   }
+  },
+  "set_star:preset:full:star:1022": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1022",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1022"
+   }
+  },
+  "set_potential:preset:full:potential:1022": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1022",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1022"
+   }
+  },
+  "set_level:preset:full:level:1023": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1023",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1023"
+   }
+  },
+  "set_star:preset:full:star:1023": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1023",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1023"
+   }
+  },
+  "set_potential:preset:full:potential:1023": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1023",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1023"
+   }
+  },
+  "set_level:preset:full:level:1024": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1024",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1024"
+   }
+  },
+  "set_star:preset:full:star:1024": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1024",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1024"
+   }
+  },
+  "set_potential:preset:full:potential:1024": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1024",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1024"
+   }
+  },
+  "set_level:preset:full:level:1025": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1025",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1025"
+   }
+  },
+  "set_star:preset:full:star:1025": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1025",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1025"
+   }
+  },
+  "set_potential:preset:full:potential:1025": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1025",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1025"
+   }
+  },
+  "set_level:preset:full:level:1026": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1026",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1026"
+   }
+  },
+  "set_star:preset:full:star:1026": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1026",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1026"
+   }
+  },
+  "set_potential:preset:full:potential:1026": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1026",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1026"
+   }
+  },
+  "set_level:preset:full:level:1027": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1027",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1027"
+   }
+  },
+  "set_star:preset:full:star:1027": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1027",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1027"
+   }
+  },
+  "set_potential:preset:full:potential:1027": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1027",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1027"
+   }
+  },
+  "set_level:preset:full:level:1028": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1028",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1028"
+   }
+  },
+  "set_star:preset:full:star:1028": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1028",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1028"
+   }
+  },
+  "set_potential:preset:full:potential:1028": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1028",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1028"
+   }
+  },
+  "set_level:preset:full:level:1029": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.level:1029",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1029"
+   }
+  },
+  "set_star:preset:full:star:1029": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.star:1029",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1029"
+   }
+  },
+  "set_potential:preset:full:potential:1029": {
+   "at": 1795699842,
+   "result": {
+    "key": "hero.potential:1029",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699842,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1029"
+   }
+  },
+  "set_level:preset:full:level:1030": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1030",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1030"
+   }
+  },
+  "set_star:preset:full:star:1030": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1030",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1030"
+   }
+  },
+  "set_potential:preset:full:potential:1030": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1030",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1030"
+   }
+  },
+  "set_level:preset:full:level:1031": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1031",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1031"
+   }
+  },
+  "set_star:preset:full:star:1031": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1031",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1031"
+   }
+  },
+  "set_potential:preset:full:potential:1031": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1031",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1031"
+   }
+  },
+  "set_level:preset:full:level:1032": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1032",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1032"
+   }
+  },
+  "set_star:preset:full:star:1032": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1032",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1032"
+   }
+  },
+  "set_potential:preset:full:potential:1032": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1032",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1032"
+   }
+  },
+  "set_level:preset:full:level:1033": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1033",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1033"
+   }
+  },
+  "set_star:preset:full:star:1033": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1033",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1033"
+   }
+  },
+  "set_potential:preset:full:potential:1033": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1033",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1033"
+   }
+  },
+  "set_level:preset:full:level:1034": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1034",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1034"
+   }
+  },
+  "set_star:preset:full:star:1034": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1034",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1034"
+   }
+  },
+  "set_potential:preset:full:potential:1034": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1034",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1034"
+   }
+  },
+  "set_level:preset:full:level:1035": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1035",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1035"
+   }
+  },
+  "set_star:preset:full:star:1035": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1035",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1035"
+   }
+  },
+  "set_potential:preset:full:potential:1035": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1035",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1035"
+   }
+  },
+  "set_level:preset:full:level:1036": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1036",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1036"
+   }
+  },
+  "set_star:preset:full:star:1036": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1036",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1036"
+   }
+  },
+  "set_potential:preset:full:potential:1036": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1036",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1036"
+   }
+  },
+  "set_level:preset:full:level:1037": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1037",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1037"
+   }
+  },
+  "set_star:preset:full:star:1037": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1037",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1037"
+   }
+  },
+  "set_potential:preset:full:potential:1037": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1037",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1037"
+   }
+  },
+  "set_level:preset:full:level:1038": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1038",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1038"
+   }
+  },
+  "set_star:preset:full:star:1038": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1038",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1038"
+   }
+  },
+  "set_potential:preset:full:potential:1038": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1038",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1038"
+   }
+  },
+  "set_level:preset:full:level:1039": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1039",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1039"
+   }
+  },
+  "set_star:preset:full:star:1039": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1039",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1039"
+   }
+  },
+  "set_potential:preset:full:potential:1039": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1039",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1039"
+   }
+  },
+  "set_level:preset:full:level:1040": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1040",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1040"
+   }
+  },
+  "set_star:preset:full:star:1040": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1040",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1040"
+   }
+  },
+  "set_potential:preset:full:potential:1040": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1040",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1040"
+   }
+  },
+  "set_level:preset:full:level:1041": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1041",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1041"
+   }
+  },
+  "set_star:preset:full:star:1041": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1041",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1041"
+   }
+  },
+  "set_potential:preset:full:potential:1041": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1041",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1041"
+   }
+  },
+  "set_level:preset:full:level:1042": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1042",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1042"
+   }
+  },
+  "set_star:preset:full:star:1042": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1042",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1042"
+   }
+  },
+  "set_potential:preset:full:potential:1042": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1042",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1042"
+   }
+  },
+  "set_level:preset:full:level:1043": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1043",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1043"
+   }
+  },
+  "set_star:preset:full:star:1043": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1043",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1043"
+   }
+  },
+  "set_potential:preset:full:potential:1043": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1043",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1043"
+   }
+  },
+  "set_level:preset:full:level:1044": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1044",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1044"
+   }
+  },
+  "set_star:preset:full:star:1044": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1044",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1044"
+   }
+  },
+  "set_potential:preset:full:potential:1044": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1044",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1044"
+   }
+  },
+  "set_level:preset:full:level:1045": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1045",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1045"
+   }
+  },
+  "set_star:preset:full:star:1045": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1045",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1045"
+   }
+  },
+  "set_potential:preset:full:potential:1045": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1045",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1045"
+   }
+  },
+  "set_level:preset:full:level:1046": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1046",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1046"
+   }
+  },
+  "set_star:preset:full:star:1046": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1046",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1046"
+   }
+  },
+  "set_potential:preset:full:potential:1046": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1046",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1046"
+   }
+  },
+  "set_level:preset:full:level:1047": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1047",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1047"
+   }
+  },
+  "set_star:preset:full:star:1047": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1047",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1047"
+   }
+  },
+  "set_potential:preset:full:potential:1047": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1047",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1047"
+   }
+  },
+  "set_level:preset:full:level:1048": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1048",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1048"
+   }
+  },
+  "set_star:preset:full:star:1048": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1048",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1048"
+   }
+  },
+  "set_potential:preset:full:potential:1048": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1048",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1048"
+   }
+  },
+  "set_level:preset:full:level:1049": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1049",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1049"
+   }
+  },
+  "set_star:preset:full:star:1049": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1049",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1049"
+   }
+  },
+  "set_potential:preset:full:potential:1049": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1049",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1049"
+   }
+  },
+  "set_level:preset:full:level:1050": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1050",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1050"
+   }
+  },
+  "set_star:preset:full:star:1050": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1050",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1050"
+   }
+  },
+  "set_potential:preset:full:potential:1050": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1050",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1050"
+   }
+  },
+  "set_level:preset:full:level:1051": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1051",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1051"
+   }
+  },
+  "set_star:preset:full:star:1051": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1051",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1051"
+   }
+  },
+  "set_potential:preset:full:potential:1051": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1051",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1051"
+   }
+  },
+  "set_level:preset:full:level:1052": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1052",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1052"
+   }
+  },
+  "set_star:preset:full:star:1052": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1052",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1052"
+   }
+  },
+  "set_potential:preset:full:potential:1052": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1052",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1052"
+   }
+  },
+  "set_level:preset:full:level:1053": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1053",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1053"
+   }
+  },
+  "set_star:preset:full:star:1053": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1053",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1053"
+   }
+  },
+  "set_potential:preset:full:potential:1053": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1053",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1053"
+   }
+  },
+  "set_level:preset:full:level:1054": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1054",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1054"
+   }
+  },
+  "set_star:preset:full:star:1054": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1054",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1054"
+   }
+  },
+  "set_potential:preset:full:potential:1054": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1054",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1054"
+   }
+  },
+  "set_level:preset:full:level:1055": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1055",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1055"
+   }
+  },
+  "set_star:preset:full:star:1055": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1055",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1055"
+   }
+  },
+  "set_potential:preset:full:potential:1055": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1055",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1055"
+   }
+  },
+  "set_level:preset:full:level:1056": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1056",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1056"
+   }
+  },
+  "set_star:preset:full:star:1056": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1056",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1056"
+   }
+  },
+  "set_potential:preset:full:potential:1056": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1056",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1056"
+   }
+  },
+  "set_level:preset:full:level:1057": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1057",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1057"
+   }
+  },
+  "set_star:preset:full:star:1057": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1057",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1057"
+   }
+  },
+  "set_potential:preset:full:potential:1057": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1057",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1057"
+   }
+  },
+  "set_level:preset:full:level:1058": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1058",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1058"
+   }
+  },
+  "set_star:preset:full:star:1058": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1058",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1058"
+   }
+  },
+  "set_potential:preset:full:potential:1058": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1058",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1058"
+   }
+  },
+  "set_level:preset:full:level:1059": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1059",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1059"
+   }
+  },
+  "set_star:preset:full:star:1059": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1059",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1059"
+   }
+  },
+  "set_potential:preset:full:potential:1059": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1059",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1059"
+   }
+  },
+  "set_level:preset:full:level:1060": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1060",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1060"
+   }
+  },
+  "set_star:preset:full:star:1060": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1060",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1060"
+   }
+  },
+  "set_potential:preset:full:potential:1060": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1060",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1060"
+   }
+  },
+  "set_level:preset:full:level:1061": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1061",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1061"
+   }
+  },
+  "set_star:preset:full:star:1061": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1061",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1061"
+   }
+  },
+  "set_potential:preset:full:potential:1061": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1061",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1061"
+   }
+  },
+  "set_level:preset:full:level:1062": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1062",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1062"
+   }
+  },
+  "set_star:preset:full:star:1062": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1062",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1062"
+   }
+  },
+  "set_potential:preset:full:potential:1062": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1062",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1062"
+   }
+  },
+  "set_level:preset:full:level:1063": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1063",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1063"
+   }
+  },
+  "set_star:preset:full:star:1063": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1063",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1063"
+   }
+  },
+  "set_potential:preset:full:potential:1063": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1063",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1063"
+   }
+  },
+  "set_level:preset:full:level:1064": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1064",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1064"
+   }
+  },
+  "set_star:preset:full:star:1064": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1064",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1064"
+   }
+  },
+  "set_potential:preset:full:potential:1064": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1064",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1064"
+   }
+  },
+  "set_level:preset:full:level:1065": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1065",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1065"
+   }
+  },
+  "set_star:preset:full:star:1065": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1065",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1065"
+   }
+  },
+  "set_potential:preset:full:potential:1065": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1065",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1065"
+   }
+  },
+  "set_level:preset:full:level:1066": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1066",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1066"
+   }
+  },
+  "set_star:preset:full:star:1066": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1066",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1066"
+   }
+  },
+  "set_potential:preset:full:potential:1066": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1066",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1066"
+   }
+  },
+  "set_level:preset:full:level:1067": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1067",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1067"
+   }
+  },
+  "set_star:preset:full:star:1067": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1067",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1067"
+   }
+  },
+  "set_potential:preset:full:potential:1067": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1067",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1067"
+   }
+  },
+  "set_level:preset:full:level:1068": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1068",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1068"
+   }
+  },
+  "set_star:preset:full:star:1068": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1068",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1068"
+   }
+  },
+  "set_potential:preset:full:potential:1068": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1068",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1068"
+   }
+  },
+  "set_level:preset:full:level:1069": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1069",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1069"
+   }
+  },
+  "set_star:preset:full:star:1069": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1069",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1069"
+   }
+  },
+  "set_potential:preset:full:potential:1069": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1069",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1069"
+   }
+  },
+  "set_level:preset:full:level:1070": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1070",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1070"
+   }
+  },
+  "set_star:preset:full:star:1070": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1070",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1070"
+   }
+  },
+  "set_potential:preset:full:potential:1070": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1070",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1070"
+   }
+  },
+  "set_level:preset:full:level:1071": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1071",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1071"
+   }
+  },
+  "set_star:preset:full:star:1071": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1071",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1071"
+   }
+  },
+  "set_potential:preset:full:potential:1071": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1071",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1071"
+   }
+  },
+  "set_level:preset:full:level:1072": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1072",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1072"
+   }
+  },
+  "set_star:preset:full:star:1072": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1072",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1072"
+   }
+  },
+  "set_potential:preset:full:potential:1072": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1072",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1072"
+   }
+  },
+  "set_level:preset:full:level:1073": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1073",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1073"
+   }
+  },
+  "set_star:preset:full:star:1073": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1073",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1073"
+   }
+  },
+  "set_potential:preset:full:potential:1073": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1073",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1073"
+   }
+  },
+  "set_level:preset:full:level:1074": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1074",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1074"
+   }
+  },
+  "set_star:preset:full:star:1074": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1074",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1074"
+   }
+  },
+  "set_potential:preset:full:potential:1074": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1074",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1074"
+   }
+  },
+  "set_level:preset:full:level:1075": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1075",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1075"
+   }
+  },
+  "set_star:preset:full:star:1075": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1075",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1075"
+   }
+  },
+  "set_potential:preset:full:potential:1075": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1075",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1075"
+   }
+  },
+  "set_level:preset:full:level:1076": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1076",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1076"
+   }
+  },
+  "set_star:preset:full:star:1076": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1076",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1076"
+   }
+  },
+  "set_potential:preset:full:potential:1076": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1076",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1076"
+   }
+  },
+  "set_level:preset:full:level:1077": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1077",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1077"
+   }
+  },
+  "set_star:preset:full:star:1077": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1077",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1077"
+   }
+  },
+  "set_potential:preset:full:potential:1077": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1077",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1077"
+   }
+  },
+  "set_level:preset:full:level:1078": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1078",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1078"
+   }
+  },
+  "set_star:preset:full:star:1078": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1078",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1078"
+   }
+  },
+  "set_potential:preset:full:potential:1078": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1078",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1078"
+   }
+  },
+  "set_level:preset:full:level:1079": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1079",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1079"
+   }
+  },
+  "set_star:preset:full:star:1079": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1079",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1079"
+   }
+  },
+  "set_potential:preset:full:potential:1079": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1079",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1079"
+   }
+  },
+  "set_level:preset:full:level:1080": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1080",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1080"
+   }
+  },
+  "set_star:preset:full:star:1080": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1080",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1080"
+   }
+  },
+  "set_potential:preset:full:potential:1080": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1080",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1080"
+   }
+  },
+  "set_level:preset:full:level:1081": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1081",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1081"
+   }
+  },
+  "set_star:preset:full:star:1081": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.star:1081",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1081"
+   }
+  },
+  "set_potential:preset:full:potential:1081": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.potential:1081",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1081"
+   }
+  },
+  "set_level:preset:full:level:1082": {
+   "at": 1795699843,
+   "result": {
+    "key": "hero.level:1082",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699843,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1082"
+   }
+  },
+  "set_star:preset:full:star:1082": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.star:1082",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1082"
+   }
+  },
+  "set_potential:preset:full:potential:1082": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.potential:1082",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1082"
+   }
+  },
+  "set_level:preset:full:level:1083": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.level:1083",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1083"
+   }
+  },
+  "set_star:preset:full:star:1083": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.star:1083",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1083"
+   }
+  },
+  "set_potential:preset:full:potential:1083": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.potential:1083",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1083"
+   }
+  },
+  "set_level:preset:full:level:1084": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.level:1084",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1084"
+   }
+  },
+  "set_star:preset:full:star:1084": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.star:1084",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1084"
+   }
+  },
+  "set_potential:preset:full:potential:1084": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.potential:1084",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1084"
+   }
+  },
+  "set_level:preset:full:level:1085": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.level:1085",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1085"
+   }
+  },
+  "set_star:preset:full:star:1085": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.star:1085",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1085"
+   }
+  },
+  "set_potential:preset:full:potential:1085": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.potential:1085",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1085"
+   }
+  },
+  "set_level:preset:full:level:1086": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.level:1086",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1086"
+   }
+  },
+  "set_star:preset:full:star:1086": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.star:1086",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1086"
+   }
+  },
+  "set_potential:preset:full:potential:1086": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.potential:1086",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1086"
+   }
+  },
+  "set_level:preset:full:level:1087": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.level:1087",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1087"
+   }
+  },
+  "set_star:preset:full:star:1087": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.star:1087",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1087"
+   }
+  },
+  "set_potential:preset:full:potential:1087": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.potential:1087",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1087"
+   }
+  },
+  "set_level:preset:full:level:1088": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.level:1088",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1088"
+   }
+  },
+  "set_star:preset:full:star:1088": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.star:1088",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1088"
+   }
+  },
+  "set_potential:preset:full:potential:1088": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.potential:1088",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1088"
+   }
+  },
+  "set_level:preset:full:level:1089": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.level:1089",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1089"
+   }
+  },
+  "set_star:preset:full:star:1089": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.star:1089",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1089"
+   }
+  },
+  "set_potential:preset:full:potential:1089": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.potential:1089",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1089"
+   }
+  },
+  "set_level:preset:full:level:1090": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.level:1090",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1090"
+   }
+  },
+  "set_star:preset:full:star:1090": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.star:1090",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1090"
+   }
+  },
+  "set_potential:preset:full:potential:1090": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.potential:1090",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1090"
+   }
+  },
+  "set_level:preset:full:level:1091": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.level:1091",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1091"
+   }
+  },
+  "set_star:preset:full:star:1091": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.star:1091",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1091"
+   }
+  },
+  "set_potential:preset:full:potential:1091": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.potential:1091",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1091"
+   }
+  },
+  "set_level:preset:full:level:1092": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.level:1092",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1092"
+   }
+  },
+  "set_star:preset:full:star:1092": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.star:1092",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1092"
+   }
+  },
+  "set_potential:preset:full:potential:1092": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.potential:1092",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1092"
+   }
+  },
+  "set_level:preset:full:level:1093": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.level:1093",
+    "value": 70,
+    "delta": 70,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_level",
+    "source": "preset:full",
+    "idem_key": "preset:full:level:1093"
+   }
+  },
+  "set_star:preset:full:star:1093": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.star:1093",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_star",
+    "source": "preset:full",
+    "idem_key": "preset:full:star:1093"
+   }
+  },
+  "set_potential:preset:full:potential:1093": {
+   "at": 1795699844,
+   "result": {
+    "key": "hero.potential:1093",
+    "value": 5,
+    "delta": 5,
+    "cap": null,
+    "changed": true,
+    "replay": false,
+    "at": 1795699844,
+    "reason": "set_potential",
+    "source": "preset:full",
+    "idem_key": "preset:full:potential:1093"
+   }
+  }
+ }
+}

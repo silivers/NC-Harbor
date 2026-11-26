@@ -1,0 +1,937 @@
+{
+ "_meta": {
+  "source": "analysis/proto/cmdmap.csv",
+  "generated_at": "2026-11-09T22:01:33",
+  "cs_count": 153,
+  "keywords": [
+   "ACTIVITY",
+   "Activity",
+   "SIGNACTIVITY",
+   "WARCHESS",
+   "WarChess"
+  ],
+  "reserved_count": 36,
+  "note": "只提供 CS->SC 形状，不还原官方玩法数值",
+  "sha256": "6c83e21d0a035629"
+ },
+ "pairs": [
+  {
+   "cs": 25051,
+   "sc": 25052,
+   "name": "MSG_CS_ACTIVITY_REFRESHDUNGEON_FetchOverDay",
+   "sc_name": "SC_ACTIVITY_REFRESHDUNGEON_FetchOverDay"
+  },
+  {
+   "cs": 25053,
+   "sc": 25054,
+   "name": "MSG_CS_ACTIVITY_REFRESHDUNGEON_PurchaseRefresh",
+   "sc_name": "SC_ACTIVITY_REFRESHDUNGEON_PurchaseRefresh"
+  },
+  {
+   "cs": 25055,
+   "sc": 25056,
+   "name": "MSG_CS_ACTIVITY_REFRESHDUNGEON_SingleRefresh",
+   "sc_name": "SC_ACTIVITY_REFRESHDUNGEON_SingleRefresh"
+  },
+  {
+   "cs": 25057,
+   "sc": 25058,
+   "name": "MSG_CS_ACTIVITY_REFRESHDUNGEON_EnterDungeon",
+   "sc_name": "SC_ACTIVITY_REFRESHDUNGEON_EnterDungeon"
+  },
+  {
+   "cs": 25059,
+   "sc": 25060,
+   "name": "MSG_CS_ACTIVITY_REFRESHDUNGEON_DamieSettle",
+   "sc_name": "SC_ACTIVITY_REFRESHDUNGEON_DamieSettle"
+  },
+  {
+   "cs": 25081,
+   "sc": 25082,
+   "name": "MSG_CS_ACTIVITY_Carnival_RefreshQuestSingle",
+   "sc_name": "SC_ACTIVITY_Carnival_RefreshQuestSingle"
+  },
+  {
+   "cs": 25083,
+   "sc": 25084,
+   "name": "MSG_CS_ACTIVITY_Carnival_PickLevelReward",
+   "sc_name": "SC_ACTIVITY_Carnival_PickLevelReward"
+  },
+  {
+   "cs": 25085,
+   "sc": 25086,
+   "name": "MSG_CS_ACTIVITY_Carnival_PickAllLevelReward",
+   "sc_name": "SC_ACTIVITY_Carnival_PickAllLevelReward"
+  },
+  {
+   "cs": 25088,
+   "sc": 25089,
+   "name": "MSG_CS_ACTIVITY_Carnival_RefreshPeriod",
+   "sc_name": "SC_ACTIVITY_Carnival_RefreshPeriod"
+  },
+  {
+   "cs": 25090,
+   "sc": 25091,
+   "name": "MSG_CS_ACTIVITY_Carnival_PickCirCleReward",
+   "sc_name": "SC_ACTIVITY_Carnival_PickCirCleReward"
+  },
+  {
+   "cs": 25100,
+   "sc": 25101,
+   "name": "MSG_CS_ACTIVITY_TinyGame_RefreshQuestSingle",
+   "sc_name": "SC_ACTIVITY_TinyGame_RefreshQuestSingle"
+  },
+  {
+   "cs": 25102,
+   "sc": 25103,
+   "name": "MSG_CS_ACTIVITY_TinyGame_RefreshQuestAll",
+   "sc_name": "SC_ACTIVITY_TinyGame_RefreshQuestAll"
+  },
+  {
+   "cs": 25104,
+   "sc": 25105,
+   "name": "MSG_CS_ACTIVITY_TinyGame_GetActiveReward",
+   "sc_name": "SC_ACTIVITY_TinyGame_GetActiveReward"
+  },
+  {
+   "cs": 25120,
+   "sc": 25121,
+   "name": "MSG_CS_ACTIVITY_DailyChallenge_RefreshUnlockItem",
+   "sc_name": "SC_ACTIVITY_DailyChallenge_RefreshUnlockItem"
+  },
+  {
+   "cs": 25122,
+   "sc": 25123,
+   "name": "MSG_CS_ACTIVITY_DailyChallenge_GetPointReward",
+   "sc_name": "SC_ACTIVITY_DailyChallenge_GetPointReward"
+  },
+  {
+   "cs": 25124,
+   "sc": 25125,
+   "name": "MSG_CS_ACTIVITY_DailyChallenge_UnlockDungeon",
+   "sc_name": "SC_ACTIVITY_DailyChallenge_UnlockDungeon"
+  },
+  {
+   "cs": 25140,
+   "sc": 25141,
+   "name": "MSG_CS_ACTIVITY_SignMiniGame_Sign",
+   "sc_name": "SC_ACTIVITY_SignMiniGame_Sign"
+  },
+  {
+   "cs": 25142,
+   "sc": 25143,
+   "name": "MSG_CS_ACTIVITY_SignMiniGame_PlayCartoon",
+   "sc_name": "SC_ACTIVITY_SignMiniGame_PlayCartoon"
+  },
+  {
+   "cs": 25160,
+   "sc": 25161,
+   "name": "MSG_CS_ACTIVITY_SaveMoney_Save",
+   "sc_name": "SC_ACTIVITY_SaveMoney_Save"
+  },
+  {
+   "cs": 25162,
+   "sc": 25163,
+   "name": "MSG_CS_ACTIVITY_SaveMoney_GetReward",
+   "sc_name": "SC_ACTIVITY_SaveMoney_GetReward"
+  },
+  {
+   "cs": 25170,
+   "sc": 25171,
+   "name": "MSG_CS_ACTIVITY_LuckyRaffle_Vote",
+   "sc_name": "SC_ACTIVITY_LuckyRaffle_Vote"
+  },
+  {
+   "cs": 25180,
+   "sc": 25181,
+   "name": "MSG_CS_Activity_FlipCards_Draw",
+   "sc_name": "SC_Activity_FlipCards_Draw"
+  },
+  {
+   "cs": 25182,
+   "sc": 25183,
+   "name": "MSG_CS_Activity_FlipCards_Next_Round",
+   "sc_name": "SC_Activity_FlipCards_Next_Round"
+  },
+  {
+   "cs": 25184,
+   "sc": 25185,
+   "name": "MSG_CS_Activity_FlipCards_Draw_Multi",
+   "sc_name": "SC_Activity_FlipCards_Draw_Multi"
+  },
+  {
+   "cs": 25210,
+   "sc": 25211,
+   "name": "MSG_CS_ACTIVITY_Carnival24_Demand",
+   "sc_name": "SC_ACTIVITY_Carnival24_Demand"
+  },
+  {
+   "cs": 25212,
+   "sc": 25213,
+   "name": "MSG_CS_ACTIVITY_Carnival24_Demand_Multi",
+   "sc_name": "SC_ACTIVITY_Carnival24_Demand_Multi"
+  },
+  {
+   "cs": 25220,
+   "sc": 25221,
+   "name": "MSG_CS_ACTIVITY_Delivery_Sector_Fin",
+   "sc_name": "SC_ACTIVITY_Delivery_Sector_Fin"
+  },
+  {
+   "cs": 26101,
+   "sc": 26102,
+   "name": "MSG_CS_ACTIVITY_Summer2022_RefreshQuest",
+   "sc_name": "SC_ACTIVITY_Summer2022_RefreshQuest"
+  },
+  {
+   "cs": 26154,
+   "sc": 26155,
+   "name": "MSG_CS_Activity_HardDungeon_PickScoreReward",
+   "sc_name": "SC_Activity_HardDungeon_PickScoreReward"
+  },
+  {
+   "cs": 26301,
+   "sc": 26302,
+   "name": "MSG_CS_ACTIVITY_Halloween2022_RefreshSingleQuest",
+   "sc_name": "SC_ACTIVITY_Halloween2022_RefreshSingleQuest"
+  },
+  {
+   "cs": 26303,
+   "sc": 26304,
+   "name": "MSG_CS_ACTIVITY_Halloween2022_PickLevelReward",
+   "sc_name": "SC_ACTIVITY_Halloween2022_PickLevelReward"
+  },
+  {
+   "cs": 26305,
+   "sc": 26306,
+   "name": "MSG_CS_ACTIVITY_Halloween2022_PickAllLevelReward",
+   "sc_name": "SC_ACTIVITY_Halloween2022_PickAllLevelReward"
+  },
+  {
+   "cs": 26307,
+   "sc": 26308,
+   "name": "MSG_CS_ACTIVITY_Halloween2022_BuyScore",
+   "sc_name": "SC_ACTIVITY_Halloween2022_BuyScore"
+  },
+  {
+   "cs": 26309,
+   "sc": 26310,
+   "name": "MSG_CS_ACTIVITY_Halloween2022_PickCycleReward",
+   "sc_name": "SC_ACTIVITY_Halloween2022_PickCycleReward"
+  },
+  {
+   "cs": 26311,
+   "sc": 26312,
+   "name": "MSG_CS_ACTIVITY_Halloween2022_CommitAllAchievement",
+   "sc_name": "SC_ACTIVITY_Halloween2022_CommitAllAchievement"
+  },
+  {
+   "cs": 26401,
+   "sc": 26402,
+   "name": "MSG_CS_ACTIVITY_KeyExertion_PickAllReward",
+   "sc_name": "SC_ACTIVITY_KeyExertion_PickAllReward"
+  },
+  {
+   "cs": 26410,
+   "sc": 26411,
+   "name": "MSG_CS_ACTIVITY_RefreshQuestDaily",
+   "sc_name": "SC_ACTIVITY_RefreshQuestDaily"
+  },
+  {
+   "cs": 26412,
+   "sc": 26413,
+   "name": "MSG_CS_ACTIVITY_RefreshSingleQuestByUser",
+   "sc_name": "SC_ACTIVITY_RefreshSingleQuestByUser"
+  },
+  {
+   "cs": 26414,
+   "sc": 26415,
+   "name": "MSG_CS_ACTIVITY_TermTask",
+   "sc_name": "SC_ACTIVITY_TermTask"
+  },
+  {
+   "cs": 26416,
+   "sc": 26417,
+   "name": "MSG_CS_ACTIVITY_Interact",
+   "sc_name": "SC_ACTIVITY_Interact"
+  },
+  {
+   "cs": 26420,
+   "sc": 26421,
+   "name": "MSG_CS_ACTIVITY_Spring_Interact",
+   "sc_name": "SC_ACTIVITY_Spring_Interact"
+  },
+  {
+   "cs": 26430,
+   "sc": 26431,
+   "name": "MSG_CS_ACTIVITY_General_QuestBP_Reward",
+   "sc_name": "SC_ACTIVITY_General_QuestBP_Reward"
+  },
+  {
+   "cs": 26433,
+   "sc": 26434,
+   "name": "MSG_CS_ACTIVITY_General_Gift_Item_Send",
+   "sc_name": "SC_ACTIVITY_General_Gift_Item_Send"
+  },
+  {
+   "cs": 26435,
+   "sc": 26436,
+   "name": "MSG_CS_ACTIVITY_General_Gift_Item_Receive",
+   "sc_name": "SC_ACTIVITY_General_Gift_Item_Receive"
+  },
+  {
+   "cs": 27112,
+   "sc": 27113,
+   "name": "MSG_CS_WarChess_StoreSystem_SelectBuff",
+   "sc_name": "SC_WarChess_StoreSystem_SelectBuff"
+  },
+  {
+   "cs": 29100,
+   "sc": 29101,
+   "name": "MSG_CS_Activity_BlackHole_Reset",
+   "sc_name": "SC_Activity_BlackHole_Reset"
+  },
+  {
+   "cs": 29102,
+   "sc": 29103,
+   "name": "MSG_CS_Activity_BlackHole_Reward",
+   "sc_name": "SC_Activity_BlackHole_Reward"
+  },
+  {
+   "cs": 29150,
+   "sc": 29151,
+   "name": "MSG_CS_Activity_Bond_Reward",
+   "sc_name": "SC_Activity_Bond_Reward"
+  },
+  {
+   "cs": 29200,
+   "sc": 29201,
+   "name": "MSG_CS_Activity_DrawLottery_Pick",
+   "sc_name": "SC_Activity_DrawLottery_Pick"
+  },
+  {
+   "cs": 33116,
+   "sc": 33117,
+   "name": "MSG_CS_Activity_DungeonGroup_Reset",
+   "sc_name": "SC_Activity_DungeonGroup_Reset"
+  },
+  {
+   "cs": 33118,
+   "sc": 33119,
+   "name": "MSG_CS_Activity_DungeonGroup_Enter",
+   "sc_name": "SC_Activity_DungeonGroup_Enter"
+  },
+  {
+   "cs": 33120,
+   "sc": 33121,
+   "name": "MSG_CS_Activity_DungeonGroup_Restore",
+   "sc_name": "SC_Activity_DungeonGroup_Restore"
+  },
+  {
+   "cs": 33221,
+   "sc": 33222,
+   "name": "MSG_CS_Activity_General_BP_Reward",
+   "sc_name": "SC_Activity_General_BP_Reward"
+  },
+  {
+   "cs": 33520,
+   "sc": 33521,
+   "name": "MSG_CS_ActivityOrder_Commit",
+   "sc_name": "SC_ActivityOrder_Commit"
+  },
+  {
+   "cs": 33610,
+   "sc": 33611,
+   "name": "MSG_CS_ActivityExploreFund_Buy",
+   "sc_name": "SC_ActivityExploreFund_Buy"
+  },
+  {
+   "cs": 33612,
+   "sc": 33613,
+   "name": "MSG_CS_ActivityExploreFund_Take",
+   "sc_name": "SC_ActivityExploreFund_Take"
+  },
+  {
+   "cs": 33631,
+   "sc": 33632,
+   "name": "MSG_CS_ActivitySignTheater_PickFinalReward",
+   "sc_name": "SC_ActivitySignTheater_PickFinalReward"
+  },
+  {
+   "cs": 33704,
+   "sc": 33705,
+   "name": "MSG_CS_ACTIVITY_Wechat_Follow_Take",
+   "sc_name": "SC_ACTIVITY_Wechat_Follow_Take"
+  },
+  {
+   "cs": 33721,
+   "sc": 33722,
+   "name": "MSG_CS_ACTIVITYSECTORI_Detail",
+   "sc_name": "SC_ACTIVITYSECTORI_Detail"
+  },
+  {
+   "cs": 33723,
+   "sc": 33724,
+   "name": "MSG_CS_ACTIVITYSECTORI_PurchaseAdditionalTimes",
+   "sc_name": "SC_ACTIVITYSECTORI_PurchaseAdditionalTimes"
+  },
+  {
+   "cs": 33726,
+   "sc": 33727,
+   "name": "MSG_CS_ACTIVITYSECTORI_ExecLottery",
+   "sc_name": "SC_ACTIVITYSECTORI_ExecLottery"
+  },
+  {
+   "cs": 33728,
+   "sc": 33729,
+   "name": "MSG_CS_ACTIVITYSECTORI_NextLotteryRound",
+   "sc_name": "SC_ACTIVITYSECTORI_NextLotteryRound"
+  },
+  {
+   "cs": 33744,
+   "sc": 33745,
+   "name": "MSG_CS_ACTIVITY_SingleConcreteInfo",
+   "sc_name": "SC_ACTIVITY_SingleConcreteInfo"
+  },
+  {
+   "cs": 33750,
+   "sc": 33751,
+   "name": "MSG_CS_ACTIVITYSectorHero_DailyTaskFullReward",
+   "sc_name": "SC_ACTIVITYSectorHero_DailyTaskFullReward"
+  },
+  {
+   "cs": 33752,
+   "sc": 33753,
+   "name": "MSG_CS_ACTIVITYSectorHero_SingleTokenReward",
+   "sc_name": "SC_ACTIVITYSectorHero_SingleTokenReward"
+  },
+  {
+   "cs": 33754,
+   "sc": 33755,
+   "name": "MSG_CS_ACTIVITYSectorHero_AllTokenReward",
+   "sc_name": "SC_ACTIVITYSectorHero_AllTokenReward"
+  },
+  {
+   "cs": 33756,
+   "sc": 33757,
+   "name": "MSG_CS_ACTIVITYSectorHero_DailyTaskAllReward",
+   "sc_name": "SC_ACTIVITYSectorHero_DailyTaskAllReward"
+  },
+  {
+   "cs": 33760,
+   "sc": 33761,
+   "name": "MSG_CS_Activity_SectorHeroLite_DailyTaskFullReward",
+   "sc_name": "SC_Activity_SectorHeroLite_DailyTaskFullReward"
+  },
+  {
+   "cs": 33762,
+   "sc": 33763,
+   "name": "MSG_CS_Activity_SectorHeroLite_SingleTokenReward",
+   "sc_name": "SC_Activity_SectorHeroLite_SingleTokenReward"
+  },
+  {
+   "cs": 33764,
+   "sc": 33765,
+   "name": "MSG_CS_Activity_SectorHeroLite_AllTokenReward",
+   "sc_name": "SC_Activity_SectorHeroLite_AllTokenReward"
+  },
+  {
+   "cs": 33766,
+   "sc": 33767,
+   "name": "MSG_CS_Activity_SectorHeroLite_DailyTaskAllReward",
+   "sc_name": "SC_Activity_SectorHeroLite_DailyTaskAllReward"
+  },
+  {
+   "cs": 34651,
+   "sc": 34652,
+   "name": "MSG_CS_ACTIVITY_Invitation_Register",
+   "sc_name": "SC_ACTIVITY_Invitation_Register"
+  },
+  {
+   "cs": 34653,
+   "sc": 34654,
+   "name": "MSG_CS_ACTIVITY_Invitation_Pick",
+   "sc_name": "SC_ACTIVITY_Invitation_Pick"
+  },
+  {
+   "cs": 35201,
+   "sc": 35202,
+   "name": "MSG_CS_ActivityTech_Upgrade",
+   "sc_name": "SC_ActivityTech_Upgrade"
+  },
+  {
+   "cs": 35203,
+   "sc": 35204,
+   "name": "MSG_CS_ActivityTech_ResetBranch",
+   "sc_name": "SC_ActivityTech_ResetBranch"
+  },
+  {
+   "cs": 35205,
+   "sc": 35206,
+   "name": "MSG_CS_ActivityTech_Refresh",
+   "sc_name": "SC_ActivityTech_Refresh"
+  },
+  {
+   "cs": 35207,
+   "sc": 35208,
+   "name": "MSG_CS_ActivityTech_ResetAll",
+   "sc_name": "SC_ActivityTech_ResetAll"
+  },
+  {
+   "cs": 35211,
+   "sc": 35212,
+   "name": "MSG_CS_Activity_MonsterCard_Save",
+   "sc_name": "SC_Activity_MonsterCard_Save"
+  },
+  {
+   "cs": 35230,
+   "sc": 35231,
+   "name": "MSG_CS_Activity_Answer_Choice",
+   "sc_name": "SC_Activity_Answer_Choice"
+  },
+  {
+   "cs": 35232,
+   "sc": 35233,
+   "name": "MSG_CS_Activity_Answer_Reward",
+   "sc_name": "SC_Activity_Answer_Reward"
+  },
+  {
+   "cs": 35400,
+   "sc": 35401,
+   "name": "MSG_CS_Activity_Factory_Collect",
+   "sc_name": "SC_Activity_Factory_Collect"
+  },
+  {
+   "cs": 35402,
+   "sc": 35403,
+   "name": "MSG_CS_Activity_Factory_Product",
+   "sc_name": "SC_Activity_Factory_Product"
+  },
+  {
+   "cs": 35404,
+   "sc": 35405,
+   "name": "MSG_CS_Activity_Factory_Order_Speed",
+   "sc_name": "SC_Activity_Factory_Order_Speed"
+  },
+  {
+   "cs": 35413,
+   "sc": 35414,
+   "name": "MSG_CS_Activity_Quest_Commit",
+   "sc_name": "SC_Activity_Quest_Commit"
+  },
+  {
+   "cs": 35415,
+   "sc": 35416,
+   "name": "MSG_CS_ActivityGame_2048_Settle",
+   "sc_name": "SC_ActivityGame_2048_Settle"
+  },
+  {
+   "cs": 35417,
+   "sc": 35418,
+   "name": "MSG_CS_ActivityGame_2048_SelfRankDetail",
+   "sc_name": "SC_ActivityGame_2048_SelfRankDetail"
+  },
+  {
+   "cs": 35423,
+   "sc": 35424,
+   "name": "MSG_CS_Activity_Quest_Select_Commit",
+   "sc_name": "SC_Activity_Quest_Select_Commit"
+  },
+  {
+   "cs": 35701,
+   "sc": 35702,
+   "name": "MSG_CS_ActivityRound_ExecLottery",
+   "sc_name": "SC_ActivityRound_ExecLottery"
+  },
+  {
+   "cs": 35703,
+   "sc": 35704,
+   "name": "MSG_CS_ActivityRound_NextLotteryRound",
+   "sc_name": "SC_ActivityRound_NextLotteryRound"
+  },
+  {
+   "cs": 35705,
+   "sc": 35706,
+   "name": "MSG_CS_ActivityQuest_Detail",
+   "sc_name": "SC_ActivityQuest_Detail"
+  },
+  {
+   "cs": 35802,
+   "sc": 35803,
+   "name": "MSG_CS_ActivityHeroDivergent_RefreshQuest",
+   "sc_name": "SC_ActivityHeroDivergent_RefreshQuest"
+  },
+  {
+   "cs": 35804,
+   "sc": 35805,
+   "name": "MSG_CS_ActivityHeroDivergent_BuyQuest",
+   "sc_name": "SC_ActivityHeroDivergent_BuyQuest"
+  },
+  {
+   "cs": 35806,
+   "sc": 35807,
+   "name": "MSG_CS_ActivityHeroDivergent_HeroSwitch",
+   "sc_name": "SC_ActivityHeroDivergent_HeroSwitch"
+  },
+  {
+   "cs": 36001,
+   "sc": 36002,
+   "name": "MSG_CS_ACTIVITY_DUNGEON_GeneralEnter",
+   "sc_name": "SC_ACTIVITY_DUNGEON_GeneralEnter"
+  },
+  {
+   "cs": 37001,
+   "sc": 37002,
+   "name": "MSG_CS_WarChess_SingleStart",
+   "sc_name": "SC_WarChess_SingleStart"
+  },
+  {
+   "cs": 37003,
+   "sc": 37004,
+   "name": "MSG_CS_WarChess_FreshFormation",
+   "sc_name": "SC_WarChess_FreshFormation"
+  },
+  {
+   "cs": 37005,
+   "sc": 37006,
+   "name": "MSG_CS_WarChess_MoveTo",
+   "sc_name": "SC_WarChess_MoveTo"
+  },
+  {
+   "cs": 37007,
+   "sc": 37008,
+   "name": "MSG_CS_WarChess_Interact",
+   "sc_name": "SC_WarChess_Interact"
+  },
+  {
+   "cs": 37009,
+   "sc": 37010,
+   "name": "MSG_CS_WarChess_RoundStartSingle",
+   "sc_name": "SC_WarChess_RoundStartSingle"
+  },
+  {
+   "cs": 37011,
+   "sc": 37012,
+   "name": "MSG_CS_WarChess_Deploy",
+   "sc_name": "SC_WarChess_Deploy"
+  },
+  {
+   "cs": 37015,
+   "sc": 37016,
+   "name": "MSG_CS_WarChess_Settle",
+   "sc_name": "SC_WarChess_Settle"
+  },
+  {
+   "cs": 37017,
+   "sc": 37018,
+   "name": "MSG_CS_WarChess_Detail",
+   "sc_name": "SC_WarChess_Detail"
+  },
+  {
+   "cs": 37019,
+   "sc": 37020,
+   "name": "MSG_CS_WarChess_Quit",
+   "sc_name": "SC_WarChess_Quit"
+  },
+  {
+   "cs": 37021,
+   "sc": 37022,
+   "name": "MSG_CS_WarChess_Brief_Detail",
+   "sc_name": "SC_WarChess_Brief_Detail"
+  },
+  {
+   "cs": 37023,
+   "sc": 37024,
+   "name": "MSG_CS_WarChess_GameStart",
+   "sc_name": "SC_WarChess_GameStart"
+  },
+  {
+   "cs": 37025,
+   "sc": 37026,
+   "name": "MSG_CS_WarChess_UniqueRewardBrief",
+   "sc_name": "SC_WarChess_UniqueRewardBrief"
+  },
+  {
+   "cs": 37027,
+   "sc": 37028,
+   "name": "MSG_CS_WarChess_ResetTheRound",
+   "sc_name": "SC_WarChess_ResetTheRound"
+  },
+  {
+   "cs": 37029,
+   "sc": 37030,
+   "name": "MSG_CS_WarChess_EnterWarChessLobby",
+   "sc_name": "SC_WarChess_EnterWarChessLobby"
+  },
+  {
+   "cs": 37031,
+   "sc": 37032,
+   "name": "MSG_CS_WarChess_WarChessExchangePos",
+   "sc_name": "SC_WarChess_WarChessExchangePos"
+  },
+  {
+   "cs": 37033,
+   "sc": 37034,
+   "name": "MSG_CS_WarChess_GlobalInteract",
+   "sc_name": "SC_WarChess_GlobalInteract"
+  },
+  {
+   "cs": 37035,
+   "sc": 37036,
+   "name": "MSG_CS_WarChess_GetSeasonBackup",
+   "sc_name": "SC_WarChess_GetSeasonBackup"
+  },
+  {
+   "cs": 37037,
+   "sc": 37038,
+   "name": "MSG_CS_WarChess_SeasonBackupChoice",
+   "sc_name": "SC_WarChess_SeasonBackupChoice"
+  },
+  {
+   "cs": 37039,
+   "sc": 37040,
+   "name": "MSG_CS_WarChess_SetSeasonBackup",
+   "sc_name": "SC_WarChess_SetSeasonBackup"
+  },
+  {
+   "cs": 37041,
+   "sc": 37042,
+   "name": "MSG_CS_WarChess_Event_FreshFormation",
+   "sc_name": "SC_WarChess_Event_FreshFormation"
+  },
+  {
+   "cs": 37043,
+   "sc": 37044,
+   "name": "MSG_CS_WarChess_Event_StrategySelect",
+   "sc_name": "SC_WarChess_Event_StrategySelect"
+  },
+  {
+   "cs": 37045,
+   "sc": 37046,
+   "name": "MSG_CS_WarChess_GlobalInteractTrigger",
+   "sc_name": "SC_WarChess_GlobalInteractTrigger"
+  },
+  {
+   "cs": 37047,
+   "sc": 37048,
+   "name": "MSG_CS_WarChess_JumpSystemData_Start",
+   "sc_name": "SC_WarChess_JumpSystemData_Start"
+  },
+  {
+   "cs": 37049,
+   "sc": 37050,
+   "name": "MSG_CS_WarChess_JumpSystemData_Quit",
+   "sc_name": "SC_WarChess_JumpSystemData_Quit"
+  },
+  {
+   "cs": 37054,
+   "sc": 37055,
+   "name": "MSG_CS_WarChess_JumpSystemData_Move",
+   "sc_name": "SC_WarChess_JumpSystemData_Move"
+  },
+  {
+   "cs": 37058,
+   "sc": 37059,
+   "name": "MSG_CS_WarChessSeasonRecord",
+   "sc_name": "SC_WarChessSeasonRecord"
+  },
+  {
+   "cs": 37060,
+   "sc": 37061,
+   "name": "MSG_CS_WarChess_OverReward_SelectAlg",
+   "sc_name": "SC_WarChess_OverReward_SelectAlg"
+  },
+  {
+   "cs": 37062,
+   "sc": 37063,
+   "name": "MSG_CS_WarChess_OverReward_DropAlg",
+   "sc_name": "SC_WarChess_OverReward_DropAlg"
+  },
+  {
+   "cs": 37064,
+   "sc": 37065,
+   "name": "MSG_CS_WarChess_OverReward_RefreshAlg",
+   "sc_name": "SC_WarChess_OverReward_RefreshAlg"
+  },
+  {
+   "cs": 37066,
+   "sc": 37067,
+   "name": "MSG_CS_WarChess_Choice_Protocol",
+   "sc_name": "SC_WarChess_Choice_Protocol"
+  },
+  {
+   "cs": 37068,
+   "sc": 37069,
+   "name": "MSG_CS_WarChess_MonsterPower",
+   "sc_name": "SC_WarChess_MonsterPower"
+  },
+  {
+   "cs": 37070,
+   "sc": 37071,
+   "name": "MSG_CS_WarChess_EventInBattle",
+   "sc_name": "SC_WarChess_EventInBattle"
+  },
+  {
+   "cs": 37072,
+   "sc": 37073,
+   "name": "MSG_CS_WarChess_BattleSystem_ChoiceEvent",
+   "sc_name": "SC_WarChess_BattleSystem_ChoiceEvent"
+  },
+  {
+   "cs": 37085,
+   "sc": 37086,
+   "name": "MSG_CS_WarChess_BattleSystem_Settle",
+   "sc_name": "SC_WarChess_BattleSystem_Settle"
+  },
+  {
+   "cs": 37087,
+   "sc": 37088,
+   "name": "MSG_CS_WarChess_BattleSystem_SelectAlg",
+   "sc_name": "SC_WarChess_BattleSystem_SelectAlg"
+  },
+  {
+   "cs": 37089,
+   "sc": 37090,
+   "name": "MSG_CS_WarChess_BattleSystem_DropAlg",
+   "sc_name": "SC_WarChess_BattleSystem_DropAlg"
+  },
+  {
+   "cs": 37091,
+   "sc": 37092,
+   "name": "MSG_CS_WarChess_BattleSystem_RefreshAlg",
+   "sc_name": "SC_WarChess_BattleSystem_RefreshAlg"
+  },
+  {
+   "cs": 37093,
+   "sc": 37094,
+   "name": "MSG_CS_WarChess_BattleSystem_Quit",
+   "sc_name": "SC_WarChess_BattleSystem_Quit"
+  },
+  {
+   "cs": 37095,
+   "sc": 37096,
+   "name": "MSG_CS_WarChess_BattleSystem_BackBeforeBattle",
+   "sc_name": "SC_WarChess_BattleSystem_BackBeforeBattle"
+  },
+  {
+   "cs": 37097,
+   "sc": 37098,
+   "name": "MSG_CS_WarChess_BattleSystem_UpdateData",
+   "sc_name": "SC_WarChess_BattleSystem_UpdateData"
+  },
+  {
+   "cs": 37102,
+   "sc": 37103,
+   "name": "MSG_CS_WarChess_StoreSystem_SelectAlg",
+   "sc_name": "SC_WarChess_StoreSystem_SelectAlg"
+  },
+  {
+   "cs": 37104,
+   "sc": 37105,
+   "name": "MSG_CS_WarChess_StoreSystem_Quit",
+   "sc_name": "SC_WarChess_StoreSystem_Quit"
+  },
+  {
+   "cs": 37106,
+   "sc": 37107,
+   "name": "MSG_CS_WarChess_StoreSystem_Sale",
+   "sc_name": "SC_WarChess_StoreSystem_Sale"
+  },
+  {
+   "cs": 37108,
+   "sc": 37109,
+   "name": "MSG_CS_WarChess_StoreSystem_Refresh",
+   "sc_name": "SC_WarChess_StoreSystem_Refresh"
+  },
+  {
+   "cs": 37110,
+   "sc": 37111,
+   "name": "MSG_CS_WarChess_StoreSystem_ExchangeItem",
+   "sc_name": "SC_WarChess_StoreSystem_ExchangeItem"
+  },
+  {
+   "cs": 37122,
+   "sc": 37123,
+   "name": "MSG_CS_WarChess_BoxSystem_SelectAlg",
+   "sc_name": "SC_WarChess_BoxSystem_SelectAlg"
+  },
+  {
+   "cs": 37124,
+   "sc": 37125,
+   "name": "MSG_CS_WarChess_BoxSystem_DropAlg",
+   "sc_name": "SC_WarChess_BoxSystem_DropAlg"
+  },
+  {
+   "cs": 37126,
+   "sc": 37127,
+   "name": "MSG_CS_WarChess_BoxSystem_RefreshAlg",
+   "sc_name": "SC_WarChess_BoxSystem_RefreshAlg"
+  },
+  {
+   "cs": 37142,
+   "sc": 37143,
+   "name": "MSG_CS_WarChess_EventSystem_Select",
+   "sc_name": "SC_WarChess_EventSystem_Select"
+  },
+  {
+   "cs": 37162,
+   "sc": 37163,
+   "name": "MSG_CS_WarChess_AlgDiscardSystem_Select",
+   "sc_name": "SC_WarChess_AlgDiscardSystem_Select"
+  },
+  {
+   "cs": 37164,
+   "sc": 37165,
+   "name": "MSG_CS_WarChess_AlgDiscardSystem_Quit",
+   "sc_name": "SC_WarChess_AlgDiscardSystem_Quit"
+  },
+  {
+   "cs": 37166,
+   "sc": 37167,
+   "name": "MSG_CS_WarChess_AlgDiscardSystem_PurchaseAlgLimit",
+   "sc_name": "SC_WarChess_AlgDiscardSystem_PurchaseAlgLimit"
+  },
+  {
+   "cs": 37181,
+   "sc": 37182,
+   "name": "MSG_CS_WarChess_SelectTeamForAlgSystem_Select",
+   "sc_name": "SC_WarChess_SelectTeamForAlgSystem_Select"
+  },
+  {
+   "cs": 37183,
+   "sc": 37184,
+   "name": "MSG_CS_WarChess_SelectTeamForAlgSystem_Quit",
+   "sc_name": "SC_WarChess_SelectTeamForAlgSystem_Quit"
+  },
+  {
+   "cs": 37201,
+   "sc": 37202,
+   "name": "MSG_CS_WarChess_RayCastSystem_Start",
+   "sc_name": "SC_WarChess_RayCastSystem_Start"
+  },
+  {
+   "cs": 37203,
+   "sc": 37204,
+   "name": "MSG_CS_WarChess_RayCastSystem_Quit",
+   "sc_name": "SC_WarChess_RayCastSystem_Quit"
+  },
+  {
+   "cs": 38000,
+   "sc": 38001,
+   "name": "MSG_CS_ACTIVITY_Season_PickLevelReward",
+   "sc_name": "SC_ACTIVITY_Season_PickLevelReward"
+  },
+  {
+   "cs": 38002,
+   "sc": 38003,
+   "name": "MSG_CS_ACTIVITY_Season_PickAllLevelReward",
+   "sc_name": "SC_ACTIVITY_Season_PickAllLevelReward"
+  },
+  {
+   "cs": 38004,
+   "sc": 38005,
+   "name": "MSG_CS_ACTIVITY_Season_PickCirCleReward",
+   "sc_name": "SC_ACTIVITY_Season_PickCirCleReward"
+  }
+ ]
+}
