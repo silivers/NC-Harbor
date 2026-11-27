@@ -135,6 +135,10 @@ def _favourite_handler(ctx, cs_cmd, payload):
     rec = dict(marks.get(str(hero)) or {})
     rec["times"] = int(rec.get("times", 0) or 0) + 1
     rec["lastAt"] = _now_iso()
+    # 红星方向：客户端点星标时先本地 SetIsFavouriteHero(not old) 再发这条
+    # 只有 heroId 的 CS，服务端无从直接观测方向，只能按每次请求翻转记账；
+    # 回灌侧读 marks[heroId]["on"] 写 basic.subscribeDungeon 复原红星。
+    rec["on"] = not bool(rec.get("on", False))
     marks[str(hero)] = rec
     store["marks"] = marks
     store["lastHero"] = hero

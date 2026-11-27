@@ -28,6 +28,7 @@
 import json
 import os
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -362,13 +363,23 @@ class WriteHandlers:
         return self._sc(31055)
 
     def _hero_vow(self, payload):
-        """31220 CS_HERO_Vow{heroId, cost2} -> 31221。"""
+        """31220 CS_HERO_Vow{heroId, cost2} -> 31221。
+
+        必须落 ``ts``：31220 由本 TABLE 抢先接管，archive_handler 里唯一会写
+        ``vows.ts`` 的 ``_vow`` 因 SHADOWED_BY_TABLE 永不执行；而登录 10005 回灌
+        ``unlock_inject._p_hero_vows`` 靠 ``vowTime>0`` 判定「已誓约」。
+        这里不落 ts → 重登客户端读到空 vow → 誓约视觉回退（真机实测）。
+        """
         req = self._req(31220, payload)
         if req is None:
             return None
         hid = int(req.heroId)
         d = self.load("hero_vows")
-        d[str(hid)] = {"cost2": int(getattr(req, "cost2", 0) or 0)}
+        row = dict(d.get(str(hid)) or {})
+        row["cost2"] = int(getattr(req, "cost2", 0) or 0)
+        # 首次缔结才记 ts；重复点誓约不覆盖原始缔结时间（幂等、可审计）。
+        row.setdefault("ts", int(time.time()))
+        d[str(hid)] = row
         self.save("hero_vows", d)
         self._log("誓约 heroId=%d（共 %d 个）" % (hid, len(d)))
         return self._sc(31221)

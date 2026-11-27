@@ -32,3 +32,66 @@ server/state/verify/
 
 # 工作区数据（非发布内容）
 .workbuddy/
+
+# ===== 防线一：分析脚本 / 构建工具（新增一律不入库） =====
+# 注意：.gitignore 只挡未跟踪文件；已在索引中的脚本需 git rm --cached 才退出追踪。
+tools/build/
+tools/ops/analyze_*.py
+tools/ops/audit_*.py
+tools/ops/cap_*.py
+tools/ops/client_reach.py
+tools/ops/config_audit.py
+tools/ops/config_consumption.py
+tools/ops/debt_scan.py
+tools/ops/decode_*.py
+tools/ops/dump_*.py
+tools/ops/feature_audit.py
+tools/ops/gap_*.py
+tools/ops/index_*.py
+tools/ops/ledger_coverage.py
+tools/ops/ledger_gaps.py
+tools/ops/official_activity_extract.py
+tools/ops/page_audit.py
+tools/ops/patch_layers_report.py
+tools/ops/pcap_*.py
+tools/ops/proto_audit.py
+tools/ops/scrub_*.py
+tools/ops/state_coverage.py
+tools/ops/state_snapshot.py
+tools/ops/summarize_*.py
+tools/ops/system_audit.py
+tools/ops/verify_*.py
+gateway/lua/p1_luaprobe.*
+# 保留（发布成品）：web_admin.html/.py、account_manager、net_rules、net_switch、
+# led...tail、progress_cli、screenshot_helper、ui_probe。
+
+# ===== 防线一：缓存 / 编辑器 / 临时产物 =====
+*.log
+*.pid
+*.tmp
+*.temp
+*.bak
+*.orig
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+*.zip
+*.tar.gz
+*.7z
+*.rar
+
+# ===== 防线二：敏感数据路径（已知曾含私人信息的变体一律不入库） =====
+*personal*.json
+*private*.json
+*credentials*.json
+*secrets*.json
+*.key
+*.pem
+*.p12
+*.pfx

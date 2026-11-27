@@ -43,6 +43,154 @@ REWARD_POOL = "LuaConfigs.lottery_reward_pool.lua"
 LOTTERY_GROUP = "LuaConfigs.lottery_group.lua"
 
 
+class _ConfigUnavailable(Exception):
+    """config_tables 不可用（缺模块/缺表/读取失败），才允许回退到 Lua 解包目录。"""
+
+
+def _cfg_get(name):
+    try:
+        import config_tables
+    except Exception as e:
+        raise _ConfigUnavailable("config_tables 不可用: %s" % e)
+    try:
+        table = config_tables.get(name)
+    except Exception as e:
+        raise _ConfigUnavailable("读取 %s 失败: %s" % (name, e))
+    if table is None or (hasattr(table, "__len__") and not len(table)):
+        raise _ConfigUnavailable("config_tables 缺少 %s 表" % name)
+    return table
+
+
+# lottery_para.__default_values 的第三档价；JSON 已合并进每条记录，此处仅作缺省兜底
+_DEFAULT_COST_ID3 = 1001
+_DEFAULT_COST_NUM3 = 50
+
+
+def _lottery_from_json(table):
+    """config_tables['lottery'] → {lottery_id: {reward_id: reward_type}}。
+
+    JSON 把 __default_values(lottery_id=901, reward_type=0) 合并进每条记录：
+    真实池 id 取子条目的 lottery_id，缺省时回退顶层 key（池 901 即此类）。
+    """
+    pools = {}
+    for top_key, block in table.items():
+        try:
+            top = int(top_key)
+        except Exception:
+            continue
+        pools.setdefault(top, {})           # 保留原版空池条目（如池 7）
+        if not isinstance(block, dict):
+            continue
+        for rid, sub in block.items():
+            if not str(rid).isdigit() or not isinstance(sub, dict):
+                continue
+            # JSON 构建把 __rawdata.ltrSpeSelectDic 的 custom=True 选中项也并进了
+            # 这两张池；那是元数据，不是主表奖励档位，原版解析不收录。
+            if sub.get("custom"):
+                continue
+            rtype = sub.get("reward_type")
+            if rtype is None:
+                continue
+            pid = sub.get("lottery_id", top)
+            try:
+                pools.setdefault(int(pid), {})[int(rid)] = int(rtype)
+            except Exception:
+                continue
+    return pools
+
+
+def _reward_pool_from_json(table):
+    r"""config_tables['lottery_reward_pool'] → {reward_type: [item_id, ...]}。
+
+    顶层 item_reward / pre_* 是合并进来的默认值，不算候选；数字子键下的
+    item_reward 才是候选。顶层值为 list 的块（原 Lua 数组写法）在原解析器
+    里不产生候选，这里保持一致返回空列表。
+
+    为严格复刻原版 `parse_reward_pool` 的正则行为，还要过滤两类 JSON 展开
+    出来的条目（否则会收录原版漏掉、且带前置条件的物品）：
+      1. 子条目 pre_condition/pre_para1/pre_para2 非空 —— 原 Lua 是带嵌套
+         花括号的多行内联表，`\s+\[(\d+)\]\s*=\s*(__rt_N|\{[^{}]*\})` 匹配不到；
+      2. 子键 '1' 且被追加在块末尾 —— 原 Lua 块首数组写法 `{item_reward=…}`
+         被 JSON 构建合成了子键 '1'，原版只认 `[N] = …` 形态。
+    """
+    out = {}
+    for rtype_key, block in table.items():
+        try:
+            rtype = int(rtype_key)
+        except Exception:
+            continue
+        items = []
+        if isinstance(block, dict):
+            array_tail = next(reversed(block), None)   # 数组写法被追加成子键 '1'
+            for n, sub in block.items():
+                if not str(n).isdigit() or not isinstance(sub, dict):
+                    continue
+                if any(sub.get(k) for k in ("pre_condition", "pre_para1",
+                                            "pre_para2")):
+                    continue
+                if str(n) == "1" and array_tail == "1":
+                    continue
+                iid = sub.get("item_reward")
+                if iid is None:
+                    continue
+                try:
+                    items.append(int(iid))
+                except Exception:
+                    pass
+        out[rtype] = items
+    return out
+
+
+def _costs_from_json(table):
+    """config_tables['lottery_para'] → cost_of* 共用的价目表。
+
+    取值沿用原版 ``or`` 语义（0 视为 falsy，不擅自「修正」）。原版第一块
+    默认池不进 out（靠 cost_of 的池 1 兜底），JSON 把它合成了 key '1'，
+    这里显式跳过，否则 cost_of_special(1) 会被默认值放大成第三档价。
+    """
+    result = {}
+    for lid_key, raw in table.items():
+        try:
+            lid = int(lid_key)
+        except Exception:
+            continue
+        if lid == 1 or not isinstance(raw, dict):
+            continue
+        d = raw
+        cost_id = int(d.get("costId2") or d.get("costId1") or DEFAULT_COST_ID)
+        num1 = int(d.get("costNum1") or DEFAULT_COST_NUM1)
+        num2 = int(d.get("costNum2") or DEFAULT_COST_NUM2)
+        if cost_id <= 0:
+            continue
+        result[lid] = {
+            "cost_id": cost_id, "num1": num1, "num2": num2,
+            "id1": int(d.get("costId1") or DEFAULT_COST_ID),
+            "id3": int(d.get("costId3", _DEFAULT_COST_ID3) or 0),
+            "num3": int(d.get("costNum3", _DEFAULT_COST_NUM3) or 0),
+        }
+    return result
+
+
+def _groups_from_json(table):
+    """config_tables['lottery_group'] → {group_id: [pool_id, ...]}。"""
+    out = {}
+    for e in table:
+        if not isinstance(e, dict):
+            continue
+        gid, lst = e.get("lottery_group"), e.get("list")
+        if gid is None or not isinstance(lst, list):
+            continue
+        ids = []
+        for x in lst:
+            try:
+                ids.append(int(x))
+            except Exception:
+                pass
+        if ids:
+            out[int(gid)] = ids
+    return out
+
+
 def _read(name, configs=CONFIGS):
     p = os.path.join(configs, name)
     if not os.path.isfile(p):
@@ -80,6 +228,10 @@ def parse_lottery(configs=CONFIGS):
 
     所以：行内 `lottery_id` 优先，缺省时回落当前顶层块的 key。
     """
+    try:
+        return _lottery_from_json(_cfg_get("lottery"))
+    except _ConfigUnavailable as e:
+        print("[!] config_tables 不可用，lottery 回退 Lua: %s" % e)
     raw = _read(LOTTERY, configs)
     i = raw.find("local lottery = {")
     j = raw.find("local __default_values")
@@ -116,6 +268,10 @@ def parse_lottery(configs=CONFIGS):
 
 def parse_reward_pool(configs=CONFIGS):
     """`lottery_reward_pool.lua` → {reward_type: [item_id, ...]}（保序、允许重复）。"""
+    try:
+        return _reward_pool_from_json(_cfg_get("lottery_reward_pool"))
+    except _ConfigUnavailable as e:
+        print("[!] config_tables 不可用，reward_pool 回退 Lua: %s" % e)
     raw = _read(REWARD_POOL, configs)
     rts = _rt_table(raw)
     i = raw.find("local lottery_reward_pool = {")
@@ -169,6 +325,10 @@ def parse_costs(configs=CONFIGS):
     池 999/901（妖精显现）显式写了 `costId1 = costId2 = 3002`（心智检索券），
     其余池多半不写，走 `__default_values` 的 3001 / 1 / 10。
     """
+    try:
+        return _costs_from_json(_cfg_get("lottery_para"))
+    except _ConfigUnavailable as e:
+        print("[!] config_tables 不可用，lottery_para 回退 Lua: %s" % e)
     raw = _read("LuaConfigs.lottery_para.lua", configs)
     i = raw.find("local lottery_para = {")
     j = raw.find("local __default_values")
@@ -311,6 +471,10 @@ def parse_lottery_groups(configs=CONFIGS):
     所以 `selectedPoolId` 不是账号私有数据，而是「每组当前选中的池」，
     开放所有卡池时可按本表为**每一组**生成打包值，不需要照抄官服数值。
     """
+    try:
+        return _groups_from_json(_cfg_get("lottery_group"))
+    except _ConfigUnavailable as e:
+        print("[!] config_tables 不可用，lottery_group 回退 Lua: %s" % e)
     raw = _read(LOTTERY_GROUP, configs)
     out = {}
     for m in re.finditer(
@@ -330,12 +494,22 @@ if __name__ == "__main__":
         print("  池 %-4s 档位 %d：%s" % (
             pid, len(tiers),
             {k: len(v) for k, v in list(tiers.items())[:6]}))
-    # 自检：抽卡候选全部能落在 item 表里
+    # 自检：抽卡候选全部能落在 item 表里（优先随包快照，回退 Lua 解包表）
+    item = None
     try:
-        import sys
-        sys.path.insert(0, HERE)
-        from lua_table import load_named_table
-        item = load_named_table(os.path.join(CONFIGS, "LuaConfigs.item.lua"), "item")
+        import config_tables
+        item = config_tables.get("item")
+        if not isinstance(item, dict) or not item:
+            raise ValueError("config_tables 缺少 item 表")
+    except Exception:
+        try:
+            import sys
+            sys.path.insert(0, HERE)
+            from lua_table import load_named_table
+            item = load_named_table(os.path.join(CONFIGS, "LuaConfigs.item.lua"), "item")
+        except Exception as e:                   # 配置表缺失时不影响主流程
+            print("[!] item 表自检跳过:", e)
+    if item is not None:
         all_ids = set()
         for tiers in pools.values():
             for items in tiers.values():
@@ -343,5 +517,3 @@ if __name__ == "__main__":
         bad = sorted(i for i in all_ids if str(i) not in item)
         print("[*] 候选 item %d 个，item 表缺失 %d 个 %s"
               % (len(all_ids), len(bad), bad[:10]))
-    except Exception as e:                       # 配置表缺失时不影响主流程
-        print("[!] item 表自检跳过:", e)

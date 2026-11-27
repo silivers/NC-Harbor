@@ -2,8 +2,13 @@
 # -*- coding: utf-8 -*-
 """关卡首通奖励（真实配置表抽取）—— 背包的第一个**真实**物品来源。
 
-数据源：`analysis/decompiled/configs/LuaConfigs.sector_stage.lua`
-        字段 `first_reward_ids` / `first_reward_nums`（长度一一对应）。
+数据源（按优先级）：
+  1. 随包 ``data/config_tables.json.gz`` 的 ``sector_stage`` 表（发布包唯一真值源）
+     字段 ``first_reward_ids`` / ``first_reward_nums``（长度一一对应）；
+  2. ``analysis/decompiled/configs/LuaConfigs.sector_stage.lua``（仅开发树可选回退）。
+
+发布包按最小化裁剪不含 analysis/，旧实现只读那份解包 Lua → FileNotFound →
+返回空 → 所有关卡首通奖励静默不发（与誓约 ts、32501 wave 同构的裁剪缺陷）。
 
 为什么单独一个模块（而不是直接用 lua_table.load_bound）：
   这份配置表 `first_reward_ids` 有两种引用写法
@@ -75,11 +80,67 @@ def _load_item_ids():
         return None
 
 
+def _load_from_config_tables():
+    """从随包快照读取首通奖励；表不可用时抛异常，交由 Lua 回退处理。
+
+    JSON 化会把 Lua 的 __default_values 合并进每条记录，sector_stage 的
+    ``first_reward_ids`` / ``first_reward_nums`` 是逐条真实字段，长度一一对应。
+    """
+    try:
+        import config_tables
+    except Exception as e:
+        raise IOError("config_tables 不可用: %s" % e)
+    try:
+        main = config_tables.get("sector_stage")
+        if not isinstance(main, dict) or not main:
+            raise ValueError("config_tables 缺少 sector_stage 表")
+        item = config_tables.get("item")
+    except Exception as e:
+        raise IOError("读取 sector_stage/item 失败: %s" % e)
+
+    valid = {str(k) for k in item} if isinstance(item, dict) and item else None
+    out = {}
+    for sid, e in main.items():
+        if not isinstance(e, dict) or not str(sid).isdigit():
+            continue
+        ids = e.get("first_reward_ids")
+        nums = e.get("first_reward_nums")
+        if not isinstance(ids, list):
+            continue
+        if not isinstance(nums, list):
+            nums = []
+        pairs = []
+        for idx, iid in enumerate(ids):
+            try:
+                iid = int(iid)
+            except Exception:
+                continue
+            if valid is not None and str(iid) not in valid:
+                continue
+            try:
+                num = int(nums[idx]) if idx < len(nums) else 1
+            except Exception:
+                continue
+            if num <= 0:
+                continue
+            pairs.append((iid, num))
+        if pairs:
+            out[str(sid)] = pairs
+    return out
+
+
 def load():
     """返回 {stageId(str): [(itemId, num), ...]}；失败返回 {}（不影响主链路）。"""
     global _CACHE
     if _CACHE is not None:
         return _CACHE
+    try:
+        _CACHE = _load_from_config_tables()
+        return _CACHE
+    except Exception as e:
+        print("[!] config_tables 首通奖励加载失败，尝试 Lua 回退: %s" % e)
+
+    # 可选回退：开发树里的解包 Lua（发布包无 analysis/，仅本地调试用）
     out = {}
     try:
         raw = open(STAGE_LUA, "r", encoding="utf-8", errors="replace").read()

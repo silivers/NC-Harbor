@@ -69,6 +69,38 @@ COMMAND_SKILLS = os.path.join(DEFAULT_ACCOUNT_DIR, "write", "command_skills.json
 # 中间位一并补齐。想更保守可传 archive_mask=28124（真机「满档案」玩家的实测值）。
 ARCHIVE_MASK = 0x7FFF
 AUDIO_MASK = 0x7FFF
+
+
+def _audio_ex_words():
+    """客户端实际读的 audioEx（field18, repeated uint32）位图字数组。
+
+    HeroData.lua:16/95 只读 baseData.audioEx，从不读 field13 的 audio；位判定
+    公式 `pos=audioId//32 + 1, bit=audioId%32`（IsAudioListed/SetAudioListed）。
+    发布包旧实现只写 field13 的 audio=0x7FFF → 客户端永远看不到「已听」，
+    每次重登语音 NEW 红点全复活（与誓约 ts 同构的字段写错缺陷）。
+
+    真值来自随包 config_tables.json.gz 的 audio_voice.is_show（221 个语音 id，
+    范围 1..223 → 需 7 个 32 位字）。保留全部置位 = 全解锁账号所有语音已听；
+    配置表不可用时回落成单个 AUDIO_MASK 字，不抛异常。
+    """
+    try:
+        from config_tables import get as _cfg_get
+        av = _cfg_get("audio_voice") or {}
+        words = {}
+        for v in av.values():
+            try:
+                aid = int(v["is_show"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if aid <= 0:
+                continue
+            w, b = divmod(aid, 32)
+            words[w] = (words.get(w, 0) | (1 << b)) & 0xFFFFFFFF
+        if words:
+            return [words[i] for i in sorted(words)]
+    except Exception as e:
+        print(f"[!] config_tables.audio_voice 读取失败，audioEx 回落单字: {e}")
+    return [AUDIO_MASK & 0xFFFFFFFF]
 # 好感度等级：friendship_award 配置表要求最高 friendship_level=14，
 # 真机存档观测到的最高 lv=15。取两者较大值，保证所有档案条目可解锁。
 INTIMACY_LEVEL = 15
@@ -475,7 +507,32 @@ class UnlockInjector:
             self.unlock = {}
 
         # 角色静态字段（career=职业 / camp=阵营，客户端用于筛选与图标）
-        if os.path.exists(hero_data):
+        # 与誓约 ts、32501 wave、首通奖励同构的裁剪缺陷：发布包按最小化不含
+        # analysis/，旧实现只读那份解包 Lua → 表不存在 → hero_meta 空 →
+        # 每次登录补进包的角色 career/company/rank 全置 0（客户端筛选/图标异常）。
+        # 随包 config_tables.json.gz 的 hero_data 表含同名字段，是唯一真值源。
+        loaded_meta = False
+        try:
+            from config_tables import get as _cfg_get
+            hd = _cfg_get("hero_data") or {}
+            for k, v in hd.items():
+                try:
+                    hid = int(k)
+                except (TypeError, ValueError):
+                    continue
+                try:
+                    self.hero_meta[hid] = {
+                        "career": int(v.get("career") or 0),
+                        "camp": int(v.get("camp") or 0),
+                        "rank": int(v.get("rank") or 0),
+                    }
+                except Exception as e:
+                    print(f"[!] hero_data 角色元数据解析跳过: {e}")
+            loaded_meta = bool(self.hero_meta)
+        except Exception as e:
+            print(f"[!] config_tables.hero_data 读取失败，回退 Lua: {e}")
+        # 开发树可选回退（发布包无 analysis/，这段正常不执行）
+        if not loaded_meta and hero_data and os.path.exists(hero_data):
             try:
                 t = _lua_load_table(hero_data)
                 for k, v in t.items():
@@ -494,8 +551,20 @@ class UnlockInjector:
             except Exception as e:
                 print(f"[!] hero_data.lua 解析失败（career/camp 将置 0）: {e}")
 
-        # 合法技能 id 集合
-        if os.path.exists(hero_skill):
+        # 合法技能 id 集合（同样优先随包 hero_skill 表，key 即技能 id）
+        loaded_skill = False
+        try:
+            from config_tables import get as _cfg_get
+            hs = _cfg_get("hero_skill") or {}
+            for k in hs.keys():
+                try:
+                    self.skill_ids.add(int(k))
+                except (TypeError, ValueError):
+                    continue
+            loaded_skill = bool(self.skill_ids)
+        except Exception as e:
+            print(f"[!] config_tables.hero_skill 读取失败，回退 Lua: {e}")
+        if not loaded_skill and hero_skill and os.path.exists(hero_skill):
             try:
                 t = _lua_load_table(hero_skill)
                 for k, _v in t.items():
@@ -526,7 +595,8 @@ class UnlockInjector:
             "company": meta.get("camp", 0),
             "potentialLvl": DEFAULT_POTENTIAL,
             "archive": self.archive_mask,     # 人形档案全解锁（位掩码）
-            "audio": self.audio_mask,         # 语音全解锁
+            "audio": self.audio_mask,         # field13 旧字段，客户端不读，保留兼容
+            "audioEx": _audio_ex_words(),     # field18 客户端实际读的语音已听位图
         }
         # 技能：heroId*100 + n（配置表里存在的才写，与真实存档格式一致）
         skill_data = {}
@@ -899,6 +969,7 @@ class UnlockInjector:
         self._p_hero_potentials(j, hg, heroes, st)
         self._p_hero_skills(j, hg, heroes, st)
         self._p_hero_vows(j, hg, heroes, st)
+        self._p_hero_subscribe(j, hg, heroes, st)
         self._p_hero_weapons(j, hg, heroes, st)
         self._p_teams(j, hg, heroes, st)
         self._p_team_names(j, hg, heroes, st)
@@ -966,7 +1037,8 @@ class UnlockInjector:
             if (basic.get("archive") or 0) != self.archive_mask:
                 n_arch += 1
             basic["archive"] = self.archive_mask
-            basic["audio"] = self.audio_mask
+            basic["audio"] = self.audio_mask    # field13 旧字段，客户端不读
+            basic["audioEx"] = _audio_ex_words()  # field18：客户端读的语音已听位图
         st["archive"] = (f"{n_arch}/{len(heroes)} 角色置位 "
                          f"(0x{self.archive_mask:X}/0x{self.audio_mask:X})")
 
@@ -1207,10 +1279,24 @@ class UnlockInjector:
         arc = _read("archive_state.json")
         names = arc.get("vow_names") or {}
         signs = arc.get("vow_signs") or {}
+        # 改名冷却截止时刻：archive_handler._vow_name 落的是「改名时刻」
+        # （vow_name_times[hero]=秒级 ts），客户端 HeroData 读 nextModifyNameTm
+        # 判断能否再次改名，且改名成功时按「当前时间 + 2592000（30 天）」写。
+        # 所以回灌必须把落盘的改名时刻加 30 天，而不是直接写原 ts。
+        name_times = arc.get("vow_name_times") or {}
+        VOW_RENAME_COOLDOWN = 2592000
         # archive_state.vows 带 ts（缔结时间）；write_handlers 的 hero_vows.json
-        # 只有 cost2（被 TABLE shadow 的旧写点），两者都读才不丢时间。
+        # 旧版本只有 cost2（被 TABLE shadow 的写点漏了 ts），两者都读才不丢时间。
         vows = _read("hero_vows.json")
         arc_vows = arc.get("vows") or {}
+        # 存量兜底：旧 hero_vows.json 只落了 cost2、没有 ts，客户端靠 vowTime>0
+        # 判「已誓约」→ 重登视觉回退。用该文件 mtime 作缔结时间下界：它不随
+        # 重登变化、跨账号隔离（路径已由 hero_skills_path 派生），且只对该文件里
+        # 真实存在的角色生效，不给 93 人全塞空 vow。
+        try:
+            fallback_ts = int(os.path.getmtime(os.path.join(wd, "hero_vows.json")))
+        except (OSError, TypeError, ValueError):
+            fallback_ts = 0
         n_vow = 0
         for hid_str, entry in heroes.items():
             hid_i = _hero_id(hid_str)
@@ -1234,15 +1320,65 @@ class UnlockInjector:
                     vow["sign"] = [int(x) for x in sg]
                 except (TypeError, ValueError) as e:
                     print(f"[!] 誓约回灌 sign 跳过 hero={hid_i}: {e}")
+            # 只在 vrow 里确有该角色时才用 mtime 兜底，避免名字/签名写入
+            # 但从未缔结的角色被误判成已誓约。
             ts = vrow.get("ts") or vrow.get("vowTime")
+            if not ts and key in vows:
+                ts = fallback_ts
             if ts:
                 try:
                     vow["vowTime"] = int(ts)
                 except (TypeError, ValueError) as e:
                     print(f"[!] 誓约回灌 vowTime 跳过 hero={hid_i}: {e}")
+            nt = name_times.get(key)
+            if nt:
+                try:
+                    vow["nextModifyNameTm"] = int(nt) + VOW_RENAME_COOLDOWN
+                except (TypeError, ValueError) as e:
+                    print(f"[!] 誓约回灌 nextModifyNameTm 跳过 hero={hid_i}: {e}")
             n_vow += 1
         if n_vow:
             st["hero_vow"] = f"{n_vow} 角色誓约已回灌"
+
+    def _p_hero_subscribe(self, j, hg, heroes, st):
+        """人形专属副本星标收藏：basic.subscribeDungeon（field17 bool）回灌。
+
+        34525 CS_HERO_SUB_DUNGEON 只带 heroId、无 toggle 方向，客户端点星标时
+        先本地翻转 HeroData.__isFavouriteHero 再发 CS；服务端写侧
+        feature_skin_dungeon._favourite_handler 按「每次翻转」落
+        hero_favourite.json 的 marks[heroId]["on"]。客户端 10005 只读
+        baseData.subscribeDungeon（HeroData.lua:66/103），旧实现从未回灌 →
+        重登后所有星标消失（与誓约 ts 同构的写读不闭环）。
+
+        注意：这里写的是 HeroBase.subscribeDungeon（每角色一个 bool），
+        **不是** heroGroup.favorId（那是 34540 CS_HERO_FAVOR 的语义，
+        已由 _p_hero_skin_states_and_favor 处理）。账号隔离路径由
+        hero_skills_path 派生，与 _p_hero_vows 同一 write 目录。
+        """
+        wd = os.path.dirname(self.hero_skills_path or "")
+        if not wd:
+            return
+        p = os.path.join(wd, "hero_favourite.json")
+        if not os.path.exists(p):
+            return
+        try:
+            d = json.load(open(p, "r", encoding="utf-8"))
+            marks = d.get("marks") or {}
+        except Exception as e:
+            print(f"[!] 星标收藏回灌读取跳过: {e}")
+            return
+        n = 0
+        for hid_str, entry in heroes.items():
+            try:
+                hid_i = int(hid_str)
+            except (TypeError, ValueError):
+                continue
+            rec = marks.get(str(hid_i)) or {}
+            if rec.get("on"):
+                entry.setdefault("basic", {})["subscribeDungeon"] = True
+                n += 1
+        if n:
+            st["hero_subscribe"] = f"{n} 角色星标收藏已回灌"
 
     def _p_hero_weapons(self, j, hg, heroes, st):
         """专属武器：解锁/阶/级，重登不回退。

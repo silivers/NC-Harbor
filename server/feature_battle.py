@@ -31,6 +31,8 @@
 - FIGHT 8 条是 PVP 决斗协议：单机没有对手，实现为「本地邀请状态机 +
   合法 ack + 明确过期时间」，不假装匹配到真人。
 """
+import gzip
+import json
 import os
 import sys
 import time
@@ -142,13 +144,50 @@ def _emit_ack(ctx, sc, fill=None, flags=()):
 
 
 # ------------------------------------------------------------ 广播帧
+_SCENE_CACHE = None
+
+
+def _default_scene():
+    """战斗场景 id：从随包 scene 配置表派生，绝不写死。
+
+    客户端 `BattleDungeonController:Start()` 把 `dungeonData.wave` 直接交给
+    `EnterDungeonScene`，后者读 `wave.scene` 去查 `ConfigData.scene[scene]`：
+    空 wave 会让 scene=0 → `error("scene config is null,id:0")` → 场景加载失败，
+    玩家卡在进场、反复重发 32508。官方 32501 实测 1200B 含完整 wave/role/player，
+    本服不伪造战斗角色数值（离线演算红线），但场景坐标是配置真值、可安全回填。
+    取随包 scene 表最小合法 id 作为通用战斗场景（不臆造新 id）。
+    """
+    global _SCENE_CACHE
+    if _SCENE_CACHE is not None:
+        return _SCENE_CACHE
+    try:
+        with gzip.open(os.path.join(HERE, "data", "config_tables.json.gz"),
+                       "rt", encoding="utf-8") as f:
+            cfg = json.load(f)
+        ids = sorted(int(r["id"]) for r in (cfg.get("scene") or [])
+                     if r.get("id"))
+        _SCENE_CACHE = ids[0] if ids else 0
+    except Exception as e:
+        print("[!] 32501 战斗场景真值读取失败（保持空 wave）: %s" % e)
+        _SCENE_CACHE = 0
+    return _SCENE_CACHE
+
+
 def _ntf_enter(stage_id):
     """SC_BATTLE_NtfEnter：客户端按 dungeonId 查 battle_dungeon 配置表。
 
     直接回填 CS 32508 的 stageId —— 客户端是从该配置表里选的关卡，天然合法，
     无需服务端再猜一个 id（配置表 battle_dungeon 不在本地 623 表快照内）。
+    wave.scene 取随包配置真值，避免空场景 id 让客户端进场崩溃。
     """
-    raw, _ = Response.build(32501, fill=lambda m: setattr(m, "dungeonId", int(stage_id)))
+    scene = _default_scene()
+
+    def fill(m):
+        m.dungeonId = int(stage_id)
+        if scene:
+            m.wave.scene = int(scene)
+
+    raw, _ = Response.build(32501, fill=fill)
     return raw
 
 

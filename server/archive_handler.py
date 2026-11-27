@@ -219,6 +219,13 @@ def _vow_name(ctx, cs_cmd, payload):
     m = dict(d.get("vow_names") or {})
     m[str(hero)] = name
     d["vow_names"] = m
+    # 改名冷却真值：客户端 HeroVow.nextModifyNameTm（field 4, int64）据此判断
+    # 能否再次改名，但 31225 只回 {ret, heroId}，时间只能靠 10005 回灌注入。
+    # 与 vow_names 同写 archive_state.json、按 hero id 字符串隔离；落盘经
+    # _put(ctx) -> ctx.store（账号级 write_base 注入），不碰 default 账号路径。
+    times = dict(d.get("vow_name_times") or {})
+    times[str(hero)] = int(time.time())
+    d["vow_name_times"] = times
     _action(ctx, d, "hero_vow_name", hero=hero, name=name[:60])
     _put(ctx, d)
     return _ack(ctx, 31225, fill=lambda m: setattr(m, "heroId", hero))
