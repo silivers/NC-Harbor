@@ -64,6 +64,11 @@ SPECS = {
     34021: ("wc_rank_page", 34022),
     35901: ("tinygame_settle", 35902),
     25200: ("treasure_dig", 25201),
+    # 历史活动（type18 ActivityHistoryTinyGame）专属三条：此前完全空包、
+    # 不落盘，任务刷新与积分领奖重登即丢。接入同一套配置折算 + 真发货链。
+    25100: ("htg_refresh_single", 25101),
+    25102: ("htg_refresh_all", 25103),
+    25104: ("htg_active_reward", 25105),
 }
 
 # 领奖幂等落盘域：write/activity_gaps_claims.json（替代旧的进程内 `_CLAIMED = set()`）。
@@ -303,6 +308,206 @@ def _treasure_dig(ctx, cs, payload, sc):
         extra_fill=_fill, tag="activity_gaps:treasure_dig")
 
 
+# ------------------------------------------------- 历史活动（type18）专项
+# 客户端模块 ActivityHistoryTinyGame：25100/25102/25104 此前走通用空 ack，
+# 任务刷新与积分领奖不落盘、重登即丢。这里复用本文件已有的配置折算 + 真发货链。
+# 真值口径：actId/taskId/need_point/reward 全部来自随包配置表或 CS 请求，
+# 不编造玩家分数 / 排名；active 只在玩家真实领到某档后按该档 need_point 抬高。
+HTG_STATE = "history_tinygame"
+
+
+def _htg_main_cfg():
+    rows = _cfg_rows("activity_tiny_game_main")
+    return rows[0] if rows and isinstance(rows[0], dict) else {}
+
+
+def _htg_point_rows(act_id):
+    out = []
+    for r in _cfg_rows("activity_tiny_game_point"):
+        if isinstance(r, dict) and int(r.get("id", 0)) == int(act_id):
+            out.append(r)
+    return sorted(out, key=lambda r: int(r.get("level", 0)))
+
+
+def _htg_load(ctx):
+    store = _store_of(ctx)
+    if store is None:
+        return {}
+    try:
+        return store.load(HTG_STATE) or {}
+    except Exception:
+        return {}
+
+
+def _htg_save(ctx, data):
+    store = _store_of(ctx)
+    if store is None:
+        return False
+    try:
+        store.save(HTG_STATE, data)
+        return True
+    except Exception as e:
+        print(f"[!] 历史活动状态落盘失败: {e}")
+        return False
+
+
+def _htg_row(data, act_id):
+    key = str(int(act_id))
+    row = dict(data.get(key) or {})
+    data[key] = row
+    return row
+
+
+def _htg_refresh_single(ctx, cs, payload, sc):
+    """25100：换一条每日任务。taskId 来自 activity_tiny_game_main 配表。"""
+    req = decode_req(cs, payload)
+    act = int(getattr(req, "actId", 0) or 0) if req is not None else 0
+    old = int(getattr(req, "toReplaceTaskId", 0) or 0) if req is not None else 0
+    cfg = _htg_main_cfg()
+    daily = [int(x) for x in (cfg.get("activity_daily_task") or [])]
+    pool = daily + [int(x) for x in (cfg.get("task_list") or [])]
+    st = _htg_load(ctx)
+    row = _htg_row(st, act)
+    cur = [int(x) for x in (row.get("dailyTask") or daily)]
+    candidates = [t for t in pool if t not in cur]
+    new_id = candidates[0] if candidates else old
+    if old and old in cur and new_id:
+        cur[cur.index(old)] = new_id
+    row["dailyTask"] = cur
+    row["refreshTime"] = int(row.get("refreshTime") or 0) + 1
+    _htg_save(ctx, st)
+
+    def _fill(m):
+        m.newTaskId = int(new_id)
+
+    return _emit(ctx, sc, _fill, "activity_gaps:htg_refresh_single")
+
+
+def _htg_refresh_all(ctx, cs, payload, sc):
+    """25102：整批刷新每日任务 + nextExpiredTm 未来化。"""
+    req = decode_req(cs, payload)
+    act = int(getattr(req, "actId", 0) or 0) if req is not None else 0
+    cfg = _htg_main_cfg()
+    daily = [int(x) for x in (cfg.get("activity_daily_task") or [])]
+    limit = int(cfg.get("daily_task_max") or len(daily))
+    pool = daily + [int(x) for x in (cfg.get("task_list") or [])]
+    st = _htg_load(ctx)
+    row = _htg_row(st, act)
+    seed = int(row.get("taskSeq") or 0)
+    picked = ([pool[(seed + i) % len(pool)] for i in range(min(limit, len(pool)))]
+              if pool else [])
+    row["dailyTask"] = picked
+    row["taskSeq"] = seed + len(picked)
+    row["refreshTime"] = 0
+    _htg_save(ctx, st)
+
+    def _fill(m):
+        m.newTaskId.extend(int(x) for x in picked)
+        m.nextExpiredTm = int(_time.time()) + 86400
+
+    return _emit(ctx, sc, _fill, "activity_gaps:htg_refresh_all")
+
+
+def _htg_active_reward(ctx, cs, payload, sc):
+    """25104：积分档领奖。all=false 时 CS.active 就是该档 need_point（客户端传参语义）。"""
+    req = decode_req(cs, payload)
+    act = int(getattr(req, "actId", 0) or 0) if req is not None else 0
+    all_flag = bool(getattr(req, "all", False)) if req is not None else False
+    point = int(getattr(req, "active", 0) or 0) if req is not None else 0
+    rows = _htg_point_rows(act)
+    st = _htg_load(ctx)
+    row = _htg_row(st, act)
+    picked = row.get("picked") or {}
+    pairs, chosen = {}, []
+    for r in rows:
+        lvl = int(r.get("level", 0))
+        need = int(r.get("need_point", 0))
+        if str(lvl) in picked:
+            continue
+        if all_flag:
+            # all=true 时 CS.active=0（客户端源码），无可达档位真值；用落盘
+            # 已确认达标的最大 active 保守筛选，未达标不发。
+            reached = int(row.get("active") or 0)
+            if not reached or need > reached:
+                continue
+        elif point <= 0 or need != point:
+            # 单档：CS.active 精确对应档位 need_point，不匹配就不发。
+            continue
+        ids, nums = r.get("level_reward_ids") or [], r.get("level_reward_nums") or []
+        for iid, num in zip(ids, nums):
+            iid, num = int(iid), int(num)
+            if iid > 0 and num > 0:
+                pairs[iid] = pairs.get(iid, 0) + num
+        chosen.append(lvl)
+    if not chosen or not pairs:
+        return _emit(ctx, sc, None, "activity_gaps:htg_active_reward:empty")
+    result = _grant_and_emit(ctx, sc, list(pairs.items()),
+                             ("htg_active", act, tuple(chosen)),
+                             tag="activity_gaps:htg_active_reward")
+    if result:
+        for lvl in chosen:
+            picked[str(lvl)] = int(_time.time())
+        row["picked"] = picked
+        if not all_flag and point > int(row.get("active") or 0):
+            row["active"] = point
+        _htg_save(ctx, st)
+    return result
+
+
+def patch_concrete(sc_cmd, raw, store):
+    """把历史活动账号进度叠加到 33742/33745 的 activityTinyGame（登录回灌）。
+
+    只写账号落盘真值：dailyTask / active / pickedActiveReward。基线里已有的
+    actId / nextExpiredTm 由 nc_time_patch / activity_single 负责，这里不覆盖。
+    """
+    if sc_cmd not in (33742, 33745) or store is None:
+        return None
+    fq = ("proto_csmsg.SC_ACTIVITY_ConcreteInfos" if sc_cmd == 33742
+          else "proto_csmsg.SC_ACTIVITY_SingleConcreteInfo")
+    cls = REG.msg_class(fq)
+    if cls is None:
+        return None
+    try:
+        m = cls()
+        m.ParseFromString(raw or b"")
+        if not m.HasField("activityTinyGame"):
+            return None
+        state = store.load(HTG_STATE) or {}
+        row = None
+        for v in state.values():
+            if isinstance(v, dict):
+                row = v
+                break
+        if not row:
+            return None
+        tg = m.activityTinyGame
+        changed = False
+        daily = [int(x) for x in (row.get("dailyTask") or [])]
+        if daily and list(tg.dailyTask) != daily:
+            tg.ClearField("dailyTask")
+            tg.dailyTask.extend(daily)
+            changed = True
+        active = int(row.get("active") or 0)
+        if active > int(tg.active):
+            tg.active = active
+            changed = True
+        picked = row.get("picked") or {}
+        need_by_level = {int(r.get("level", 0)): int(r.get("need_point", 0))
+                         for r in _htg_point_rows(int(tg.actId or 1))}
+        for lvl in picked:
+            need = need_by_level.get(int(lvl), 0)
+            # proto 的 value 是 bool（客户端只判 key 存在），落盘时间戳仅作审计。
+            if need and need not in tg.pickedActiveReward:
+                tg.pickedActiveReward[need] = True
+                changed = True
+        if not changed:
+            return None
+        return m.SerializeToString()
+    except Exception as e:
+        print(f"[!] 历史活动回灌异常（{sc_cmd}）: {e}")
+        return None
+
+
 _HANDLERS = {
     "flappy_settle": _flappy_settle,
     "flappy_progress": _flappy_progress,
@@ -311,6 +516,9 @@ _HANDLERS = {
     "wc_rank_page": _wc_rank_page,
     "tinygame_settle": _tinygame_settle,
     "treasure_dig": _treasure_dig,
+    "htg_refresh_single": _htg_refresh_single,
+    "htg_refresh_all": _htg_refresh_all,
+    "htg_active_reward": _htg_active_reward,
 }
 
 

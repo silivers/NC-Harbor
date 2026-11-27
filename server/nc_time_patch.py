@@ -23,6 +23,18 @@ from time_guard import (far_future_tm, get_time_base,                    # noqa:
                         load_time_base)
 
 
+def _cfg_frameid(typ, default=0):
+    """按活动 type 从随包 activity 表反查帧 id（如 type18 -> 18001）。"""
+    try:
+        import config_tables as _ct
+        for k, v in (_ct.get("activity") or {}).items():
+            if isinstance(v, dict) and int(v.get("type") or 0) == int(typ):
+                return int(k)
+    except Exception:
+        pass
+    return default
+
+
 def _cfg_actid(typ, default, require=()):
     """配置驱动的活动 actId：优先取本地 activity 表真实 activity_id，查不到回退 default。
 
@@ -582,6 +594,60 @@ def _patch_activity_concrete(sc_cmd, data, cfg):
                 # 命中会全 0 并落到错误的 default=3。
                 m.activityLuckyRaffle.actId = _cfg_actid(34, 1)
                 changed = True
+            if not m.HasField("activityTinyGame"):
+                # type18「历史活动 / 小游戏合集」：基线 33742 冻结帧没有这一
+                # 字段（官服 2022 年下架后不再下发）。但 33702 仍带帧 18001
+                # 且时间窗已被本模块未来化 → 卡片可点；ActivityFrameOpenFunc
+                # 的 HistoryTinyGame 分支会先 OnActivityOpen(actId) 建数据对象，
+                # 而真正让控制器常驻的是 ActivityFrameNetworkCtrl:166 的
+                # `if msg.activityTinyGame ~= nil then UpdataSingleActivity`。
+                # 缺这一字段 → HistoryTinyGameController.__HTGDataDic 恒空 →
+                # JumpManager:1752 的 TryOpenHistoryTinyGame 直接 return false
+                # → 玩家点卡片毫无反应（与 33745 单点注入不是一回事：
+                # 33745 只在主动拉详情时才发，无法初始化登录态控制器）。
+                # 只填有真值来源的最小字段：actId 取 activity 表（配置驱动），
+                # nextExpiredTm 用远期哨兵避开 1970 定时回调崩溃；其余进度
+                # 字段（dailyTask/active/pickedActiveReward）由后续账号回灌层
+                # 按落盘真值叠加，不在这里编造。
+                tg = m.activityTinyGame
+                tg.actId = _cfg_actid(18, 1)
+                tg.nextExpiredTm = far_future_tm()
+                changed = True
+            # 【P0：历史活动进不去的真正根因】tinyGameCenter.games 为空
+            #   ctor HistoryTinyGameData:GenAllHTGPlayer ->
+            #   GetTinyGameDataListByActFrameId(18001) 返回空 ->
+            #   error("history tiny game activity not has any TinyGames")。
+            #   这个 error 没包 pcall，整帧 33742 后续字段全不处理 → 玩家侧
+            #   表现为点历史活动无反应 / 登录帧链中断。
+            #   真值源：activity_tiny_game_main[1].tiny_game_type = [1,3,2,4]，
+            #   帧 id 从 activity 表 type=18 反查（不写死 18001）。
+            #   只填实例标识（uid/id/cat/actLongId）；score/highest 一律留 0
+            #   —— 单机无官服成绩真值，不编造玩家分数。
+            if not m.tinyGameCenter.games:
+                try:
+                    import config_tables as _ct
+                    rows = _ct.get("activity_tiny_game_main") or []
+                    if (isinstance(rows, list) and len(rows) == 1
+                            and isinstance(rows[0], list)):
+                        rows = rows[0]
+                    cats = (rows[0].get("tiny_game_type") or []
+                            if rows and isinstance(rows[0], dict) else [])
+                    fid = _cfg_frameid(18, 0)
+                    if not fid:
+                        cats = []  # 配置缺失不制造错误实例（fail-open）
+                    for cat in cats:
+                        c = int(cat)
+                        e = m.tinyGameCenter.games[c]
+                        # map key 与 Elem.uid 必须一致（客户端 _tinyGameDic 按 key 建）
+                        e.uid = c
+                        e.id = c
+                        e.cat = c
+                        e.actLongId = fid
+                        e.rewardLv.SetInParent()
+                    if cats:
+                        changed = True
+                except Exception as e:
+                    print(f"[!] tinyGameCenter 注入跳过: {e}")
             if changed:
                 print(f"[*] 33742 注入活动玩法数据: ActivityCards=3,5 "
                       f"(storage normal/rank + rankRoundData 1..8) "
@@ -965,6 +1031,20 @@ class TimePatchMixin:
             except Exception as e:
                 print(f"[!] 活跃度任务回灌异常（保持原包）: {e}")
         self._trace_layer(sc_cmd, "quest_active", _b_qa, out)
+        # 5d) 历史活动（type18）进度回灌：把账号落盘的 dailyTask / active /
+        #      pickedActiveReward 叠加进 33742/33745 的 activityTinyGame。
+        #     基线字段 actId / nextExpiredTm 由 _patch_activity_concrete 注入，
+        #     本层只叠加真值、不覆盖；空存档保持原字节（零回归）。
+        _b_htg = out
+        if sc_cmd in (33742, 33745) and getattr(self, "writers", None) is not None:
+            try:
+                import feature_activity_gaps as FG
+                q = FG.patch_concrete(sc_cmd, out, self.writers.store)
+                if q is not None:
+                    out = q
+            except Exception as e:
+                print(f"[!] 历史活动回灌异常（{sc_cmd}）: {e}")
+        self._trace_layer(sc_cmd, "history_tinygame", _b_htg, out)
         # 6) 宿舍详情回灌（2026-11-15）：30818 是宿舍界面唯一详情帧，官服
         #    1673B 形状已采到（official_1310_down.json），把 write/dorm.json 的
         #    房间改名/装修/串门状态叠加到静态基线上，否则 15 条宿舍写 CS 落了盘

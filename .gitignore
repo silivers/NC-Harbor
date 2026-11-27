@@ -20,6 +20,9 @@ server/captures/*
 # 网关运行时状态（端口/链路会随操作变化，运行时重建）
 gateway/state.json
 
+# 账号存档（profiles.json + 每个账号独立目录，首次启动自动创建/迁移）
+server/state/saves/
+
 # 证书私钥（安装时本机生成，绝不入库）
 gateway/*.key
 gateway/*.crt
@@ -61,9 +64,42 @@ tools/ops/state_snapshot.py
 tools/ops/summarize_*.py
 tools/ops/system_audit.py
 tools/ops/verify_*.py
-gateway/lua/p1_luaprobe.*
+# 注意：p1_luaprobe.py/.js 是 start_offline 的注入探针（运行依赖，不是分析脚本），
+# 必须随仓库发布，不列入忽略。
 # 保留（发布成品）：web_admin.html/.py、account_manager、net_rules、net_switch、
 # led...tail、progress_cli、screenshot_helper、ui_probe。
+
+# 散落工具（已移出索引，防止重新跟踪）
+server/proto_decode.py
+
+# nc.py 命令依赖豁免：上面通配规则会误伤这些 CLI 入口脚本，显式反忽略。
+# 判据：nc.py COMMANDS 表的目标脚本 + 面板模板；删一条即失效一个命令。
+!tools/build/build_config_tables.py
+# 以下命令库被 nc.py 的 triage/reach/scrub 间接 import，属于运行依赖。
+!tools/ops/decode_official_capture.py
+!tools/ops/feature_audit.py
+!tools/ops/cap_frames.py
+!tools/ops/client_reach.py
+!tools/ops/config_audit.py
+!tools/ops/config_consumption.py
+!tools/ops/debt_scan.py
+!tools/ops/gap_triage.py
+!tools/ops/ledger_coverage.py
+!tools/ops/ledger_gaps.py
+!tools/ops/ledger_tail.py
+!tools/ops/log_tail.py
+!tools/ops/net_rules.py
+!tools/ops/net_switch.py
+!tools/ops/official_activity_extract.py
+!tools/ops/pcap_reader.py
+!tools/ops/progress_cli.py
+!tools/ops/proto_audit.py
+!tools/ops/scrub_capture.py
+!tools/ops/state_coverage.py
+!tools/ops/state_snapshot.py
+!tools/ops/verify_framework.py
+!tools/ops/verify_resource_layout.py
+!tools/ops/web_admin.py
 
 # ===== 防线一：缓存 / 编辑器 / 临时产物 =====
 *.log

@@ -578,6 +578,10 @@ class Dispatcher(DispatchMixin, TimePatchMixin, LoginMixin, RechargeMixin):
                       # syncUpdateDiff.resource（flag[16]）；漏登记会被通用
                       # ClearField 抹成 0B，退化成「弹奖励不发货」。
                       35222, 38007, 25201,
+                      # 历史活动积分领奖 25104/25105（ActivityHistoryTinyGame）：
+                      # 与上面三条同源，按 activity_tiny_game_point 档位真入包后
+                      # 把 resource diff 内嵌进 25105；漏登记会被清成「弹奖不发货」。
+                      25105,
                       # 宿舍舒适度领奖 30842（FAKE-02 修正 2026-11-22）：
                       # 应答只有 ret+syncUpdateDiff，按档真发货后把 resource
                       # 绝对值灌进 diff；客户端 DormNetworkCtrl:234 第一行

@@ -25,7 +25,7 @@
 - Windows（提供 `.bat` 脚本）或 Linux / macOS（提供 `.sh` 脚本）
 - Python 3.13
 - Android 模拟器或真机（实际游玩时需要）
-- 真机联调才需要 root 与 frida-server；仅启动服务端不需要
+- 真机联调才需要 root 与 frida-server（二进制随包提供，见下文）；仅启动服务端不需要
 
 > 目前仅在 Windows + 雷电模拟器环境下完成实测，其他平台请自行验证。
 
@@ -54,6 +54,28 @@ python nc.py panel                  # 打开管理面板
 
 网关证书不随包分发，首次部署时在本机生成；每次启动服务端都会把当前 CA 重新推送到设备并挂载，避免换机或重新签发后设备仍信任旧证书。
 
+### 设备端 frida-server（真机联调时部署）
+
+仓库自带与 `requirements.txt` 中 `frida==17.22.2` 同版本的设备端二进制，按架构放在 `gateway/frida/`：
+
+| 文件 | 适用设备 |
+| --- | --- |
+| `frida-server-17.22.2-android-x86_64.xz` | 雷电等 x86_64 模拟器 |
+| `frida-server-17.22.2-android-arm64.xz` | arm64-v8a 真机 / ARM 模拟器 |
+
+先确认设备架构，再解压对应包并推送（设备需已 root、ADB 已连接）：
+
+```bash
+adb shell getprop ro.product.cpu.abi
+python -c "import lzma,sys; open(sys.argv[2],'wb').write(lzma.open(sys.argv[1],'rb').read())" gateway/frida/frida-server-17.22.2-android-x86_64.xz frida-server
+adb push frida-server /data/local/tmp/frida-server
+adb shell "chmod 755 /data/local/tmp/frida-server"
+```
+
+把上面文件名换成设备对应架构即可。启动服务端时会自动检测并拉起 `/data/local/tmp/frida-server`，无需手动启动。仅运行服务端和面板、不接真机时跳过本节。
+
+设备端与电脑端 frida 必须同大版本：若升级 `requirements.txt` 里的 frida，需同步替换这里的二进制（从 frida 官方发布页按 `frida-server-<版本>-android-<架构>.xz` 取用）。其他架构（arm32 / x86）也按同一命名规则下载。
+
 常用命令：
 
 ```bash
@@ -75,6 +97,7 @@ project_manifest.json       模块与命令清单
 run.* / setup.*             一键部署与启动脚本
 server/                     服务端运行时、协议、状态与存档
 gateway/                    DNS、网关、服务生命周期与客户端补丁
+gateway/frida/              设备端 frida-server（按架构，随包提供）
 tools/build/                配置表数据构建脚本
 tools/ops/                  运维脚本与 Web 管理面板
 ```
