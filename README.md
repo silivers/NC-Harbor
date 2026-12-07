@@ -97,7 +97,7 @@ python nc.py provision check                 # 含设备侧（frida-server / 网
 python nc.py provision fix                   # 自动修复可修复项并部署
 ```
 
-体检串起：Python 版本 → 依赖 → 网关证书 → 配置表快照 → 门禁 → frida-server（按 ABI） → 离线网络 → 首启账号，每步给出明确判据；`--skip-device` 跳过设备侧两步。全部就绪后运行 `run.bat` / `run.sh`。
+体检串起：Python 版本 → 依赖 → 网关证书 → 配置表快照 → 门禁 → 随包 APK → 随包资源 → frida-server（按 ABI） → 离线网络 → 首启账号，每步给出明确判据；`--skip-device` 跳过设备侧四步（APK / 资源 / frida / 网络）。没有随包 APK/资源时按「使用设备现有版本」处理，不会误报阻塞。全部就绪后运行 `run.bat` / `run.sh`。
 
 ### 部署级快照与回退
 
@@ -122,13 +122,14 @@ python nc.py freeze restore <name> --yes                    # 整组回退
 ```
 
 - 快照落在 `freeze/`（不入库）；L6/L7 首次固化需要设备在线，约 15 GiB，之后复用 `deploy/` 本地缓存。无设备时可用 `--layers L0,L1,L2,L3,L4,L5` 做轻量快照。
+- 一份完整快照本身约 17 GiB（资源约 15.4 GiB + APK 约 2 GiB）。若同时留着 `deploy/` 缓存，磁盘上会多占一份约 18 GiB——这是首次拉取的素材副本，`deploy/` 整个目录可随时删除，代码会在需要时自动重建；从已有快照导出部署包读的是快照目录，不依赖缓存。
 - 想强制更新设备上的 APK/资源：`python nc.py freeze create --refresh-client --refresh-resources`。
 - **只增不改**：快照永不覆盖；回退前会自动固化当前状态作为撤销点（`auto-before-restore-*`，自动排除 L6/L7 大件缓存）。
 - **移走不删除**：被替换的目录改名 `*.replaced-<stamp>` 保留，确认无误后 `python nc.py freeze clean` 清理。
 - L3 配置里的账号 ID 在固化时脱敏，回退时保留本机当前账号，不把别人的存档带过去。
 - 回退后按提示运行 `python nc.py provision fix`（把 APK/资源/frida 部署到设备）并重开游戏。
 
-**面板入口**：打开 Web 面板 →「运营 > 版本固化」。勾选层、填备注后点「立即固化」，长任务在上方显示进度；快照表支持校验、回退、导出、删除。回退与删除会先弹出 manifest 摘要（客户端版本、git commit、层、tree_sha256），需勾选核对并手动输入快照名，服务端独立复核这两项。
+**面板入口**：打开 Web 面板 →「运营 > 版本固化」。勾选层、填备注后点「立即固化」，长任务在上方显示进度；固化页每 3 秒自动刷新快照表，长任务完成后无需手动切页。快照表支持校验、回退、导出、删除。回退与删除会先弹出 manifest 摘要（客户端版本、git commit、层、tree_sha256），需勾选核对并手动输入快照名，服务端独立复核这两项。
 
 **导出部署包**：
 
@@ -148,7 +149,7 @@ python nc.py freeze guard         # 检查是否偏离基线
 python nc.py freeze lock --off    # 解锁
 ```
 
-- 锁状态存 `freeze/_lock.json`（不入库）；只比对 L1/L2/L3，正常游玩改存档不会误报。
+- 锁状态存 `freeze/_lock.json`（不入库）；只比对 L1/L2/L3/L5 四个核心层，正常游玩改存档不会误报。
 - 锁定后不允许跨客户端版本回退；确需跨版本时 `freeze restore <name> --force`。面板页也有开关与偏离提示。
 
 **差异与导出**：
@@ -171,9 +172,9 @@ gateway/                    DNS、网关、服务生命周期与客户端补丁
 gateway/frida/              设备端 frida-server（按架构，随包提供）
 tools/build/                配置表数据构建脚本
 tools/ops/                  运维脚本（含 provision 部署、freeze 固化）与 Web 管理面板
-deploy/client/              本机 APK 缓存（首次从设备拉取，不入库）
-deploy/resources/           本机资源包缓存（首次从设备拉取，不入库）
-deploy/exports/             导出的部署 zip（不入库）
+deploy/client/              本机 APK 缓存（首次从设备拉取，可随时删除，不入库）
+deploy/resources/           本机资源包缓存（首次从设备拉取，可随时删除，不入库）
+deploy/exports/             导出的部署 zip（运行时生成，不入库）
 freeze/                     部署级快照（运行时生成，含账号存档/APK/资源，不入库）
 ```
 
