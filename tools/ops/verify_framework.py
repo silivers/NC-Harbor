@@ -308,13 +308,27 @@ def _parse_gate_summary(kind, text, rc):
     return {"label": last[:120]}
 
 
+def _gate_env():
+    """强制门禁子进程输出 UTF-8。
+
+    Windows 下父进程（面板/启动脚本）的 stdout 常是 GBK/CP936，子进程 nc.py
+    继承后打印中文（如「0 处违规」）就是 GBK 字节；这里按 UTF-8 解码会全变
+    替换字符，VIOLATION_RE 匹配不到 → 把通过的 lint 误判成
+    「未解析到违规模板」，固化前门禁因此随机失败。统一钉死编码消除环境差异。
+    """
+    env = os.environ.copy()
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
+    return env
+
+
 def _run_one(kind, timeout, python_exe):
     t0 = time.time()
     cmd = [python_exe or sys.executable, os.path.join(ROOT, "nc.py")] + GATE_COMMANDS[kind]
     try:
         proc = subprocess.Popen(
             cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-            creationflags=NO_WIN)
+            creationflags=NO_WIN, env=_gate_env())
         out, _ = proc.communicate(timeout=timeout)
         text = out.decode("utf-8", "replace")
         rc = proc.returncode

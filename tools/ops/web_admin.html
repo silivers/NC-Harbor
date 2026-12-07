@@ -292,6 +292,7 @@ const SECTIONS=[
   {id:"server",group:"运营",title:"本地服",render:renderServer},
   {id:"logs",group:"运营",title:"日志与自检",render:renderLogs},
   {id:"verify",group:"运营",title:"统一验收",render:renderVerify},
+  {id:"freeze",group:"运营",title:"版本固化",render:renderFreeze},
   {id:"roster",group:"功能",title:"角色花名册",render:renderRoster},
   {id:"resource",group:"功能",title:"资源直改",render:renderResource},
   {id:"fairy",group:"功能",title:"圣灵",render:renderFairy},
@@ -893,6 +894,159 @@ function verifyDetail(mid){
   });
 }
 
+/* ---------- 版本固化 / 版本锁（M3 + M4） ---------- */
+let freezeTimer=null;
+let fzListTimer=null;
+function fzBytes(n){n=n||0;if(n>1099511627776)return (n/1099511627776).toFixed(2)+" TB";if(n>1073741824)return (n/1073741824).toFixed(2)+" GB";return n>1048576?(n/1048576).toFixed(1)+" MB":(n/1024).toFixed(0)+" KB";}
+function fzTableHtml(snaps){
+  const rows=snaps.map(s=>{
+    const nm=esc(s.name), sz=fzBytes(s.bytes);
+    return "<tr><td class='muted'>"+esc((s.created_at||"").replace("T"," ").slice(0,19))+"</td><td>"+esc(s.note||"—")+
+      "</td><td>"+esc(s.client||"—")+"</td><td class='muted'>"+esc((s.layers||[]).join(","))+"</td><td>"+sz+"</td>"+
+      "<td>"+(s.active?pill("激活","ok"):(s.auto?pill("安全网","warn"):"—"))+"</td><td style='white-space:nowrap'>"+
+      "<a href='javascript:;' style='color:var(--brand2)' onclick='fzConfirm(\""+nm+"\",\"校验\",()=>POST(\"/api/freeze/verify\",{name:\""+nm+"\"}).then(x=>toast(x.ok?(\"校验通过 · \"+x.entries+\" 条目\"):(\"损坏 \"+x.bad.length+\" 项\"),x.ok?\"ok\":\"err\")))'>校验</a> · "+
+      "<a href='javascript:;' style='color:var(--brand2)' onclick='fzConfirm(\""+nm+"\",\"回退\",()=>fzRun(\"restore\",{name:\""+nm+"\"},\"回退\"))'>回退</a> · "+
+      "<a href='javascript:;' style='color:var(--brand2)' onclick='fzRun(\"export\",{name:\""+nm+"\",no_saves:false,no_client:false,no_resources:false},\"导出\")'>导出</a> · "+
+      "<a href='javascript:;' style='color:var(--err)' onclick='fzConfirm(\""+nm+"\",\"删除\",()=>POST(\"/api/freeze/delete\",{name:\""+nm+"\",confirm:true,confirm_text:\""+nm+"\"}).then(()=>route()))'>删除</a>"+
+      "</td></tr>";
+  }).join("");
+  return "<h3 style='margin-top:0'>快照列表 <span class='muted'>("+snaps.length+")</span></h3>"+
+    "<table><thead><tr><th>时间</th><th>备注</th><th>版本</th><th>层</th><th>体积</th><th>状态</th><th>操作</th></tr></thead><tbody>"+(rows||"<tr><td colspan='7' class='muted'>暂无快照，点上方「立即固化」创建第一份</td></tr>")+"</tbody></table>"+
+    "<div class='muted' style='margin-top:6px'>导出为解压即可部署的 NC-Harbor/ 目录（含 APK/资源，默认也含存档），落 deploy/exports/，可从下方「下载导出包」获取。</div>";
+}
+function fzDiffHtml(snaps){
+  const opts=snaps.map(s=>"<option value='"+esc(s.name)+"'>"+esc(s.name)+(s.auto?"（自动）":"")+"</option>").join("");
+  return opts?("<div class='row'><select id='fzA'>"+opts+"</select><select id='fzB'><option value='current'>当前工作区</option>"+opts+"</select>"+
+    "<button class='btn' onclick='fzDiff()'>对比</button></div>"):
+    "<div class='muted'>暂无快照，固化后可对比快照与当前工作区。</div>";
+}
+function fzRefreshSnaps(){
+  if((location.hash||"#/overview").replace("#/","")!=="freeze"){
+    clearInterval(fzListTimer);fzListTimer=null;return;
+  }
+  const t=$("#fzTable");if(!t){clearInterval(fzListTimer);fzListTimer=null;return;}
+  GET("/api/freeze").then(r=>{
+    if(!r.ok)return;
+    const snaps=r.snapshots||[];
+    const k=$("#fzKpi");
+    if(k){
+      const cards=k.querySelectorAll(".card");
+      if(cards[0]){const b=cards[0].querySelector("b");if(b)b.textContent=(r.active||{}).name||"—";}
+      if(cards[3]){const b=cards[3].querySelector("b");if(b)b.textContent=snaps.length;}
+    }
+    t.innerHTML=fzTableHtml(snaps);
+    const d=$("#fzDiff");if(d)d.innerHTML="<h3 style='margin-top:0'>快照差异</h3>"+fzDiffHtml(snaps);
+  }).catch(()=>{});
+}
+function fzDownload(fn){
+  const a=document.createElement("a");
+  a.href="/api/download?file="+encodeURIComponent(fn);
+  a.download=fn;document.body.appendChild(a);a.click();a.remove();
+}
+let fzPollFails=0;
+function fzPoll(){
+  GET("/api/freeze/job").then(j=>{
+    fzPollFails=0;
+    const box=$("#fzJob");if(!box){clearInterval(freezeTimer);freezeTimer=null;return;}
+    if(j.running){box.innerHTML=pill("进行中","warn")+" <span class='muted'>"+esc(j.action||"")+
+      " 已运行 "+(j.elapsed||0)+"s，完成后自动刷新…</span>";return;}
+    clearInterval(freezeTimer);freezeTimer=null;
+    const r=j.result||{};
+    const dl=(r.ok&&r.action==="export"&&(r.result||{}).file)
+      ?" <button class='btn' onclick='fzDownload(\""+esc(r.result.file)+"\")'>下载导出包</button>":"";
+    box.innerHTML=pill(r.ok?"完成":"失败",r.ok?"ok":"bad")+
+      " <span class='muted'>"+esc(r.action||"")+" · "+esc(r.ok?JSON.stringify(r.result||{}).slice(0,180):(r.error||""))+"</span>"+dl;
+    if(r.ok&&r.action!=="export")route();
+  }).catch(()=>{
+    fzPollFails++;
+    if(fzPollFails>=5){clearInterval(freezeTimer);freezeTimer=null;
+      const box=$("#fzJob");if(box)box.innerHTML=pill("状态查询失败","bad")+" <span class='muted'>请手动刷新页面</span>";}
+  });
+}
+function fzRun(action,data,label){
+  POST("/api/freeze/"+action,data).then(r=>{
+    if(!r.ok){toast(label+"失败："+(r.error||""),"err");return;}
+    toast(label+"已启动","ok");
+    const box=$("#fzJob");if(box)box.innerHTML=pill("进行中","warn")+" 正在"+label+"…";
+    clearInterval(freezeTimer);freezeTimer=setInterval(fzPoll,1200);
+  }).catch(e=>toast(label+"失败："+e,"err"));
+}
+function fzConfirm(name,verb,onOk){
+  GET("/api/freeze/manifest?name="+encodeURIComponent(name)).then(r=>{
+    if(!r.ok){toast("读取快照信息失败："+(r.error||""),"err");return;}
+    const m=r.manifest;
+    const bytes=Object.values(m.layer_meta||{}).reduce((a,b)=>a+(b.bytes||0),0);
+    const html="<div style='line-height:1.8'>"+
+      "<b>快照：</b>"+esc(m.id)+"<br><b>备注：</b>"+esc(m.note||"—")+
+      "<br><b>客户端版本：</b>"+esc(m.client.res_version||"—")+
+      "<br><b>git commit：</b>"+esc(m.git_commit||"—")+
+      "<br><b>层：</b>"+esc((m.layers||[]).join(", "))+
+      "<br><b>条目 / 体积：</b>"+m.entries+" / "+fzBytes(bytes)+
+      "<br><b>tree_sha256：</b><code>"+esc((m.tree_sha256||"").slice(0,20))+"…</code></div>"+
+      "<div style='margin-top:10px'><label><input type='checkbox' id='fzChk'> 我已核对以上版本配对关系</label>"+
+      "<br><input id='fzName' placeholder='请输入快照名以确认' style='margin-top:8px;width:100%'></div>";
+    modal("确认"+verb+" · "+name,html,()=>{
+      if(!$("#fzChk").checked){toast("请先勾选确认","err");return;}
+      if($("#fzName").value.trim()!==name){toast("快照名输入不一致","err");return;}
+      closeModal();onOk();
+    },"确认"+verb);
+  });
+}
+function fzDiff(){
+  const a=$("#fzA").value,b=$("#fzB").value;
+  GET("/api/freeze/diff?a="+encodeURIComponent(a)+"&b="+encodeURIComponent(b)).then(r=>{
+    const box=$("#fzDiff");if(!box)return;
+    if(!r.ok){box.innerHTML="<span class='errtext'>"+esc(r.error||"对比失败")+"</span>";return;}
+    const s=r.summary;
+    let h="<h3 style='margin-top:0'>差异 · "+esc(a)+" → "+esc(b)+"</h3>"+
+      "<div class='muted'>新增 "+s.added+" · 删除 "+s.removed+" · 修改 "+s.changed+" · 相同 "+s.same+"</div>";
+    const rows=(r.changed||[]).slice(0,30).map(x=>"<tr><td>"+esc(x.layer)+"</td><td>"+esc(x.rel)+"</td>"+
+      "<td class='muted'>"+esc((x.old||"").slice(0,12))+" → "+esc((x.new||"").slice(0,12))+"</td></tr>").join("");
+    h+=rows?"<table style='margin-top:8px'><thead><tr><th>层</th><th>文件</th><th>hash</th></tr></thead><tbody>"+rows+"</tbody></table>":"<div class='muted' style='margin-top:8px'>无改动</div>";
+    box.innerHTML=h;
+  });
+}
+function renderFreeze(){
+  main.innerHTML="";const v=el("section","view active");
+  v.appendChild(el("h1",null,"版本固化"));
+  v.appendChild(el("div","desc","把能从零部署的完整组合（运行代码 / 存档 / 配置表 / 协议 / frida / 客户端 APK / 资源包）整体打快照；回退前自动留撤销点，被替换的目录改名 .replaced-<stamp> 保留。"));
+  const kp=el("div","grid c4");kp.id="fzKpi";v.appendChild(kp);
+  const job=el("div","row");job.id="fzJob";job.style.margin="10px 0";v.appendChild(job);
+  const ops=el("div","card");ops.id="fzOps";v.appendChild(ops);
+  const tb=el("div","card");tb.id="fzTable";tb.innerHTML="<span class='muted'>加载中…</span>";v.appendChild(tb);
+  const df=el("div","card");df.id="fzDiff";df.style.marginTop="10px";v.appendChild(df);
+  main.appendChild(v);
+  GET("/api/freeze").then(r=>{
+    if(!r.ok){const t=$("#fzTable");if(t)t.innerHTML="<span class='errtext'>"+esc(r.error||"加载失败")+"</span>";return;}
+    const snaps=r.snapshots||[],lock=r.lock||{},g=lock.guard||{};
+    const k=$("#fzKpi");if(!k)return;
+    k.innerHTML="<div class='card'><div class='muted'>当前激活</div><b style='font-size:12px'>"+esc((r.active||{}).name||"—")+"</b></div>"+
+      "<div class='card'><div class='muted'>客户端版本</div><b>"+esc((r.active||{}).client||"—")+"</b></div>"+
+      "<div class='card'><div class='muted'>版本锁</div><b>"+(lock.enabled?(g.ok?"已锁定 ✓":"已锁定 · 偏离"):"未锁定")+"</b></div>"+
+      "<div class='card'><div class='muted'>快照总数</div><b>"+snaps.length+"</b></div>";
+    // 操作区
+    const o=$("#fzOps");if(!o)return;
+    const chk=(r.layers||[]).map(L=>"<label style='margin-right:12px' title='"+esc(L.desc||L.id)+"'><input type='checkbox' class='fzLayer' value='"+esc(L.id)+"' "+(L.default?"checked":"")+"> "+esc(L.id)+"</label>").join("");
+    let h="<h3 style='margin-top:0'>固化部署快照</h3><div class='row'>"+chk+"</div>"+
+      "<div class='row' style='margin-top:8px'><input id='fzNote' placeholder='备注（如：官服更新前最后一版）' style='flex:1'>"+
+      "<button class='btn primary' onclick='fzRun(\"create\",{note:$(\"#fzNote\").value.trim(),layers:Array.from(document.querySelectorAll(\".fzLayer:checked\")).map(x=>x.value)}, \"固化\")'>立即固化</button></div>"+
+      "<div class='muted' style='margin-top:6px'>默认全层入包：L0 存档 + L1 数据 + L2 协议 + L3 配置 + L4 frida + L5 运行代码 + L6 APK + L7 资源。首次 L6/L7 需设备在线拉取（约 15 GiB），之后复用本地缓存。固化前自动跑 lint/doctor。</div>"+
+      "<hr style='border:0;border-top:1px solid var(--line);margin:12px 0'>"+
+      "<h3>版本锁</h3><div class='row'>"+
+      "<button class='btn' onclick='POST(\"/api/freeze/lock\",{on:"+(lock.enabled?"false":"true")+"}).then(r=>{toast(r.ok?\"已更新\":\"失败\",\"ok\");route();})'>"+(lock.enabled?"关闭版本锁":"开启版本锁")+"</button>"+
+      "<span class='muted'>"+(lock.enabled?("基线 "+esc(lock.locked_snapshot||"—")+" / "+esc(lock.locked_version||"—")+"；"+(g.ok?"配置未偏离":("偏离："+esc((g.drift||[]).join("；"))))):"锁定后禁止误改配置表；正常游玩改存档不触发偏离")+"</span></div>";
+    o.innerHTML=h;
+    // 快照表
+    const t=$("#fzTable");if(!t)return;
+    t.innerHTML=fzTableHtml(snaps);
+    const d=$("#fzDiff");if(d)d.innerHTML="<h3 style='margin-top:0'>快照差异</h3>"+fzDiffHtml(snaps);
+    // 固化页常驻轻量刷新：长任务（L6/L7 十几 GB）期间或轮询中断时，列表仍能自愈更新。
+    // 只更新表格/KPI/差异区，不重绘 ops（避免打断备注输入与层勾选）。离开页面自动停止。
+    clearInterval(fzListTimer);
+    fzListTimer=setInterval(fzRefreshSnaps,3000);
+  }).catch(e=>{const t=$("#fzTable");if(t)t.innerHTML="<span class='errtext'>"+esc(e)+"</span>";});
+}
+
 /* ---------- 导航 / 路由 ---------- */
 function buildNav(){
   nav.innerHTML="";let cur=null;
@@ -905,6 +1059,7 @@ function buildNav(){
 }
 function route(){
   let id=(location.hash||"#/overview").replace("#/","");
+  if(id!=="freeze"&&fzListTimer){clearInterval(fzListTimer);fzListTimer=null;}
   const s=SECTIONS.find(x=>x.id===id)||SECTIONS[0];
   document.querySelectorAll(".navitem").forEach(it=>it.classList.toggle("active",it.dataset.id===s.id));
   s.render();

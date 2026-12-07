@@ -3,7 +3,7 @@
 **云图计划（国服）本地服务端**
 
 一套运行在本机的离线服务端，让《云图计划》国服客户端不依赖官方服务器也能继续体验单人内容。  
-包含配置表与协议快照、账号存档和 Web 管理面板，开箱即用。
+包含配置表与协议快照、账号存档、Web 管理面板和可导出的部署级快照，开箱即用。
 
 > 本项目仅用于个人离线研究与内容留存，不提供任何官方服务，也不涉及官服账号数据。
 
@@ -63,7 +63,7 @@ python nc.py panel                  # 打开管理面板
 | `frida-server-17.22.2-android-x86_64.xz` | 雷电等 x86_64 模拟器 |
 | `frida-server-17.22.2-android-arm64.xz` | arm64-v8a 真机 / ARM 模拟器 |
 
-先确认设备架构，再解压对应包并推送（设备需已 root、ADB 已连接）：
+**推荐**：运行 `python nc.py provision fix`，它会自动探测设备 ABI、解压对应包、推送并探活。下面是等效的手动步骤（设备需已 root、ADB 已连接）：
 
 ```bash
 adb shell getprop ro.product.cpu.abi
@@ -87,6 +87,77 @@ python nc.py doctor          # 综合体检
 
 > 请始终通过 `nc.py` 操作服务与网络，不要单独启动服务端进程，否则可能丢失必要的网络劫持参数。
 
+### 新机部署体检
+
+ clone 到一台全新机器后，先体检再启动：
+
+```bash
+python nc.py provision check --skip-device   # 只体检 PC 侧，不接设备也能跑
+python nc.py provision check                 # 含设备侧（frida-server / 网络）
+python nc.py provision fix                   # 自动修复可修复项并部署
+```
+
+体检串起：Python 版本 → 依赖 → 网关证书 → 配置表快照 → 门禁 → frida-server（按 ABI） → 离线网络 → 首启账号，每步给出明确判据；`--skip-device` 跳过设备侧两步。全部就绪后运行 `run.bat` / `run.sh`。
+
+### 部署级快照与回退
+
+快照的目标不是「备份几个配置」，而是**拿这一份包到新机器能从零部署**。默认固化以下八层，统一写入 manifest、逐文件 sha256 校验：
+
+| 层 | 内容 | 来源 |
+| --- | --- | --- |
+| L0 | 账号存档 | `server/state/saves/` |
+| L1 | 配置表 / 真值数据 | `server/data/` |
+| L2 | 协议形状 + 客户端 Lua 补丁 | `server/frame_format.json`、`gateway/lua/` |
+| L3 | 服务端配置（脱敏） | `server/config.json` |
+| L4 | 设备端 frida-server | `gateway/frida/` |
+| L5 | 运行代码 / 入口 / Web 面板 | Git 已跟踪成品（无 `.git` 时按白名单扫描） |
+| L6 | 客户端安装包 APK | 设备 `pm path` 拉取，缓存到 `deploy/client/` |
+| L7 | 客户端资源包 + `version.txt` | 设备包外 `files/` 拉取，缓存到 `deploy/resources/`；排除 `Cache/`、`save_data/`、`tombstone_*` |
+
+```bash
+python nc.py freeze create --note "更新前最后一个可玩组合"  # 固化当前状态（固化前跑门禁）
+python nc.py freeze list                                    # 列出快照
+python nc.py freeze verify <name>                           # 校验快照 sha256
+python nc.py freeze restore <name> --yes                    # 整组回退
+```
+
+- 快照落在 `freeze/`（不入库）；L6/L7 首次固化需要设备在线，约 15 GiB，之后复用 `deploy/` 本地缓存。无设备时可用 `--layers L0,L1,L2,L3,L4,L5` 做轻量快照。
+- 想强制更新设备上的 APK/资源：`python nc.py freeze create --refresh-client --refresh-resources`。
+- **只增不改**：快照永不覆盖；回退前会自动固化当前状态作为撤销点（`auto-before-restore-*`，自动排除 L6/L7 大件缓存）。
+- **移走不删除**：被替换的目录改名 `*.replaced-<stamp>` 保留，确认无误后 `python nc.py freeze clean` 清理。
+- L3 配置里的账号 ID 在固化时脱敏，回退时保留本机当前账号，不把别人的存档带过去。
+- 回退后按提示运行 `python nc.py provision fix`（把 APK/资源/frida 部署到设备）并重开游戏。
+
+**面板入口**：打开 Web 面板 →「运营 > 版本固化」。勾选层、填备注后点「立即固化」，长任务在上方显示进度；快照表支持校验、回退、导出、删除。回退与删除会先弹出 manifest 摘要（客户端版本、git commit、层、tree_sha256），需勾选核对并手动输入快照名，服务端独立复核这两项。
+
+**导出部署包**：
+
+```bash
+python nc.py freeze export <name>                    # 含存档 / APK / 资源
+python nc.py freeze export <name> --no-saves         # 排除个人存档
+python nc.py freeze export <name> --no-client --no-resources  # 纯服务端轻量包
+```
+
+导出的 zip 落在 `deploy/exports/`，解压后是 `NC-Harbor/` 目录，内含 `DEPLOY.txt` 与 `manifest.json`。新机按 `DEPLOY.txt` 执行 `setup` → `provision fix` → `run` 即可；包内已有 APK 与资源时，`provision fix` 会自动安装/推送。
+
+**版本锁**：把当前激活快照记为基线，防止误改配置表 / 协议 / 数据。
+
+```bash
+python nc.py freeze lock --on     # 锁定当前激活快照
+python nc.py freeze guard         # 检查是否偏离基线
+python nc.py freeze lock --off    # 解锁
+```
+
+- 锁状态存 `freeze/_lock.json`（不入库）；只比对 L1/L2/L3，正常游玩改存档不会误报。
+- 锁定后不允许跨客户端版本回退；确需跨版本时 `freeze restore <name> --force`。面板页也有开关与偏离提示。
+
+**差异与导出**：
+
+```bash
+python nc.py freeze diff <name> current        # 快照 vs 当前工作区
+python nc.py freeze diff <A> <B>               # 两份快照
+```
+
 ---
 
 ## 目录结构
@@ -99,10 +170,14 @@ server/                     服务端运行时、协议、状态与存档
 gateway/                    DNS、网关、服务生命周期与客户端补丁
 gateway/frida/              设备端 frida-server（按架构，随包提供）
 tools/build/                配置表数据构建脚本
-tools/ops/                  运维脚本与 Web 管理面板
+tools/ops/                  运维脚本（含 provision 部署、freeze 固化）与 Web 管理面板
+deploy/client/              本机 APK 缓存（首次从设备拉取，不入库）
+deploy/resources/           本机资源包缓存（首次从设备拉取，不入库）
+deploy/exports/             导出的部署 zip（不入库）
+freeze/                     部署级快照（运行时生成，含账号存档/APK/资源，不入库）
 ```
 
-包内不含运行日志、抓包、验收截图等中间产物，这些内容会在运行时按需生成。
+包内不含运行日志、抓包、验收截图、固化快照等中间产物，这些内容会在运行时按需生成。
 
 ---
 

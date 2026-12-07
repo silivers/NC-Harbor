@@ -33,6 +33,13 @@ reports/
 gateway/lua/.gen/
 server/state/verify/
 
+# 版本固化快照 / 部署缓存（本机产生，含 L0 存档与设备资源，不入库）
+freeze/
+deploy/client/
+deploy/resources/
+deploy/exports/
+*.replaced-*
+
 # 工作区数据（非发布内容）
 .workbuddy/
 

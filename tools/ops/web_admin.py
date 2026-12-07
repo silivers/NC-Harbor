@@ -985,21 +985,35 @@ class Handler(BaseHTTPRequestHandler):
         if not fn:
             self._json({"error": "no file"}, 400)
             return
-        base = os.path.abspath(BACKUPS_DIR)
-        cand = os.path.abspath(os.path.join(base, os.path.basename(fn)))
-        if not cand.startswith(base + os.sep) or not os.path.exists(cand):
+        # 两类可下载产物：账号存档 backups（小）与部署包 exports（可达十几 GB）。
+        roots = [os.path.abspath(BACKUPS_DIR),
+                 os.path.abspath(os.path.join(FZ.EXPORT_DIR))]
+        cand = None
+        for base in roots:
+            p = os.path.abspath(os.path.join(base, os.path.basename(fn)))
+            if p.startswith(base + os.sep) and os.path.isfile(p):
+                cand = p
+                break
+        if not cand:
             self._json({"error": "forbidden"}, 403)
             return
         try:
-            with open(cand, "rb") as f:
-                body = f.read()
+            size = os.path.getsize(cand)
             self.send_response(200)
             self.send_header("Content-Type", "application/octet-stream")
             self.send_header("Content-Disposition",
                              'attachment; filename="%s"' % os.path.basename(cand))
-            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Content-Length", str(size))
             self.end_headers()
-            self.wfile.write(body)
+            # 流式分块：部署包含资源可达十几 GB，整体 read() 会打满内存。
+            with open(cand, "rb") as f:
+                while True:
+                    chunk = f.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+        except (BrokenPipeError, ConnectionResetError):
+            return
         except Exception as e:
             self._json({"error": str(e)}, 500)
 
@@ -1570,6 +1584,214 @@ def _h_serve_stop(self, u):
 def _h_serve_restart(self, u):
     r = _serve_ctl("restart")
     self._json(r, 200 if r.get("ok") else 500)
+
+
+# ============================================================
+# M3/M4: 版本固化 —— 复用 freeze.py 的同一套函数（单一真相源）
+# ------------------------------------------------------------
+# 长任务（固化/回退/导出）与 verify 一样走异步 job + 前端轮询；
+# 破坏性操作服务端二次校验 confirm + 快照名回显，不靠前端自觉。
+# ============================================================
+import freeze as FZ  # noqa: E402  (_OPS_DIR 已在 verify 区块加入 sys.path)
+
+_FREEZE_JOB = {"running": False, "started": 0.0, "action": None, "result": None}
+_FREEZE_JOB_LOCK = threading.Lock()
+
+
+def _freeze_name_ok(name):
+    """快照名只允许单层目录名，防路径穿越。"""
+    return bool(name) and not any(x in name for x in ("/", "\\", ".."))
+
+
+def _freeze_worker(action, kwargs):
+    try:
+        r = getattr(FZ, action)(**kwargs)
+        result = {"ok": True, "action": action, "result": r}
+    except Exception as e:
+        result = {"ok": False, "action": action, "error": str(e)}
+    with _FREEZE_JOB_LOCK:
+        _FREEZE_JOB.update(running=False, result=result)
+    log_event("info" if result["ok"] else "error",
+              "版本固化任务完成", action=action, ok=result["ok"],
+              error=result.get("error"))
+
+
+def _freeze_start(action, kwargs):
+    with _FREEZE_JOB_LOCK:
+        if _FREEZE_JOB["running"]:
+            return False
+        _FREEZE_JOB.update(running=True, started=time.time(),
+                           action=action, result=None)
+    threading.Thread(target=_freeze_worker, args=(action, kwargs), daemon=True).start()
+    return True
+
+
+@route("GET", "/api/freeze")
+def _h_freeze(self, u):
+    try:
+        snaps = FZ.list_all()
+        lock = FZ.lock_status()
+        active = next((x for x in snaps if x.get("active") and not x.get("auto")), None)
+        self._json({"ok": True, "snapshots": snaps, "active": active,
+                    "lock": lock,
+                    "layers": [{"id": k, "desc": v["desc"], "default": v["default"]}
+                               for k, v in FZ.LAYERS.items()]})
+    except Exception as e:
+        self._json({"ok": False, "error": str(e)}, 500)
+
+
+@route("GET", "/api/freeze/manifest")
+def _h_freeze_manifest(self, u):
+    """破坏性操作前的 manifest 回显（配对关系人工核对用）。"""
+    name = parse_qs(u.query).get("name", [""])[0]
+    if not _freeze_name_ok(name):
+        self._json({"ok": False, "error": "非法快照名"}, 400)
+        return
+    try:
+        n, d, mp = FZ._resolve(name)
+        with open(mp, "r", encoding="utf-8") as f:
+            m = json.load(f)
+        self._json({"ok": True, "manifest": {
+            "id": n, "created_at": m.get("created_at"), "note": m.get("note", ""),
+            "client": m.get("client", {}), "git_commit": m.get("git_commit", ""),
+            "layers": m.get("layers", []),
+            "layer_meta": m.get("layer_meta", {}),
+            "tree_sha256": m.get("tree_sha256", ""),
+            "entries": len(m.get("entries", [])),
+        }})
+    except Exception as e:
+        self._json({"ok": False, "error": str(e)}, 404)
+
+
+@route("GET", "/api/freeze/diff")
+def _h_freeze_diff(self, u):
+    q = parse_qs(u.query)
+    a = q.get("a", [""])[0]
+    b = q.get("b", ["current"])[0]
+    if not _freeze_name_ok(a) and a != "current":
+        self._json({"ok": False, "error": "非法快照名"}, 400)
+        return
+    if not _freeze_name_ok(b) and b != "current":
+        self._json({"ok": False, "error": "非法快照名"}, 400)
+        return
+    try:
+        self._json(FZ.diff(a, b))
+    except Exception as e:
+        self._json({"ok": False, "error": str(e)}, 400)
+
+
+@route("POST", "/api/freeze/create")
+def _h_freeze_create(self, u):
+    data = self._read_body()
+    if "_bad" in data:
+        self._json({"ok": False, "error": "请求体解析失败"}, 400)
+        return
+    layers = data.get("layers") or None
+    if layers and (not isinstance(layers, list) or
+                   any(x not in FZ.LAYERS for x in layers)):
+        self._json({"ok": False, "error": "layers 含未知层"}, 400)
+        return
+    if not _freeze_start("create", {"note": str(data.get("note") or ""),
+                                    "layers": layers,
+                                    "force": bool(data.get("force"))}):
+        self._json({"ok": False, "running": True, "error": "已有固化任务执行中"}, 409)
+        return
+    self._json({"ok": True, "async": True, "detail": "固化已启动，轮询 /api/freeze/job"})
+
+
+@route("POST", "/api/freeze/restore")
+def _h_freeze_restore(self, u):
+    data = self._read_body()
+    name = str(data.get("name") or "")
+    # 双确认：显式 confirm + 快照名回显一致，服务端独立校验
+    if not data.get("confirm") or str(data.get("confirm_text") or "") != name:
+        self._json({"ok": False, "error": "二次确认未通过：请勾选并输入快照名"}, 400)
+        return
+    if not _freeze_name_ok(name):
+        self._json({"ok": False, "error": "非法快照名"}, 400)
+        return
+    if not _freeze_start("restore", {
+            "name": name, "yes": True, "no_stop": False,
+            "force": bool(data.get("force"))}):
+        self._json({"ok": False, "running": True, "error": "已有固化任务执行中"}, 409)
+        return
+    self._json({"ok": True, "async": True, "detail": "回退已启动，轮询 /api/freeze/job"})
+    log_event("warn", "版本回退已确认执行", snapshot=name)
+
+
+@route("POST", "/api/freeze/verify")
+def _h_freeze_verify(self, u):
+    data = self._read_body()
+    name = str(data.get("name") or "")
+    if not _freeze_name_ok(name):
+        self._json({"ok": False, "error": "非法快照名"}, 400)
+        return
+    try:
+        self._json(FZ.verify(name))
+    except Exception as e:
+        self._json({"ok": False, "error": str(e)}, 400)
+
+
+@route("POST", "/api/freeze/delete")
+def _h_freeze_delete(self, u):
+    data = self._read_body()
+    name = str(data.get("name") or "")
+    if not data.get("confirm") or str(data.get("confirm_text") or "") != name:
+        self._json({"ok": False, "error": "二次确认未通过"}, 400)
+        return
+    if not _freeze_name_ok(name):
+        self._json({"ok": False, "error": "非法快照名"}, 400)
+        return
+    try:
+        self._json(FZ.delete(name, yes=True))
+        log_event("warn", "版本快照已删除", snapshot=name)
+    except Exception as e:
+        self._json({"ok": False, "error": str(e)}, 400)
+
+
+@route("POST", "/api/freeze/export")
+def _h_freeze_export(self, u):
+    data = self._read_body()
+    name = str(data.get("name") or "")
+    if not _freeze_name_ok(name):
+        self._json({"ok": False, "error": "非法快照名"}, 400)
+        return
+    if not _freeze_start("export", {
+            "name": name, "no_saves": bool(data.get("no_saves")),
+            "no_client": bool(data.get("no_client")),
+            "no_resources": bool(data.get("no_resources"))}):
+        self._json({"ok": False, "running": True, "error": "已有固化任务执行中"}, 409)
+        return
+    self._json({"ok": True, "async": True, "detail": "导出已启动，轮询 /api/freeze/job"})
+
+
+@route("POST", "/api/freeze/lock")
+def _h_freeze_lock(self, u):
+    data = self._read_body()
+    try:
+        on = bool(data.get("on"))
+        snap = data.get("snapshot") or None
+        if snap and not _freeze_name_ok(str(snap)):
+            self._json({"ok": False, "error": "非法快照名"}, 400)
+            return
+        r = FZ.set_lock(on, snapshot=str(snap) if snap else None)
+        log_event("info", "版本锁已%s" % ("开启" if on else "关闭"),
+                  snapshot=r.get("locked_snapshot"))
+        self._json({"ok": True, "lock": r})
+    except Exception as e:
+        self._json({"ok": False, "error": str(e)}, 400)
+
+
+@route("GET", "/api/freeze/job")
+def _h_freeze_job(self, u):
+    with _FREEZE_JOB_LOCK:
+        running = _FREEZE_JOB["running"]
+        started = _FREEZE_JOB["started"]
+        action = _FREEZE_JOB["action"]
+        result = _FREEZE_JOB["result"]
+    self._json({"running": running, "action": action,
+                "elapsed": int(time.time() - started) if running else None,
+                "result": result})
 
 
 class WebAdminServer(ThreadingHTTPServer):

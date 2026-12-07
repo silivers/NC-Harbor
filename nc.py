@@ -171,6 +171,36 @@ COMMANDS = {
                  "结构相似函数对；--section size|funcs|swallow|hardcode|dup，"
                  "--json 输出明细",
     },
+    "freeze": {
+        "create":  ("tools/ops/freeze.py", ["create"]),
+        "list":    ("tools/ops/freeze.py", ["list"]),
+        "verify":  ("tools/ops/freeze.py", ["verify"]),
+        "restore": ("tools/ops/freeze.py", ["restore"]),
+        "delete":  ("tools/ops/freeze.py", ["delete"]),
+        "clean":   ("tools/ops/freeze.py", ["clean-replaced"]),
+        "diff":    ("tools/ops/freeze.py", ["diff"]),
+        "export":  ("tools/ops/freeze.py", ["export"]),
+        "lock":    ("tools/ops/freeze.py", ["lock"]),
+        "guard":   ("tools/ops/freeze.py", ["guard"]),
+        "_help": "部署级快照 / 回退（快照落 freeze/，不入 git）："
+                 "create [--note X] [--layers L0,...,L7] [--force] 固化带 manifest 的快照"
+                 "（默认全层：L0 存档+L1 数据+L2 协议+L3 配置+L4 frida+L5 运行代码+"
+                 "L6 APK+L7 资源；L6/L7 首次从设备拉，之后用 deploy/ 缓存；固化前跑门禁）；"
+                 "list 列快照；verify <name> 校验 sha256；"
+                 "restore <name> [--yes] 整组回退（先自动固化当前状态作撤销点，"
+                 "旧目录改名 *.replaced-<stamp> 保留）；delete <name>；clean 清理 replaced 备份；"
+                 "diff <a> [b] 对比两份状态（b 默认 current）；"
+                 "export <name> [--no-saves|--no-client|--no-resources] 导出 NC-Harbor/ 部署包到 deploy/exports/；"
+                 "lock [--on|--off] 版本锁；guard 检查配置是否偏离锁定基线",
+    },
+    "provision": {
+        "check": ("tools/ops/provision.py", ["--check"]),
+        "fix":   ("tools/ops/provision.py", ["--fix"]),
+        "_help": "新机部署：把依赖/证书/配置快照/门禁/随包 APK+资源/frida-server(ABI 探测)/网络/账号"
+                 "串成一条可重试入口。provision 完整部署；"
+                 "check 只体检不修改；fix 自动修复可修复项；"
+                 "两者均可加 --skip-device 跳过设备侧（无模拟器时自检）",
+    },
 }
 
 SPECIAL = {
