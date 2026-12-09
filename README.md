@@ -146,6 +146,7 @@ python nc.py provision --fix --source-root <快照目录>  # 指定素材源
 - **APK 安装走 push + pm install**，不用 `adb install -r` 直装。老 adb（1.0.26）直装 2 GB 包会报 `could not allocate buffer`；改为先 push 到设备 `/data/local/tmp/`，再 `pm install -r`，最后清理临时包。
 - **资源推送分两种**：设备几乎为空时（首次部署）**整目录 push** 一次 adb 调用传完 16 GB，避免 3 万次逐文件往返；设备已有相当部分资源时（断点续传）按 size 比对，相同 size 跳过，只推缺失/变化的文件，单文件失败继续。
 - **adb 通道门禁**：长任务启动前检查 client/server 版本是否匹配、设备是否唯一在线；版本混用（多版本 adb 共用 5037）或无/多设备会直接拒绝，避免中途卡死。若提示版本不匹配，请统一 PATH 里的 adb 版本。
+- **网络切换不碰游戏补丁**：`provision --fix` 调 `nc.py link offline --no-patch`，只接回离线链路（三服 + DNAT）。Lua 补丁属于游戏启动后的动作（面板「重打补丁」/ `python nc.py serve patch` / `nc.py link offline --relaunch-game`）——部署阶段游戏还没启动，若走默认 `--patch` 会白等游戏进程 120 秒×2 而撞上 180 秒超时。
 
 **面板入口**：打开 Web 面板 →「运营 > 版本固化」。勾选层、填备注后点「立即固化」，长任务在上方显示进度；固化页每 3 秒自动刷新快照表，长任务完成后无需手动切页。快照表支持校验、回退、部署到设备、导出、删除。回退与删除会先弹出 manifest 摘要（客户端版本、git commit、层、tree_sha256），需勾选核对并手动输入快照名，服务端独立复核这两项。
 

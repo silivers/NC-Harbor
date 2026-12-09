@@ -252,7 +252,12 @@ def check_network(fix=False, skip_device=False):
         return _ok("network", False, "设备未连接，无法切换离线网络")
     if not fix:
         return _ok("network", True, "设备在线（--fix 时执行 nc.py link offline）")
-    rc, out = _run([_py_exe(), os.path.join(ROOT, "nc.py"), "link", "offline"], timeout=180)
+    # --no-patch：部署阶段游戏尚未启动，net_switch 默认 --patch=True 会等游戏进程
+    # （do_patch wait_game=120 ×2 + 20s 间隔 ≈ 260s），必然撞上 180s 超时。
+    # Lua 补丁属于游戏启动后的动作（面板重打补丁 / start_offline.py patch /
+    # link offline --relaunch-game），不该阻塞部署链路。
+    rc, out = _run([_py_exe(), os.path.join(ROOT, "nc.py"), "link", "offline",
+                    "--no-patch"], timeout=180)
     return _ok("network", rc == 0, "已切到离线网络" if rc == 0 else out)
 
 

@@ -1614,7 +1614,12 @@ def _freeze_worker(action, kwargs):
             kwargs = dict(kwargs)
             kwargs["progress"] = _progress
         r = getattr(FZ, action)(**kwargs)
-        result = {"ok": True, "action": action, "result": r}
+        # 结果字典自带 ok（deploy_to_device/verify/export 等）时必须尊重：
+        # 内部步骤失败但没抛异常的情况，不能因为"函数跑完了"就标成功。
+        # create/restore/delete 等无 ok 字段的按调用成功处理。
+        step_ok = bool(r.get("ok", True)) if isinstance(r, dict) else True
+        result = {"ok": step_ok, "action": action, "result": r,
+                  "error": (str(r)[:300] if not step_ok else None)}
     except Exception as e:
         result = {"ok": False, "action": action, "error": str(e)}
     with _FREEZE_JOB_LOCK:
