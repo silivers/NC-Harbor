@@ -275,19 +275,27 @@ def _install_apk(SO, local_apk, progress=None):
         return False, "推送 APK 失败: %s" % out[-400:]
     if progress:
         progress("APK 已推送到设备，正在安装…")
-    rc, out = _run(SO.adb() + ["shell", "pm", "install", "-r", tmp], timeout=900)
+    # -d 允许 versionCode 降级：回退到旧快照时设备上版本更高，缺 -d 会
+    # INSTALL_FAILED_VERSION_DOWNGRADE（上一版 adb install -r -d 有此标志）。
+    rc, out = _run(SO.adb() + ["shell", "pm", "install", "-r", "-d", tmp], timeout=900)
     _run(SO.adb() + ["shell", "rm", "-f", tmp], timeout=60)  # 别把 2GB 留在设备上
     ok = rc == 0 and "Success" in out
     return ok, ("APK 已安装" if ok else "pm install 失败: %s" % out[-400:])
 
 
-def check_client_bundle(fix=False, src=None, progress=None):
-    """APK 素材：从 source_paths 定位（快照或导出包），纯 clone 可没有。"""
+def check_client_bundle(fix=False, src=None, progress=None, require_assets=False):
+    """APK 素材：从 source_paths 定位（快照或导出包），纯 clone 可没有。
+
+    require_assets=True（一键部署）：素材是明确指定的快照内容，缺失必须报错，
+    不能静默降级成"用设备已装版本"——否则部署报成功却什么都没推。
+    """
     client = (src or {}).get("client")
     metap = os.path.join(client, "client_meta.json") if client else ""
     apks = sorted(x for x in os.listdir(client) if x.endswith(".apk")) \
         if client and os.path.isdir(client) else []
     if not apks:
+        if require_assets:
+            return _ok("client", False, "快照未提供 APK 素材，无法部署（require_assets）")
         return _ok("client", True, "未随包提供 APK（使用设备已安装版本）")
     if not fix:
         return _ok("client", True, "随包 APK 已就绪: %s" % ", ".join(apks))
@@ -386,12 +394,14 @@ def _remote_file_count(SO, remote_dir, timeout=60):
     return int(m.group(1)) if m else 0
 
 
-def check_resource_bundle(fix=False, src=None, progress=None):
+def check_resource_bundle(fix=False, src=None, progress=None, require_assets=False):
     """资源素材：从 source_paths 定位（快照或导出包），纯 clone 可没有。"""
     resources = (src or {}).get("resources")
     files = os.path.join(resources, "files") if resources else ""
     metap = os.path.join(resources, "resource_meta.json") if resources else ""
     if not files or not os.path.isfile(os.path.join(files, "version.txt")):
+        if require_assets:
+            return _ok("resources", False, "快照未提供资源包素材，无法部署（require_assets）")
         return _ok("resources", True, "未随包提供资源包（使用设备现有资源）")
     if not fix:
         return _ok("resources", True, "随包资源已就绪")
@@ -407,12 +417,20 @@ def check_resource_bundle(fix=False, src=None, progress=None):
             cur = json.loads(cur).get("version", cur)
         except Exception:
             pass
-        if local_ver and str(cur).strip() == local_ver:
-            return _ok("resources", True, "设备资源版本 %s 与随包一致，跳过推送" % local_ver)
-        SO.sh("mkdir -p %s" % remote, timeout=15)
-
         local_count = sum(len(fs) for _, _, fs in os.walk(files))
         remote_count = _remote_file_count(SO, remote)
+        # version.txt 是整目录推送里较早落地的小文件：上次 2.7GB 中断时它
+        # 往往已经在设备上。只看版本就跳过 → 3 万文件缺一大半却报成功。
+        # 必须版本一致「且」文件数齐全才算完成；否则转增量补差。
+        if local_ver and str(cur).strip() == local_ver and remote_count >= local_count * 0.95:
+            return _ok("resources", True,
+                       "设备资源版本 %s 一致且文件齐全（%d/%d），跳过推送" %
+                       (local_ver, remote_count, local_count))
+        if local_ver and str(cur).strip() == local_ver:
+            if progress:
+                progress("设备版本一致但资源不全（%d/%d），转增量补差" %
+                         (remote_count, local_count))
+        SO.sh("mkdir -p %s" % remote, timeout=15)
 
         # 首次部署（设备几乎空）：整目录 push 一次 adb 调用传完，避免 3 万次往返。
         # 老 adb 1.0.26 整目录 push 实测正常（~20-50MB/s）；中断后设备已有大量
@@ -454,11 +472,12 @@ def check_account(fix=False):
 
 # ---------------------------------------------------------------- 编排
 def provision(check_only=False, skip_device=False, fix=False, progress=None,
-              source_root=None):
+              source_root=None, require_assets=False):
     """串起全部体检；progress(step_result) 可选，供面板实时显示每步。
 
     source_root 指定 APK/资源素材源（快照目录或导出包根目录）；None 时自动取
     激活快照。素材真相源只有快照，工作区不再有 deploy/ 缓存。
+    require_assets=True 用于一键部署：素材缺失即报错，不静默降级。
     """
     steps = []
     src = source_paths(source_root)
@@ -482,8 +501,10 @@ def provision(check_only=False, skip_device=False, fix=False, progress=None,
     mid = (lambda msg: progress({"step": "progress", "ok": True, "detail": msg})) \
         if progress else None
     if not skip_device:
-        _step(check_client_bundle, fix=fix and not check_only, src=src, progress=mid)
-        _step(check_resource_bundle, fix=fix and not check_only, src=src, progress=mid)
+        _step(check_client_bundle, fix=fix and not check_only, src=src, progress=mid,
+              require_assets=require_assets)
+        _step(check_resource_bundle, fix=fix and not check_only, src=src, progress=mid,
+              require_assets=require_assets)
         _step(deploy_frida, fix=fix and not check_only)
         _step(check_network, fix=fix and not check_only, skip_device=False)
     else:

@@ -884,7 +884,8 @@ def deploy_to_device(name=None, progress=None):
         _emit("provision:" + step.get("step", "?"),
               step.get("ok"), step.get("detail", ""))
 
-    r = PV.provision(fix=True, source_root=d, progress=_pv_progress)
+    r = PV.provision(fix=True, source_root=d, progress=_pv_progress,
+                     require_assets=True)
     return {
         "ok": bool(r.get("ok")), "snapshot": name,
         "source_root": os.path.relpath(d, ROOT),

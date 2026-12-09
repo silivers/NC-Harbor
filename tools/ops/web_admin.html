@@ -963,10 +963,18 @@ function fzProgressHtml(list){
 function fzPoll(){
   GET("/api/freeze/job").then(j=>{
     fzPollFails=0;
-    const box=$("#fzJob");if(!box){clearInterval(freezeTimer);freezeTimer=null;return;}
-    if(j.running){box.innerHTML=pill("进行中","warn")+" <span class='muted'>"+esc(j.action||"")+
-      " 已运行 "+(j.elapsed||0)+"s，完成后自动刷新…</span>"+fzProgressHtml(j.progress);return;}
-    clearInterval(freezeTimer);freezeTimer=null;
+    const box=$("#fzJob");
+    // 切页后 #fzJob 不在 DOM：只跳过更新，绝不清 timer——任务还在后台跑，
+    // 回到固化页时 renderFreeze 会再调一次 fzPoll 恢复进度/结果显示。
+    if(j.running){
+      if(box)box.innerHTML=pill("进行中","warn")+" <span class='muted'>"+esc(j.action||"")+
+        " 已运行 "+(j.elapsed||0)+"s，完成后自动刷新…</span>"+fzProgressHtml(j.progress);
+      return;
+    }
+    // 任务已结束：无条件停轮询（即使当前不在固化页）。
+    if(freezeTimer){clearInterval(freezeTimer);freezeTimer=null;}
+    if(!box)return;
+    if(!j.result){box.innerHTML="";return;}  // 从未启动过任务：留空
     const r=j.result||{};
     const dl=(r.ok&&r.action==="export"&&(r.result||{}).file)
       ?" <button class='btn' onclick='fzDownload(\""+esc(r.result.file)+"\")'>下载导出包</button>":"";
@@ -1033,6 +1041,9 @@ function renderFreeze(){
   const tb=el("div","card");tb.id="fzTable";tb.innerHTML="<span class='muted'>加载中…</span>";v.appendChild(tb);
   const df=el("div","card");df.id="fzDiff";df.style.marginTop="10px";v.appendChild(df);
   main.appendChild(v);
+  // 切回固化页时恢复任务显示：fzPoll 在切页期间只跳过 DOM 更新、不清 timer，
+  // 这里主动拉一次，既覆盖"任务仍在跑"也覆盖"任务已完成但当时不在本页"。
+  fzPoll();
   GET("/api/freeze").then(r=>{
     if(!r.ok){const t=$("#fzTable");if(t)t.innerHTML="<span class='errtext'>"+esc(r.error||"加载失败")+"</span>";return;}
     const snaps=r.snapshots||[],lock=r.lock||{},g=lock.guard||{};
