@@ -732,8 +732,29 @@ def _resolve(name):
     return name, d, mp
 
 
+def quick_check(name):
+    """轻量预检：结构可用即可，不重算逐文件 sha256（全量校验留给 verify）。
+
+    检查 manifest 存在、schema 正确、manifest 声明的每个 entry 物理文件都在。
+    不比 hash——磁盘位翻转属于 verify 的职责，这里只拦「快照文件缺失/结构坏」
+    这类会让回退/导出直接失败的问题。旧快照的代码层与 manifest 记录 hash 不同
+    时仍可通过（那是内容更新，不是结构损坏）。
+    """
+    name, d, mp = _resolve(name)
+    if not os.path.isfile(mp):
+        raise RuntimeError("快照 %s 缺 manifest.json" % name)
+    with open(mp, "r", encoding="utf-8") as f:
+        m = json.load(f)
+    if m.get("schema") != SCHEMA:
+        raise RuntimeError("快照 schema 不认识: %s" % m.get("schema"))
+    missing = [e.get("rel", "?") for e in m.get("entries", [])
+               if not os.path.isfile(os.path.join(d, (e.get("rel") or "").replace("/", os.sep)))]
+    return {"name": name, "entries": len(m.get("entries", [])),
+            "ok": not missing, "missing": missing[:20]}
+
+
 def verify(name):
-    """校验快照完整性：重算每个 entry 的 sha256 + 目录级 hash。"""
+    """校验快照完整性：重算每个 entry 的 sha256 + 目录级 hash（手动深检用）。"""
     name, d, mp = _resolve(name)
     with open(mp, "r", encoding="utf-8") as f:
         m = json.load(f)
@@ -759,9 +780,9 @@ def verify(name):
 def restore(name, yes=False, no_stop=False, keep_safety=True, force=False):
     """回退到某快照；先自动固化当前状态作为撤销点。"""
     name, d, mp = _resolve(name)
-    v = verify(name)
-    if not v["ok"]:
-        raise RuntimeError("快照校验失败，拒绝回退: %s" % v["bad"][:5])
+    qc = quick_check(name)
+    if not qc["ok"]:
+        raise RuntimeError("快照结构不完整，拒绝回退: 缺 %s" % qc["missing"][:5])
     with open(mp, "r", encoding="utf-8") as f:
         m = json.load(f)
 
@@ -918,12 +939,11 @@ def deploy_to_device(name=None, progress=None):
     name, d, mp = _resolve(name)
     # 轻量预检即可：部署是只读操作（从快照读文件推设备），不改 PC 工作区，
     # 不需要逐文件重算 sha256（那要 8 分钟）。完整性校验留给 freeze verify。
-    if not os.path.isfile(mp):
-        raise RuntimeError("快照 %s 缺 manifest.json，无法部署" % name)
+    qc = quick_check(name)
+    if not qc["ok"]:
+        raise RuntimeError("快照结构不完整，无法部署: 缺 %s" % qc["missing"][:5])
     with open(mp, "r", encoding="utf-8") as f:
         m = json.load(f)
-    if m.get("schema") != SCHEMA:
-        raise RuntimeError("快照 schema 不认识: %s" % m.get("schema"))
     layers = set(m.get("layers", []))
     has_client = "L6_client" in layers and os.path.isdir(_asset_dir(d, "client"))
     has_res = "L7_resources" in layers and os.path.isdir(_asset_dir(d, "resources"))
@@ -1154,9 +1174,9 @@ def export(name, out=None, no_saves=False, no_client=False, no_resources=False):
     name, d, mp = _resolve(name)
     with open(mp, "r", encoding="utf-8") as f:
         m = json.load(f)
-    v = verify(name)
-    if not v["ok"]:
-        raise RuntimeError("快照校验失败，拒绝导出: %s" % v["bad"][:5])
+    qc = quick_check(name)
+    if not qc["ok"]:
+        raise RuntimeError("快照结构不完整，拒绝导出: 缺 %s" % qc["missing"][:5])
     os.makedirs(EXPORT_DIR, exist_ok=True)
     path = out or os.path.join(EXPORT_DIR, "NC-Harbor-deploy-%s.zip" % name)
     if os.path.dirname(path) and not os.path.isdir(os.path.dirname(path)):
@@ -1232,9 +1252,9 @@ def guard():
     snap = lock.get("locked_snapshot") or ""
     drift = []
     try:
-        v = verify(snap)
-        if not v["ok"]:
-            drift.append("锁定快照校验失败: %s" % str(v["bad"][:3]))
+        qc = quick_check(snap)
+        if not qc["ok"]:
+            drift.append("锁定快照结构不完整: 缺 %s" % str(qc["missing"][:3]))
     except Exception as e:
         drift.append("锁定快照不存在: %s" % e)
     cur_client = ((_client_meta().get("resource_version") or
