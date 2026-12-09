@@ -56,6 +56,7 @@ FRIDA_REMOTE = "/data/local/tmp/frida-server"
 RESOURCE_DIRS = (
     "audios", "bundles", "cs_script", "fx", "il2cpp", "media", "res", "videos",
 )
+AUTH_DIRS_LOCAL = ("shared_prefs", "files", "databases")
 
 
 def source_paths(source_root=None):
@@ -75,14 +76,18 @@ def source_paths(source_root=None):
         except Exception:
             root = None
     if not root:
-        return {"available": False, "client": None, "resources": None, "root": None}
+        return {"available": False, "client": None, "resources": None,
+                "auth": None, "root": None}
     client = os.path.join(root, "client")
     resources = os.path.join(root, "resources")
+    auth = os.path.join(root, "auth")
     # 导出包布局：素材在 deploy/ 子目录下
     if not os.path.isdir(client) and os.path.isdir(os.path.join(root, "deploy", "client")):
         client = os.path.join(root, "deploy", "client")
         resources = os.path.join(root, "deploy", "resources")
-    return {"available": True, "client": client, "resources": resources, "root": root}
+        auth = os.path.join(root, "deploy", "auth")
+    return {"available": True, "client": client, "resources": resources,
+            "auth": auth, "root": root}
 EXPECTED_PY = (3, 13)
 PY_VERSION = "3.13"
 REQUIRED_MODULES = ("google.protobuf", "cryptography", "frida")
@@ -242,6 +247,71 @@ def deploy_frida(fix=False):
                 os.remove(tmp)
             except OSError:
                 pass
+
+
+def deploy_auth(fix=False, src=None, require_assets=False, progress=None):
+    """推送设备侧 SDK 登录态缓存（L8_auth），换机后免重登。
+
+    参考碧蓝航线 sdk_state.go 的实测结论：
+      - 必须 force-stop，否则运行中 SDK 用内存旧值覆盖刚还原的 prefs；
+      - shared_prefs/files 不够，必须含 databases 才有真正登录态；
+      - 先解到临时目录校验再整体替换，避免解包失败把原登录态清空；
+      - chown 用设备实际 uid:gid（换机会变），restorecon 补 SELinux 标签。
+    """
+    auth = (src or {}).get("auth")
+    tar = os.path.join(auth, "auth_state.tar") if auth else ""
+    if not tar or not os.path.isfile(tar):
+        # 老快照没有 L8_auth：不阻塞部署（设备可能已有登录态），只提示换机需重登。
+        # 与 client/resources 不同——那两个缺失会导致「装不上游戏」，auth 缺失只是「要重登」。
+        return _ok("auth", True, "快照未含登录态缓存（老快照/轻量快照；换机需手动登一次）")
+    if not fix:
+        return _ok("auth", True, "随包登录态缓存已就绪")
+
+    online, SO = _device_online()
+    if not online:
+        return _ok("auth", False, "随包有登录态但设备未连接")
+    try:
+        data = "/data/data/com.sunborn.neuralcloud.cn"
+        remote_tar = "/data/local/tmp/__nc_auth_state.tar"
+        if progress:
+            progress("登录态：停止游戏并推送缓存…")
+        SO.sh("am force-stop com.sunborn.neuralcloud.cn", timeout=30)
+        rc, out = _run(SO.adb() + ["push", tar, remote_tar], timeout=120)
+        if rc != 0:
+            return _ok("auth", False, "登录态 tar 推送失败: %s" % out[-300:])
+
+        # uid:gid 动态取，绝不写死（新机 uid 会变）。
+        owner = SO.sh("stat -c \\%u:\\%g {}".format(data), timeout=15).strip()
+        if not owner or ":" not in owner:
+            return _ok("auth", False, "取设备数据目录属主失败（无 root？）")
+        # 先解到临时目录校验 tar 完整性，再替换三个子目录。
+        cmds = [
+            "rm -rf /data/local/tmp/__nc_auth_unpack",
+            "mkdir -p /data/local/tmp/__nc_auth_unpack",
+            "tar -xf %s -C /data/local/tmp/__nc_auth_unpack" % remote_tar,
+            "test -d /data/local/tmp/__nc_auth_unpack/shared_prefs",
+            "test -d /data/local/tmp/__nc_auth_unpack/databases",
+        ]
+        for c in cmds:
+            rc, out = _run(SO.adb() + ["shell", "su -c \"%s\"" % c], timeout=120)
+            if rc != 0:
+                SO.sh("rm -f %s" % remote_tar, timeout=20)
+                return _ok("auth", False, "登录态解包校验失败: %s" % out[-300:])
+        # 整体替换：先删旧三个目录，再从解包目录复制（cp -a 保权限）。
+        replace = " && ".join(
+            "rm -rf %s/%s && cp -a /data/local/tmp/__nc_auth_unpack/%s %s/%s" %
+            (data, d, d, data, d) for d in AUTH_DIRS_LOCAL)
+        rc, out = _run(SO.adb() + ["shell", "su -c \"%s\"" % replace], timeout=120)
+        if rc != 0:
+            SO.sh("rm -f %s" % remote_tar, timeout=20)
+            return _ok("auth", False, "登录态还原失败: %s" % out[-300:])
+        # 修正属主与 SELinux 标签（缺标签文件在也读不到）。
+        _run(SO.adb() + ["shell", "su -c \"chown -R %s %s\"" % (owner, data)], timeout=120)
+        _run(SO.adb() + ["shell", "su -c \"restorecon -R %s\"" % data], timeout=120)
+        SO.sh("rm -rf /data/local/tmp/__nc_auth_unpack; rm -f %s" % remote_tar, timeout=30)
+        return _ok("auth", True, "登录态已还原（uid:gid=%s，含 databases）" % owner)
+    except Exception as e:
+        return _ok("auth", False, "登录态部署异常: %s" % e)
 
 
 def check_network(fix=False, skip_device=False):
@@ -505,10 +575,12 @@ def provision(check_only=False, skip_device=False, fix=False, progress=None,
               require_assets=require_assets)
         _step(check_resource_bundle, fix=fix and not check_only, src=src, progress=mid,
               require_assets=require_assets)
+        _step(deploy_auth, fix=fix and not check_only, src=src,
+              require_assets=require_assets, progress=mid)
         _step(deploy_frida, fix=fix and not check_only)
         _step(check_network, fix=fix and not check_only, skip_device=False)
     else:
-        for name in ("client", "resources", "frida", "network"):
+        for name in ("client", "resources", "auth", "frida", "network"):
             _step(_ok, name, True, "已跳过（--skip-device）")
     _step(check_account, fix=fix and not check_only)
     missing = [s["step"] for s in steps if not s["ok"]]

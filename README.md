@@ -102,7 +102,7 @@ python nc.py provision fix --source-root <快照目录>  # 指定素材源
 
 ### 部署级快照与回退
 
-快照的目标不是「备份几个配置」，而是**拿这一份包到新机器能从零部署**。默认固化以下八层，统一写入 manifest、逐文件 sha256 校验：
+快照的目标不是「备份几个配置」，而是**拿这一份包到新机器能从零部署**。默认固化以下九层，统一写入 manifest、逐文件 sha256 校验：
 
 | 层 | 内容 | 来源 |
 | --- | --- | --- |
@@ -114,6 +114,7 @@ python nc.py provision fix --source-root <快照目录>  # 指定素材源
 | L5 | 运行代码 / 入口 / Web 面板 | Git 已跟踪成品（无 `.git` 时按白名单扫描） |
 | L6 | 客户端安装包 APK | 设备 `pm path` 拉取，直接落快照内 `client/` |
 | L7 | 客户端资源包 + `version.txt` | 设备包外 `files/` 拉取，直接落快照内 `resources/`；排除 `Cache/`、`save_data/`、`tombstone_*` |
+| L8 | 设备侧 SDK 登录态缓存 | 设备 `/data/data/<pkg>/{shared_prefs,files,databases}` 打 tar，落快照内 `auth/`；换机免重登 |
 
 ```bash
 python nc.py freeze create --note "更新前最后一个可玩组合"  # 固化当前状态（固化前跑门禁）
@@ -137,7 +138,9 @@ python nc.py provision --fix                          # 素材取激活快照，
 python nc.py provision --fix --source-root <快照目录>  # 指定素材源
 ```
 
-面板里更直接：「运营 > 版本固化」→「一键部署到设备」→「从激活快照部署」，或快照表每行的「部署到设备」。点击即执行（部署是只读推送，不改 PC 上的代码/存档，无需回退/删除那套双确认），异步逐条显示每步结果（素材源 → adb 通道门禁 → 装 APK → 推资源 → frida → 网络）。快照不含 L6/L7 时会直接拒绝，不会用假素材凑数。
+面板里更直接：「运营 > 版本固化」→「一键部署到设备」→「从激活快照部署」，或快照表每行的「部署到设备」。点击即执行（部署是只读推送，不改 PC 上的代码/存档，无需回退/删除那套双确认），异步逐条显示每步结果（素材源 → adb 通道门禁 → 装 APK → 推资源 → **登录态** → frida → 网络）。快照不含 L6/L7 时会直接拒绝，不会用假素材凑数。
+
+**登录态缓存（L8）**：换模拟器/换机后 SDK 本地登录态丢失会弹手机号页，且模拟器无 SIM 卡、一键登录必然失败——所以登录态必须随快照走。固化时 `force-stop` 游戏后把设备私有目录的 `shared_prefs` / `files` / `databases` 打成 tar（缺 `databases` 会导致还原后仍弹登录页）；一键部署时推回设备、按实际 uid:gid `chown` + `restorecon`。老快照没有 L8 不阻塞部署（仅提示换机需手登一次）。
 
 **部署前只做轻量预检**（manifest + 素材目录齐全，秒级），不重算 18 GB 的逐文件 sha256——部署是只读操作，完整校验留给 `freeze verify` 和导出。
 

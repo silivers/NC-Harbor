@@ -72,6 +72,11 @@ GAME_PKG = "com.sunborn.neuralcloud.cn"
 RESOURCE_DIRS = (
     "audios", "bundles", "cs_script", "fx", "il2cpp", "media", "res", "videos",
 )
+# L8_auth：设备私有登录态。只取 SDK 真正依赖的三个目录（碧蓝航线实测
+# shared_prefs+files 不够、必须含 databases 才能进大厅）；uid/gid 动态取，不写死。
+AUTH_DIRS = ("shared_prefs", "files", "databases")
+AUTH_TAR = "auth_state.tar"
+AUTH_REMOTE_TAR = "/data/local/tmp/__nc_auth_state.tar"
 
 # ---------------------------------------------------------------- 分层真相源
 # kind:
@@ -122,6 +127,11 @@ LAYERS = {
     "L7_resources": {
         "desc": "客户端资源包 + 版本清单（从设备拉取，默认排除缓存/存档）",
         "entries": [("", "resources", "adb-res")],
+        "default": True,
+    },
+    "L8_auth": {
+        "desc": "设备侧 SDK 登录态缓存（shared_prefs/files/databases 的 tar，换机免重登）",
+        "entries": [("", "auth", "adb-auth")],
         "default": True,
     },
 }
@@ -207,8 +217,9 @@ def _load_json(path, default=None):
 
 
 def _asset_dir(snap_dir, kind):
-    """快照内素材目录：kind=client|resources。所有模块的唯一路径真相源。"""
-    return os.path.join(snap_dir, "client" if kind == "client" else "resources")
+    """快照内素材目录：kind=client|resources|auth。所有模块的唯一路径真相源。"""
+    sub = {"client": "client", "resources": "resources", "auth": "auth"}.get(kind, "resources")
+    return os.path.join(snap_dir, sub)
 
 
 def _client_meta(snap_dir=None):
@@ -367,6 +378,55 @@ def _fetch_resources(snap_dir):
     return meta
 
 
+def _auth_uid_gid():
+    """取设备上游戏数据目录的 uid:gid（换机/重装会变，绝不写死）。"""
+    out = _adb_run(["shell", "su -c 'stat -c \\%u:\\%g /data/data/{}'".format(GAME_PKG)],
+                   timeout=20)
+    return out.strip().splitlines()[0].strip() if out.strip() else ""
+
+
+def _fetch_auth(snap_dir):
+    """从设备私有目录拉 SDK 登录态，落快照内 auth/auth_state.tar。
+
+    必须 force-stop 后打包：运行中 SDK 会用内存旧值覆盖 prefs（碧蓝航线坑）。
+    只取 shared_prefs/files/databases——databases 里才有真正的登录态，缺它
+    还原后仍弹登录页（实测）。
+    """
+    dst = _asset_dir(snap_dir, "auth")
+    os.makedirs(dst, exist_ok=True)
+    if not _adb_serial():
+        raise RuntimeError("L8_auth 需要设备在线拉取登录态；当前无 adb 设备")
+
+    # su -c 里整条命令作为单个 argv（1.0.26 兼容），路径全 ASCII。
+    data = "/data/data/%s" % GAME_PKG
+    missing = [d for d in AUTH_DIRS if not _adb_run(
+        ["shell", "su -c '[ -d %s/%s ] && echo y'" % (data, d)],
+        timeout=15).strip()]
+    if missing:
+        raise RuntimeError("设备缺登录态目录 %s（游戏未登录过？）" % missing)
+
+    _adb_run(["shell", "am force-stop %s" % GAME_PKG], timeout=30)
+    # tar 落 /data/local/tmp（shell 可 pull），远端中间包用完即删。
+    parts = " ".join(AUTH_DIRS)
+    _adb_run(["shell", "su -c 'cd %s && tar -cf %s %s'" %
+              (data, AUTH_REMOTE_TAR, parts)], timeout=120)
+    local = os.path.join(dst, AUTH_TAR)
+    _adb_run(["pull", AUTH_REMOTE_TAR, local], timeout=120)
+    _adb_run(["shell", "rm -f %s" % AUTH_REMOTE_TAR], timeout=20)
+    if not os.path.isfile(local) or os.path.getsize(local) == 0:
+        raise RuntimeError("登录态 tar 拉取为空")
+
+    meta = {
+        "schema": 1, "package": GAME_PKG, "dirs": list(AUTH_DIRS),
+        "bytes": os.path.getsize(local), "tar": AUTH_TAR,
+        "source": "device /data/data/<pkg>/{shared_prefs,files,databases}",
+        "prepared_at": datetime.datetime.now().isoformat(timespec="seconds"),
+    }
+    _atomic_write(os.path.join(dst, "auth_meta.json"),
+                  json.dumps(meta, ensure_ascii=False, indent=2))
+    return meta
+
+
 # ---------------------------------------------------------------- 代码清单
 _REPO_SKIP_DIRS = {
     "freeze", "deploy", "reports", "analysis", "docs", "_archive",
@@ -470,7 +530,7 @@ def _copy_entry(src_abs, dst_abs, kind, layer, snap_dir):
     out = []
     if kind == "repo":
         return _copy_repo_entries(snap_dir)
-    if kind in ("adb-apk", "adb-res"):
+    if kind in ("adb-apk", "adb-res", "adb-auth"):
         # 素材已在快照内（create 的 stage 阶段直接落这里），只遍历算 hash。
         prefix = os.path.relpath(dst_abs, snap_dir).replace("\\", "/")
         return _hash_tree_entries(dst_abs, snap_dir, prefix)
@@ -547,6 +607,8 @@ def create(note="", layers=None, force=False, name=None):
             _fetch_client(stage)
         if "L7_resources" in chosen:
             _fetch_resources(stage)
+        if "L8_auth" in chosen:
+            _fetch_auth(stage)
         client = _client_meta(stage)
         version_tag = (client.get("resource_version") or client.get("res_version") or
                        client.get("apk_version_name") or "unknown")
