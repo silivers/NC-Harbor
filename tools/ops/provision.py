@@ -102,6 +102,33 @@ def _ok(name, ok, detail=""):
     return {"step": name, "ok": bool(ok), "detail": str(detail)[-500:]}
 
 
+def check_adb_channel(adb=None):
+    """长任务（APK/资源推送）前的 adb 通道门禁（对齐碧蓝航线 checkADBChannel）。
+
+    拦截三种致命场景，避免大流中途卡死：
+      - client/server 版本不匹配（"doesn't match"）：多版本 adb 共用 5037 互 kill；
+      - 无在线设备 / 多台在线设备：写操作打到不确定的设备。
+    返回 (ok, 说明)。单设备场景正常放行。
+    """
+    adb = adb or "adb"
+    rc, out = _run([adb, "devices"], timeout=25)
+    if rc != 0:
+        return False, "adb devices 执行失败: %s" % out[-200:]
+    if "doesn't match" in out.lower():
+        return False, ("adb client/server 版本不匹配（多版本 adb 共用 5037 互 kill）；"
+                       "请统一 PATH 里的 adb 版本后重试")
+    devices = []
+    for line in out.splitlines()[1:]:
+        parts = line.split()
+        if len(parts) >= 2 and parts[1] == "device":
+            devices.append(parts[0])
+    if not devices:
+        return False, "无在线 adb 设备；请启动模拟器并确认 adb devices 可见"
+    if len(devices) > 1:
+        return False, "多台 adb 设备在线（%s）；请关掉多余的或设 NC_DEVICE 指定" % ", ".join(devices)
+    return True, "通道正常: %s" % devices[0]
+
+
 def _py_exe():
     """优先 py 启动器（避开 WorkBuddy 托管 Python），与 setup/run 脚本一致。"""
     if os.name == "nt":
@@ -229,7 +256,27 @@ def check_network(fix=False, skip_device=False):
     return _ok("network", rc == 0, "已切到离线网络" if rc == 0 else out)
 
 
-def check_client_bundle(fix=False, src=None):
+def _install_apk(SO, local_apk, progress=None):
+    """装 APK：push 到设备临时路径 + pm install -r（对齐碧蓝航线/奇点时代）。
+
+    不用 `adb install -r` 直装：adb 1.0.26 的 install 在宿主侧为整个 APK 分配
+    同尺寸 buffer，2.1 GB 包直接 `could not allocate buffer` 失败（实测）。
+    push 走流式不受限，pm install 在设备侧完成安装。设备内用固定 ASCII 名，
+    避免本地路径里的中文/空格影响 pm 的 shell 解析。
+    """
+    tmp = "/data/local/tmp/__nc_install.apk"
+    rc, out = _run(SO.adb() + ["push", local_apk, tmp], timeout=1800)
+    if rc != 0:
+        return False, "推送 APK 失败: %s" % out[-400:]
+    if progress:
+        progress("APK 已推送到设备，正在安装…")
+    rc, out = _run(SO.adb() + ["shell", "pm", "install", "-r", tmp], timeout=900)
+    _run(SO.adb() + ["shell", "rm", "-f", tmp], timeout=60)  # 别把 2GB 留在设备上
+    ok = rc == 0 and "Success" in out
+    return ok, ("APK 已安装" if ok else "pm install 失败: %s" % out[-400:])
+
+
+def check_client_bundle(fix=False, src=None, progress=None):
     """APK 素材：从 source_paths 定位（快照或导出包），纯 clone 可没有。"""
     client = (src or {}).get("client")
     metap = os.path.join(client, "client_meta.json") if client else ""
@@ -250,17 +297,84 @@ def check_client_bundle(fix=False, src=None):
         device_ver = ver.group(1) if ver else ""
         if device_ver and device_ver == meta.get("version_name", ""):
             return _ok("client", True, "设备版本 %s 与随包一致，跳过安装" % device_ver)
+        # 单 APK 走 push + pm install；split APK 仍用 install-multiple（无大单包问题）。
+        if len(apks) == 1:
+            ok, detail = _install_apk(SO, os.path.join(client, apks[0]), progress)
+            return _ok("client", ok, detail)
         paths = [os.path.join(client, x) for x in apks]
-        args = SO.adb() + ["install-multiple", "-r", "-d"] if len(paths) > 1 else \
-               SO.adb() + ["install", "-r", "-d"]
-        rc, out = _run(args + paths, timeout=900)
+        rc, out = _run(SO.adb() + ["install-multiple", "-r", "-d"] + paths, timeout=900)
         return _ok("client", rc == 0 and "Success" in out,
-                   "APK 已安装" if rc == 0 and "Success" in out else out)
+                   "APK 已安装" if rc == 0 and "Success" in out else out[-400:])
     except Exception as e:
         return _ok("client", False, "APK 部署异常: %s" % e)
 
 
-def check_resource_bundle(fix=False, src=None):
+def _remote_size_map(SO, remote_dir, timeout=600):
+    """批量拿设备端「相对路径→size」，用于断点续传（对齐碧蓝航线）。
+
+    实测 size 比对足够：设备端 3 万文件 stat 约 1 秒，md5 要 78 秒；半截文件
+    size 偏小会被判差异重推。枚举失败时返回空 map，调用方回退整目录 push。
+    """
+    script = "cd %s && find . -type f -exec stat -c '%%s %%n' {} + 2>/dev/null" % remote_dir
+    out = SO.sh(script, timeout=timeout) or ""
+    result = {}
+    for line in out.splitlines():
+        line = line.rstrip("\r")
+        parts = line.split(" ", 1)
+        if len(parts) != 2:
+            continue
+        try:
+            size = int(parts[0])
+        except ValueError:
+            continue
+        if size < 0:
+            continue
+        rel = parts[1]
+        if rel.startswith("./"):
+            rel = rel[2:]
+        if rel:
+            result[rel.replace("\\", "/")] = size
+    return result
+
+
+def _push_resources_incremental(SO, local_root, remote_root, progress=None):
+    """逐文件比对 size 后只推缺失/变化的文件，返回 (pushed, skipped, failed)。
+
+    单文件失败记下继续，不中断整批；若全部失败则抛错让调用方回退整目录 push，
+    避免「报告成功却一个都没推」的假成功。
+    """
+    remote = _remote_size_map(SO, remote_root)
+    pushed = skipped = failed = 0
+    total = sum(len(fs) for _, _, fs in os.walk(local_root))
+    for base, _dirs, files in os.walk(local_root):
+        for name in files:
+            local = os.path.join(base, name)
+            rel = os.path.relpath(local, local_root).replace("\\", "/")
+            try:
+                lsize = os.path.getsize(local)
+            except OSError:
+                lsize = -1
+            if lsize >= 0 and remote.get(rel) == lsize:
+                skipped += 1
+            else:
+                rfile = remote_root + "/" + rel
+                rdir = rfile.rsplit("/", 1)[0]
+                SO.sh("mkdir -p %s" % rdir, timeout=15)
+                rc, _out = _run(SO.adb() + ["push", local, rfile], timeout=600)
+                if rc == 0:
+                    pushed += 1
+                else:
+                    failed += 1
+            done = pushed + skipped + failed
+            if progress and done % 200 == 0:
+                progress("资源推送 %d/%d（新推 %d · 跳过 %d · 失败 %d）" %
+                         (done, total, pushed, skipped, failed))
+    if failed and pushed == 0 and skipped == 0:
+        raise RuntimeError("增量推送 %d 个文件全部失败，增量通道不通" % failed)
+    return pushed, skipped, failed
+
+
+def check_resource_bundle(fix=False, src=None, progress=None):
     """资源素材：从 source_paths 定位（快照或导出包），纯 clone 可没有。"""
     resources = (src or {}).get("resources")
     files = os.path.join(resources, "files") if resources else ""
@@ -283,11 +397,20 @@ def check_resource_bundle(fix=False, src=None):
             pass
         if local_ver and str(cur).strip() == local_ver:
             return _ok("resources", True, "设备资源版本 %s 与随包一致，跳过推送" % local_ver)
-        # 版本不一致 / 设备缺资源：整组推送，不覆盖 save_data（快照本就不收它）。
+        # 版本不一致 / 设备缺资源：先试增量（size 比对断点续传），失败回退整目录。
         SO.sh("mkdir -p %s" % remote, timeout=15)
-        rc, out = _run(SO.adb() + ["push", os.path.join(files, "."), remote + "/"],
-                       timeout=7200)
-        return _ok("resources", rc == 0, "资源已推送" if rc == 0 else out)
+        try:
+            pushed, skipped, failed = _push_resources_incremental(
+                SO, files, remote, progress=progress)
+            return _ok("resources", failed == 0,
+                       "资源推送完成：新推 %d / 跳过 %d / 失败 %d" %
+                       (pushed, skipped, failed))
+        except Exception as inc_err:
+            # 枚举失败或增量通道不通：回退整目录 push（功能不退化）。
+            rc, out = _run(SO.adb() + ["push", os.path.join(files, "."), remote + "/"],
+                           timeout=7200)
+            return _ok("resources", rc == 0,
+                       "整目录推送（增量失败: %s）: %s" % (str(inc_err)[:120], out[-300:]))
     except Exception as e:
         return _ok("resources", False, "资源部署异常: %s" % e)
 
@@ -332,9 +455,12 @@ def provision(check_only=False, skip_device=False, fix=False, progress=None,
     _step(check_certs, fix=fix and not check_only)
     _step(check_data)
     _step(check_verify)
+    # 中间进度消息转成与 progress(step_result) 同形的 dict，web 层无需改。
+    mid = (lambda msg: progress({"step": "progress", "ok": True, "detail": msg})) \
+        if progress else None
     if not skip_device:
-        _step(check_client_bundle, fix=fix and not check_only, src=src)
-        _step(check_resource_bundle, fix=fix and not check_only, src=src)
+        _step(check_client_bundle, fix=fix and not check_only, src=src, progress=mid)
+        _step(check_resource_bundle, fix=fix and not check_only, src=src, progress=mid)
         _step(deploy_frida, fix=fix and not check_only)
         _step(check_network, fix=fix and not check_only, skip_device=False)
     else:

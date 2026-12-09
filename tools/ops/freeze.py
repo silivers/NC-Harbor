@@ -866,8 +866,14 @@ def deploy_to_device(name=None, progress=None):
         raise RuntimeError("快照 %s 不含 APK/资源层（L6/L7），无法一键部署到设备" % name)
     _emit("source", True, "素材源: %s（快照直推，无中转）" % name)
 
-    # 快照目录即素材源；provision 的 client/resources 步直接读它，零复制。
+    # adb 通道门禁：版本混用 / 无设备 / 多设备会大流卡死，先拦。
     import provision as PV
+    ch_ok, ch_detail = PV.check_adb_channel()
+    _emit("adb_channel", ch_ok, ch_detail)
+    if not ch_ok:
+        raise RuntimeError("adb 通道预检失败: %s" % ch_detail)
+
+    # 快照目录即素材源；provision 的 client/resources 步直接读它，零复制。
     steps_box = []
 
     def _pv_progress(step):
