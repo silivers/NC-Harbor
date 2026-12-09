@@ -945,7 +945,8 @@ function fzDeploy(name){
     if(!a){toast("没有激活快照，请先固化","err");return;}
     fzDeploy(a);
   });return;}
-  fzConfirm(name,"部署到设备",()=>fzRun("deploy",{name:name},"部署 "+name));
+  // 部署是只读推送（不改 PC 代码/存档），无需回退/删除那套双确认。
+  fzRun("deploy",{name:name},"部署 "+name);
 }
 function fzDownload(fn){
   const a=document.createElement("a");

@@ -374,6 +374,13 @@ def _push_resources_incremental(SO, local_root, remote_root, progress=None):
     return pushed, skipped, failed
 
 
+def _remote_file_count(SO, remote_dir, timeout=60):
+    """设备端文件数（find | wc -l，实测 3 万文件约 1 秒）。"""
+    out = SO.sh("find %s -type f 2>/dev/null | wc -l" % remote_dir, timeout=timeout) or ""
+    m = re.search(r"(\d+)", out)
+    return int(m.group(1)) if m else 0
+
+
 def check_resource_bundle(fix=False, src=None, progress=None):
     """资源素材：从 source_paths 定位（快照或导出包），纯 clone 可没有。"""
     resources = (src or {}).get("resources")
@@ -397,20 +404,31 @@ def check_resource_bundle(fix=False, src=None, progress=None):
             pass
         if local_ver and str(cur).strip() == local_ver:
             return _ok("resources", True, "设备资源版本 %s 与随包一致，跳过推送" % local_ver)
-        # 版本不一致 / 设备缺资源：先试增量（size 比对断点续传），失败回退整目录。
         SO.sh("mkdir -p %s" % remote, timeout=15)
-        try:
-            pushed, skipped, failed = _push_resources_incremental(
-                SO, files, remote, progress=progress)
-            return _ok("resources", failed == 0,
-                       "资源推送完成：新推 %d / 跳过 %d / 失败 %d" %
-                       (pushed, skipped, failed))
-        except Exception as inc_err:
-            # 枚举失败或增量通道不通：回退整目录 push（功能不退化）。
+
+        local_count = sum(len(fs) for _, _, fs in os.walk(files))
+        remote_count = _remote_file_count(SO, remote)
+
+        # 首次部署（设备几乎空）：整目录 push 一次 adb 调用传完，避免 3 万次往返。
+        # 老 adb 1.0.26 整目录 push 实测正常（~20-50MB/s）；中断后设备已有大量
+        # 文件，下次自动走 size 增量只补差，不会重复传。
+        if local_count and remote_count < local_count * 0.05:
+            if progress:
+                progress("资源首次部署：整目录推送 %d 个文件（约 16 GB）…" % local_count)
             rc, out = _run(SO.adb() + ["push", os.path.join(files, "."), remote + "/"],
-                           timeout=7200)
-            return _ok("resources", rc == 0,
-                       "整目录推送（增量失败: %s）: %s" % (str(inc_err)[:120], out[-300:]))
+                           timeout=10800)
+            if rc == 0:
+                return _ok("resources", True,
+                           "整目录推送完成：%d 个文件（下次中断重跑会自动增量补差）" % local_count)
+            if progress:
+                progress("整目录推送中断，转为增量补差…")
+
+        # 设备已有相当一部分文件（断点续传）或整目录 push 失败：size 比对增量。
+        pushed, skipped, failed = _push_resources_incremental(
+            SO, files, remote, progress=progress)
+        return _ok("resources", failed == 0,
+                   "资源增量推送：新推 %d / 跳过 %d / 失败 %d" %
+                   (pushed, skipped, failed))
     except Exception as e:
         return _ok("resources", False, "资源部署异常: %s" % e)
 

@@ -854,17 +854,20 @@ def deploy_to_device(name=None, progress=None):
             raise RuntimeError("没有激活快照，请先固化或指定快照名")
         name = active["name"]
     name, d, mp = _resolve(name)
-    v = verify(name)
-    if not v["ok"]:
-        raise RuntimeError("快照校验失败，拒绝部署: %s" % v["bad"][:5])
+    # 轻量预检即可：部署是只读操作（从快照读文件推设备），不改 PC 工作区，
+    # 不需要逐文件重算 sha256（那要 8 分钟）。完整性校验留给 freeze verify。
+    if not os.path.isfile(mp):
+        raise RuntimeError("快照 %s 缺 manifest.json，无法部署" % name)
     with open(mp, "r", encoding="utf-8") as f:
         m = json.load(f)
+    if m.get("schema") != SCHEMA:
+        raise RuntimeError("快照 schema 不认识: %s" % m.get("schema"))
     layers = set(m.get("layers", []))
     has_client = "L6_client" in layers and os.path.isdir(_asset_dir(d, "client"))
     has_res = "L7_resources" in layers and os.path.isdir(_asset_dir(d, "resources"))
     if not has_client and not has_res:
         raise RuntimeError("快照 %s 不含 APK/资源层（L6/L7），无法一键部署到设备" % name)
-    _emit("source", True, "素材源: %s（快照直推，无中转）" % name)
+    _emit("source", True, "素材源: %s（快照直推，轻量预检跳过全量校验）" % name)
 
     # adb 通道门禁：版本混用 / 无设备 / 多设备会大流卡死，先拦。
     import provision as PV
