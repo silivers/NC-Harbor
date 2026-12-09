@@ -280,25 +280,34 @@ def check_account(fix=False):
 
 
 # ---------------------------------------------------------------- 编排
-def provision(check_only=False, skip_device=False, fix=False):
-    steps = [
-        check_python(),
-        check_deps(),
-        check_certs(fix=fix and not check_only),
-        check_data(),
-        check_verify(),
-    ]
+def provision(check_only=False, skip_device=False, fix=False, progress=None):
+    """串起全部体检；progress(step_result) 可选，供面板实时显示每步。"""
+    steps = []
+
+    def _step(fn, *a, **kw):
+        r = fn(*a, **kw)
+        steps.append(r)
+        if progress:
+            try:
+                progress(r)
+            except Exception:
+                pass  # 回调失败不影响部署本体
+        return r
+
+    _step(check_python)
+    _step(check_deps)
+    _step(check_certs, fix=fix and not check_only)
+    _step(check_data)
+    _step(check_verify)
     if not skip_device:
-        steps.append(check_client_bundle(fix=fix and not check_only))
-        steps.append(check_resource_bundle(fix=fix and not check_only))
-        steps.append(deploy_frida(fix=fix and not check_only))
-        steps.append(check_network(fix=fix and not check_only, skip_device=False))
+        _step(check_client_bundle, fix=fix and not check_only)
+        _step(check_resource_bundle, fix=fix and not check_only)
+        _step(deploy_frida, fix=fix and not check_only)
+        _step(check_network, fix=fix and not check_only, skip_device=False)
     else:
-        steps.append(_ok("client", True, "已跳过（--skip-device）"))
-        steps.append(_ok("resources", True, "已跳过（--skip-device）"))
-        steps.append(_ok("frida", True, "已跳过（--skip-device）"))
-        steps.append(_ok("network", True, "已跳过（--skip-device）"))
-    steps.append(check_account(fix=fix and not check_only))
+        for name in ("client", "resources", "frida", "network"):
+            _step(_ok, name, True, "已跳过（--skip-device）")
+    _step(check_account, fix=fix and not check_only)
     missing = [s["step"] for s in steps if not s["ok"]]
     return {"check_only": check_only, "fix": fix, "steps": steps,
             "ok": not missing, "blocking": missing,

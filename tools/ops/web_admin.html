@@ -906,6 +906,7 @@ function fzTableHtml(snaps){
       "<td>"+(s.active?pill("激活","ok"):(s.auto?pill("安全网","warn"):"—"))+"</td><td style='white-space:nowrap'>"+
       "<a href='javascript:;' style='color:var(--brand2)' onclick='fzConfirm(\""+nm+"\",\"校验\",()=>POST(\"/api/freeze/verify\",{name:\""+nm+"\"}).then(x=>toast(x.ok?(\"校验通过 · \"+x.entries+\" 条目\"):(\"损坏 \"+x.bad.length+\" 项\"),x.ok?\"ok\":\"err\")))'>校验</a> · "+
       "<a href='javascript:;' style='color:var(--brand2)' onclick='fzConfirm(\""+nm+"\",\"回退\",()=>fzRun(\"restore\",{name:\""+nm+"\"},\"回退\"))'>回退</a> · "+
+      "<a href='javascript:;' style='color:var(--brand2)' onclick='fzDeploy(\""+nm+"\")'>部署到设备</a> · "+
       "<a href='javascript:;' style='color:var(--brand2)' onclick='fzRun(\"export\",{name:\""+nm+"\",no_saves:false,no_client:false,no_resources:false},\"导出\")'>导出</a> · "+
       "<a href='javascript:;' style='color:var(--err)' onclick='fzConfirm(\""+nm+"\",\"删除\",()=>POST(\"/api/freeze/delete\",{name:\""+nm+"\",confirm:true,confirm_text:\""+nm+"\"}).then(()=>route()))'>删除</a>"+
       "</td></tr>";
@@ -938,25 +939,40 @@ function fzRefreshSnaps(){
     const d=$("#fzDiff");if(d)d.innerHTML="<h3 style='margin-top:0'>快照差异</h3>"+fzDiffHtml(snaps);
   }).catch(()=>{});
 }
+function fzDeploy(name){
+  if(!name){GET("/api/freeze").then(r=>{
+    const a=(r&&r.active||{}).name;
+    if(!a){toast("没有激活快照，请先固化","err");return;}
+    fzDeploy(a);
+  });return;}
+  fzConfirm(name,"部署到设备",()=>fzRun("deploy",{name:name},"部署 "+name));
+}
 function fzDownload(fn){
   const a=document.createElement("a");
   a.href="/api/download?file="+encodeURIComponent(fn);
   a.download=fn;document.body.appendChild(a);a.click();a.remove();
 }
 let fzPollFails=0;
+function fzProgressHtml(list){
+  const rows=(list||[]).map(s=>"<div style='margin:2px 0'>"+
+    pill(s.ok?"完成":"失败",s.ok?"ok":"bad")+" <span class='muted'>"+esc(s.stage||s.step||"")+
+    (s.detail?" · "+esc(s.detail):"")+"</span></div>").join("");
+  return rows?("<div style='margin-top:6px'>"+rows+"</div>"):"";
+}
 function fzPoll(){
   GET("/api/freeze/job").then(j=>{
     fzPollFails=0;
     const box=$("#fzJob");if(!box){clearInterval(freezeTimer);freezeTimer=null;return;}
     if(j.running){box.innerHTML=pill("进行中","warn")+" <span class='muted'>"+esc(j.action||"")+
-      " 已运行 "+(j.elapsed||0)+"s，完成后自动刷新…</span>";return;}
+      " 已运行 "+(j.elapsed||0)+"s，完成后自动刷新…</span>"+fzProgressHtml(j.progress);return;}
     clearInterval(freezeTimer);freezeTimer=null;
     const r=j.result||{};
     const dl=(r.ok&&r.action==="export"&&(r.result||{}).file)
       ?" <button class='btn' onclick='fzDownload(\""+esc(r.result.file)+"\")'>下载导出包</button>":"";
     box.innerHTML=pill(r.ok?"完成":"失败",r.ok?"ok":"bad")+
-      " <span class='muted'>"+esc(r.action||"")+" · "+esc(r.ok?JSON.stringify(r.result||{}).slice(0,180):(r.error||""))+"</span>"+dl;
-    if(r.ok&&r.action!=="export")route();
+      " <span class='muted'>"+esc(r.action||"")+" · "+esc(r.ok?JSON.stringify(r.result||{}).slice(0,180):(r.error||""))+"</span>"+dl+
+      (j.action==="deploy_to_device"?fzProgressHtml(j.progress):"");
+    if(r.ok&&r.action!=="export"&&r.action!=="deploy_to_device")route();
   }).catch(()=>{
     fzPollFails++;
     if(fzPollFails>=5){clearInterval(freezeTimer);freezeTimer=null;
@@ -1031,6 +1047,10 @@ function renderFreeze(){
       "<div class='row' style='margin-top:8px'><input id='fzNote' placeholder='备注（如：官服更新前最后一版）' style='flex:1'>"+
       "<button class='btn primary' onclick='fzRun(\"create\",{note:$(\"#fzNote\").value.trim(),layers:Array.from(document.querySelectorAll(\".fzLayer:checked\")).map(x=>x.value)}, \"固化\")'>立即固化</button></div>"+
       "<div class='muted' style='margin-top:6px'>默认全层入包：L0 存档 + L1 数据 + L2 协议 + L3 配置 + L4 frida + L5 运行代码 + L6 APK + L7 资源。首次 L6/L7 需设备在线拉取（约 15 GiB），之后复用本地缓存。固化前自动跑 lint/doctor。</div>"+
+      "<hr style='border:0;border-top:1px solid var(--line);margin:12px 0'>"+
+      "<h3>一键部署到设备</h3><div class='row'>"+
+      "<button class='btn primary' onclick='fzDeploy(\"\")'>从激活快照部署</button>"+
+      "<span class='muted'>从快照恢复 APK/资源缓存到 deploy/，再把 APK/资源/frida 推送到当前在线设备并切离线网络；换模拟器后点这个即可。</span></div>"+
       "<hr style='border:0;border-top:1px solid var(--line);margin:12px 0'>"+
       "<h3>版本锁</h3><div class='row'>"+
       "<button class='btn' onclick='POST(\"/api/freeze/lock\",{on:"+(lock.enabled?"false":"true")+"}).then(r=>{toast(r.ok?\"已更新\":\"失败\",\"ok\");route();})'>"+(lock.enabled?"关闭版本锁":"开启版本锁")+"</button>"+

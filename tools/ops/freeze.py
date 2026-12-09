@@ -835,6 +835,78 @@ def delete(name, yes=False):
     return {"deleted": name}
 
 
+def deploy_to_device(name=None, progress=None):
+    """一键部署：从快照恢复 APK/资源缓存到 deploy/，再跑 provision fix 推到设备。
+
+    供面板「一键部署到设备」按钮调用；与 restore 的区别是本函数只恢复
+    L6/L7 缓存镜像（不碰代码/配置/存档），然后把随包素材推到当前设备。
+    缓存为空时一定要求快照含 L6/L7，否则无法恢复出可推送的素材。
+    """
+    def _emit(stage, ok, detail):
+        if progress:
+            try:
+                progress({"stage": stage, "ok": bool(ok), "detail": str(detail)})
+            except Exception:
+                pass
+
+    if not name:
+        active = next((x for x in list_all()
+                       if x.get("active") and not x.get("auto")), None)
+        if not active:
+            raise RuntimeError("没有激活快照，请先固化或指定快照名")
+        name = active["name"]
+    name, d, mp = _resolve(name)
+    v = verify(name)
+    if not v["ok"]:
+        raise RuntimeError("快照校验失败，拒绝部署: %s" % v["bad"][:5])
+    with open(mp, "r", encoding="utf-8") as f:
+        m = json.load(f)
+    layers = set(m.get("layers", []))
+    need_client = "L6_client" in layers and os.path.isdir(os.path.join(d, "client"))
+    need_res = "L7_resources" in layers and os.path.isdir(os.path.join(d, "resources"))
+    if not need_client and not need_res:
+        raise RuntimeError("快照 %s 不含 APK/资源层（L6/L7），无法一键部署到设备" % name)
+
+    restored = []
+    # 先恢复到临时目录再原子替换，避免中途失败留下半截缓存被误判为完整。
+    for kind, snap_sub, cache_dir in (
+            ("client", "client", CLIENT_CACHE),
+            ("resources", "resources", RESOURCE_CACHE)):
+        src = os.path.join(d, snap_sub)
+        if not os.path.isdir(src):
+            continue
+        tmp = cache_dir + ".deploy-" + _stamp()
+        try:
+            if os.path.isdir(tmp):
+                shutil.rmtree(tmp)
+            shutil.copytree(src, tmp)
+            if os.path.isdir(cache_dir):
+                shutil.rmtree(cache_dir)
+            os.replace(tmp, cache_dir)
+            restored.append(kind)
+            _emit("restore_" + kind, True, "已从快照恢复 %s 缓存" % kind)
+        except Exception:
+            if os.path.isdir(tmp):
+                shutil.rmtree(tmp, ignore_errors=True)
+            raise
+
+    # 缓存就绪后调用 provision fix；用进度回调把每一步推给面板。
+    import provision as PV
+    steps_box = []
+
+    def _pv_progress(step):
+        steps_box.append(step)
+        _emit("provision:" + step.get("step", "?"),
+              step.get("ok"), step.get("detail", ""))
+
+    r = PV.provision(fix=True, progress=_pv_progress)
+    return {
+        "ok": bool(r.get("ok")), "snapshot": name, "restored": restored,
+        "steps": r.get("steps", steps_box), "blocking": r.get("blocking", []),
+        "next": r.get("next", ""),
+    }
+
+
 def clean_replaced(yes=False):
     """清理散落在项目里的 *.replaced-<stamp> 备份目录/文件。"""
     removed = []

@@ -1594,7 +1594,8 @@ def _h_serve_restart(self, u):
 # ============================================================
 import freeze as FZ  # noqa: E402  (_OPS_DIR 已在 verify 区块加入 sys.path)
 
-_FREEZE_JOB = {"running": False, "started": 0.0, "action": None, "result": None}
+_FREEZE_JOB = {"running": False, "started": 0.0, "action": None,
+               "result": None, "progress": []}
 _FREEZE_JOB_LOCK = threading.Lock()
 
 
@@ -1605,6 +1606,13 @@ def _freeze_name_ok(name):
 
 def _freeze_worker(action, kwargs):
     try:
+        if action == "deploy_to_device":
+            # 把每一步进度实时写进 job，前端轮询即可显示，不必等整任务结束。
+            def _progress(step):
+                with _FREEZE_JOB_LOCK:
+                    _FREEZE_JOB["progress"] = list(_FREEZE_JOB.get("progress") or []) + [step]
+            kwargs = dict(kwargs)
+            kwargs["progress"] = _progress
         r = getattr(FZ, action)(**kwargs)
         result = {"ok": True, "action": action, "result": r}
     except Exception as e:
@@ -1621,7 +1629,7 @@ def _freeze_start(action, kwargs):
         if _FREEZE_JOB["running"]:
             return False
         _FREEZE_JOB.update(running=True, started=time.time(),
-                           action=action, result=None)
+                           action=action, result=None, progress=[])
     threading.Thread(target=_freeze_worker, args=(action, kwargs), daemon=True).start()
     return True
 
@@ -1765,6 +1773,25 @@ def _h_freeze_export(self, u):
     self._json({"ok": True, "async": True, "detail": "导出已启动，轮询 /api/freeze/job"})
 
 
+@route("POST", "/api/freeze/deploy")
+def _h_freeze_deploy(self, u):
+    """一键部署到设备：从指定/激活快照恢复 APK+资源缓存，再 provision fix。"""
+    data = self._read_body()
+    if "_bad" in data:
+        self._json({"ok": False, "error": "请求体解析失败"}, 400)
+        return
+    name = str(data.get("name") or "")
+    if name and not _freeze_name_ok(name):
+        self._json({"ok": False, "error": "非法快照名"}, 400)
+        return
+    if not _freeze_start("deploy_to_device", {"name": name or None}):
+        self._json({"ok": False, "running": True, "error": "已有任务执行中"}, 409)
+        return
+    self._json({"ok": True, "async": True,
+                "detail": "部署已启动，轮询 /api/freeze/job"})
+    log_event("info", "一键部署到设备已启动", snapshot=name or "<激活快照>")
+
+
 @route("POST", "/api/freeze/lock")
 def _h_freeze_lock(self, u):
     data = self._read_body()
@@ -1789,9 +1816,10 @@ def _h_freeze_job(self, u):
         started = _FREEZE_JOB["started"]
         action = _FREEZE_JOB["action"]
         result = _FREEZE_JOB["result"]
+        progress = list(_FREEZE_JOB.get("progress") or [])
     self._json({"running": running, "action": action,
                 "elapsed": int(time.time() - started) if running else None,
-                "result": result})
+                "result": result, "progress": progress})
 
 
 class WebAdminServer(ThreadingHTTPServer):
