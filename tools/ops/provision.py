@@ -8,26 +8,28 @@
     2) 网关证书                —— gen_certs.py（本机生成，不入 git）
     3) 配置表快照完整          —— server/data/config_tables.json.gz
     4) 门禁                    —— verify lint/doctor
-    5) 随包 APK / 资源         —— deploy/client、deploy/resources（部署快照入包）
+    5) 随包 APK / 资源         —— 激活快照内 client/、resources/（唯一真相源）
     6) 设备端 frida-server     —— gateway/frida/ 按 ABI 解压 push + chmod
     7) 网络切换                —— nc.py link offline
     8) 首启账号                —— account_store.default（可选用全解锁 preset）
-    8) 随包客户端 APK / 资源 —— 部署快照带，纯 clone 可没有，按需安装/推送
   这里把它们串成一个任务，每步有明确判据、失败点一眼可见、可重复执行（幂等）。
 
 设计取舍：
   - 纯 stdlib 驱动外部命令；不 import 业务运行时（独立进程）；
   - --check 只体检不修改（回答「这台机器能不能跑」）；
-  - --skip-device 跳过 5/6（无设备/纯 PC 侧自检）；
+  - --skip-device 跳过设备侧四步（无设备/纯 PC 侧自检）；
+  - 素材真相源是快照（或导出包），没有 deploy/ 中转缓存：source_paths()
+    统一定义路径，本地快照与解压部署包共用同一套 provision；
   - 每步失败不中断后续检查，最后汇总，方便一次看全所有缺口；
   - frida-server 的 ABI 探测与 push 复用 start_offline 的 adb/sh 通道，
     不另起一套 adb 封装。
 
 用法::
 
-    python nc.py provision              # 完整部署（含设备）
-    python nc.py provision --check      # 只体检
-    python nc.py provision --skip-device   # 无设备：只做 PC 侧
+    python nc.py provision                    # 完整部署（含设备，素材取激活快照）
+    python nc.py provision --check            # 只体检
+    python nc.py provision --skip-device      # 无设备：只做 PC 侧
+    python nc.py provision --source-root DIR  # 指定素材源（快照目录/导出包根目录）
     python nc.py provision --json
 """
 # --- 项目路径引导（物理分层 2026-11-10，勿删）---
@@ -51,12 +53,36 @@ GATEWAY = nc_bootstrap.GATEWAY
 SERVER = nc_bootstrap.SERVER
 FRIDA_DIR = os.path.join(GATEWAY, "frida")
 FRIDA_REMOTE = "/data/local/tmp/frida-server"
-DEPLOY_DIR = os.path.join(ROOT, "deploy")
-CLIENT_CACHE = os.path.join(DEPLOY_DIR, "client")
-RESOURCE_CACHE = os.path.join(DEPLOY_DIR, "resources")
 RESOURCE_DIRS = (
     "audios", "bundles", "cs_script", "fx", "il2cpp", "media", "res", "videos",
 )
+
+
+def source_paths(source_root=None):
+    """素材源路径单一定义（对齐奇点时代 source_paths / freeze._asset_dir）。
+
+    source_root=None 时取当前激活快照（素材唯一真相源在 freeze/ 内）；
+    给定 root 时支持两种布局：快照内 client/ + resources/，或导出包解压后的
+    deploy/client/ + deploy/resources/。HTTP 部署包和本地快照共用同一套 provision。
+    """
+    root = source_root
+    if root is None:
+        try:
+            import freeze as FZ
+            active = next((x for x in FZ.list_all()
+                           if x.get("active") and not x.get("auto")), None)
+            root = FZ.FREEZE_ROOT + os.sep + active["name"] if active else None
+        except Exception:
+            root = None
+    if not root:
+        return {"available": False, "client": None, "resources": None, "root": None}
+    client = os.path.join(root, "client")
+    resources = os.path.join(root, "resources")
+    # 导出包布局：素材在 deploy/ 子目录下
+    if not os.path.isdir(client) and os.path.isdir(os.path.join(root, "deploy", "client")):
+        client = os.path.join(root, "deploy", "client")
+        resources = os.path.join(root, "deploy", "resources")
+    return {"available": True, "client": client, "resources": resources, "root": root}
 EXPECTED_PY = (3, 13)
 PY_VERSION = "3.13"
 REQUIRED_MODULES = ("google.protobuf", "cryptography", "frida")
@@ -203,12 +229,12 @@ def check_network(fix=False, skip_device=False):
     return _ok("network", rc == 0, "已切到离线网络" if rc == 0 else out)
 
 
-def check_client_bundle(fix=False):
-    """随包 APK：纯 clone 可以没有（设备已装官方客户端），部署快照必须有。"""
-    metap = os.path.join(CLIENT_CACHE, "client_meta.json")
-    apks = []
-    if os.path.isdir(CLIENT_CACHE):
-        apks = sorted(x for x in os.listdir(CLIENT_CACHE) if x.endswith(".apk"))
+def check_client_bundle(fix=False, src=None):
+    """APK 素材：从 source_paths 定位（快照或导出包），纯 clone 可没有。"""
+    client = (src or {}).get("client")
+    metap = os.path.join(client, "client_meta.json") if client else ""
+    apks = sorted(x for x in os.listdir(client) if x.endswith(".apk")) \
+        if client and os.path.isdir(client) else []
     if not apks:
         return _ok("client", True, "未随包提供 APK（使用设备已安装版本）")
     if not fix:
@@ -224,7 +250,7 @@ def check_client_bundle(fix=False):
         device_ver = ver.group(1) if ver else ""
         if device_ver and device_ver == meta.get("version_name", ""):
             return _ok("client", True, "设备版本 %s 与随包一致，跳过安装" % device_ver)
-        paths = [os.path.join(CLIENT_CACHE, x) for x in apks]
+        paths = [os.path.join(client, x) for x in apks]
         args = SO.adb() + ["install-multiple", "-r", "-d"] if len(paths) > 1 else \
                SO.adb() + ["install", "-r", "-d"]
         rc, out = _run(args + paths, timeout=900)
@@ -234,11 +260,12 @@ def check_client_bundle(fix=False):
         return _ok("client", False, "APK 部署异常: %s" % e)
 
 
-def check_resource_bundle(fix=False):
-    """随包资源：纯 clone 可没有（设备现成资源），部署快照应包含。"""
-    files = os.path.join(RESOURCE_CACHE, "files")
-    metap = os.path.join(RESOURCE_CACHE, "resource_meta.json")
-    if not os.path.isfile(os.path.join(files, "version.txt")):
+def check_resource_bundle(fix=False, src=None):
+    """资源素材：从 source_paths 定位（快照或导出包），纯 clone 可没有。"""
+    resources = (src or {}).get("resources")
+    files = os.path.join(resources, "files") if resources else ""
+    metap = os.path.join(resources, "resource_meta.json") if resources else ""
+    if not files or not os.path.isfile(os.path.join(files, "version.txt")):
         return _ok("resources", True, "未随包提供资源包（使用设备现有资源）")
     if not fix:
         return _ok("resources", True, "随包资源已就绪")
@@ -280,9 +307,15 @@ def check_account(fix=False):
 
 
 # ---------------------------------------------------------------- 编排
-def provision(check_only=False, skip_device=False, fix=False, progress=None):
-    """串起全部体检；progress(step_result) 可选，供面板实时显示每步。"""
+def provision(check_only=False, skip_device=False, fix=False, progress=None,
+              source_root=None):
+    """串起全部体检；progress(step_result) 可选，供面板实时显示每步。
+
+    source_root 指定 APK/资源素材源（快照目录或导出包根目录）；None 时自动取
+    激活快照。素材真相源只有快照，工作区不再有 deploy/ 缓存。
+    """
     steps = []
+    src = source_paths(source_root)
 
     def _step(fn, *a, **kw):
         r = fn(*a, **kw)
@@ -300,8 +333,8 @@ def provision(check_only=False, skip_device=False, fix=False, progress=None):
     _step(check_data)
     _step(check_verify)
     if not skip_device:
-        _step(check_client_bundle, fix=fix and not check_only)
-        _step(check_resource_bundle, fix=fix and not check_only)
+        _step(check_client_bundle, fix=fix and not check_only, src=src)
+        _step(check_resource_bundle, fix=fix and not check_only, src=src)
         _step(deploy_frida, fix=fix and not check_only)
         _step(check_network, fix=fix and not check_only, skip_device=False)
     else:
@@ -310,7 +343,8 @@ def provision(check_only=False, skip_device=False, fix=False, progress=None):
     _step(check_account, fix=fix and not check_only)
     missing = [s["step"] for s in steps if not s["ok"]]
     return {"check_only": check_only, "fix": fix, "steps": steps,
-            "ok": not missing, "blocking": missing,
+            "source_root": src.get("root"), "ok": not missing,
+            "blocking": missing,
             "next": ("./run.bat 或 ./run.sh 启动服务，再重开游戏" if not missing
                      else "按 blocking 列表逐项修复后重跑 provision")}
 
@@ -320,9 +354,11 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true", help="只体检不修改")
     ap.add_argument("--skip-device", action="store_true", help="跳过设备侧 frida/网络")
     ap.add_argument("--fix", action="store_true", help="自动修复可修复项（证书/frida/网络/账号）")
+    ap.add_argument("--source-root", help="APK/资源素材源（快照目录或导出包根目录），默认激活快照")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
-    out = provision(check_only=a.check, skip_device=a.skip_device, fix=a.fix)
+    out = provision(check_only=a.check, skip_device=a.skip_device, fix=a.fix,
+                    source_root=a.source_root)
     if a.json:
         print(json.dumps(out, ensure_ascii=False))
     else:

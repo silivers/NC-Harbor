@@ -185,7 +185,7 @@ COMMANDS = {
         "_help": "部署级快照 / 回退（快照落 freeze/，不入 git）："
                  "create [--note X] [--layers L0,...,L7] [--force] 固化带 manifest 的快照"
                  "（默认全层：L0 存档+L1 数据+L2 协议+L3 配置+L4 frida+L5 运行代码+"
-                 "L6 APK+L7 资源；L6/L7 首次从设备拉，之后用 deploy/ 缓存；固化前跑门禁）；"
+                 "L6 APK+L7 资源；L6/L7 从设备直拉入快照（无中转缓存）；固化前跑门禁）；"
                  "list 列快照；verify <name> 校验 sha256；"
                  "restore <name> [--yes] 整组回退（先自动固化当前状态作撤销点，"
                  "旧目录改名 *.replaced-<stamp> 保留）；delete <name>；clean 清理 replaced 备份；"

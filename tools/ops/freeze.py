@@ -18,8 +18,9 @@
   - **L3 配置脱敏**：config.json 的 active_account 置空，避免把测试账号 ID 写进快照；
   - **L5 运行代码**取 Git 已跟踪成品（新机无 .git 时回退到白名单扫描），不收日志/抓包；
   - **L6/L7 从设备拉取**：APK 用 pm path 定位，资源从包外 files 目录拉，排除
-    Cache/save_data/tombstone_* 这些运行时缓存与本地存档；首次拉取后落
-    deploy/client 与 deploy/resources 作为本机缓存，后续快照直接复用；
+    Cache/save_data/tombstone_* 这些运行时缓存与本地存档；**拉取直接落快照目录**，
+    快照内 client/ 与 resources/ 是设备素材的唯一真相源，不设 deploy/ 中转缓存；
+    部署时 provision 以快照为 source_root 直推设备（对齐奇点时代 source_paths）；
   - 固化前跑门禁（lint/doctor），只固化「已验证可玩」的状态，--force 可跳过；
   - 网络 IP/端口是运行时的，L3 只固化配置结构，不固化具体 IP，回退后重新探测。
 
@@ -65,10 +66,8 @@ EXPORT_DIR = os.path.join(ROOT, "deploy", "exports")
 CONFIG_FILE = os.path.join(ROOT, "server", "config.json")
 # guard 只看「配置/协议/数据/运行代码」：L0 存档、L6/L7 设备资源随游玩变化，不是误改信号。
 CORE_LAYERS = ("L1_data", "L2_proto", "L3_config", "L5_code")
-# 部署级快照的缓存落点：首次从设备拉取，之后做快照/导出都从本地缓存读，不依赖设备在线。
-DEPLOY_DIR = os.path.join(ROOT, "deploy")
-CLIENT_CACHE = os.path.join(DEPLOY_DIR, "client")
-RESOURCE_CACHE = os.path.join(DEPLOY_DIR, "resources")
+# 素材真相源：快照内 client/ 与 resources/，没有 deploy/ 中转缓存。
+# 需要读某份快照的素材时统一用 _asset_dir(snap_dir, kind)，不在各模块重建路径。
 GAME_PKG = "com.sunborn.neuralcloud.cn"
 RESOURCE_DIRS = (
     "audios", "bundles", "cs_script", "fx", "il2cpp", "media", "res", "videos",
@@ -78,8 +77,8 @@ RESOURCE_DIRS = (
 # kind:
 #   tree/file —— source 是相对 ROOT 的目录/文件
 #   repo      —— Git 已跟踪的运行代码与入口（无 .git 时按白名单扫描）
-#   adb-apk   —— 从设备 pm path 拉安装包，落 deploy/client
-#   adb-res   —— 从设备包外 files 目录拉资源，落 deploy/resources
+#   adb-apk   —— 从设备 pm path 拉安装包，直接落快照内 client/
+#   adb-res   —— 从设备包外 files 目录拉资源，直接落快照内 resources/
 # snapshot 列是快照内的相对路径（统一用 / 分隔，跨平台可读）。
 LAYERS = {
     "L0_saves": {
@@ -207,18 +206,42 @@ def _load_json(path, default=None):
         return {} if default is None else default
 
 
-def _client_meta():
-    """manifest 的 client 段：网关版本 + APK 版本 + 资源版本，一次记全。"""
+def _asset_dir(snap_dir, kind):
+    """快照内素材目录：kind=client|resources。所有模块的唯一路径真相源。"""
+    return os.path.join(snap_dir, "client" if kind == "client" else "resources")
+
+
+def _client_meta(snap_dir=None):
+    """manifest 的 client 段：网关版本 + APK 版本 + 资源版本，一次记全。
+
+    snap_dir 给定时从快照内素材目录读（create 时拉取直接落那里）；
+    不给定时只返回网关版本线索，供只读场景兜底。
+    """
     meta = {"res_version": _client_version(), "package": GAME_PKG}
-    apk = _load_json(os.path.join(CLIENT_CACHE, "client_meta.json"))
+    if not snap_dir:
+        return meta
+    apk = _load_json(os.path.join(_asset_dir(snap_dir, "client"), "client_meta.json"))
     if apk:
         meta["apk_version_name"] = apk.get("version_name", "")
         meta["apk_version_code"] = apk.get("version_code", "")
         meta["apk_files"] = apk.get("apk_files", [])
-    res = _load_json(os.path.join(RESOURCE_CACHE, "resource_meta.json"))
+    res = _load_json(os.path.join(_asset_dir(snap_dir, "resources"), "resource_meta.json"))
     if res:
         meta["resource_version"] = res.get("version", "")
         meta["resource_bytes"] = res.get("bytes", 0)
+    if not meta.get("resource_version"):
+        # 兜底：直接读快照内版本清单，meta 缺失时也能给快照命名。
+        vp = os.path.join(_asset_dir(snap_dir, "resources"), "files", "version.txt")
+        if os.path.isfile(vp):
+            try:
+                txt = open(vp, "r", encoding="utf-8", errors="replace").read().strip()
+                try:
+                    txt = json.loads(txt).get("version", txt)
+                except (ValueError, AttributeError):
+                    pass
+                meta["resource_version"] = str(txt)[:80]
+            except OSError:
+                pass
     return meta
 
 
@@ -257,17 +280,12 @@ def _adb_run(args, timeout=180):
     return p.stdout or ""
 
 
-def _prepare_client(refresh=False):
-    """确保 deploy/client 有可固化的 APK + 版本元数据，返回 meta。"""
-    os.makedirs(CLIENT_CACHE, exist_ok=True)
-    meta_path = os.path.join(CLIENT_CACHE, "client_meta.json")
-    apks = sorted(x for x in os.listdir(CLIENT_CACHE) if x.endswith(".apk"))
-    old = _load_json(meta_path)
-    if apks and old.get("package") and not refresh:
-        return old
-
+def _fetch_client(snap_dir):
+    """从设备 pm path 拉 APK，直接落快照内 client/，返回 meta。无中转缓存。"""
+    dst = _asset_dir(snap_dir, "client")
+    os.makedirs(dst, exist_ok=True)
     if not _adb_serial():
-        raise RuntimeError("L6_client 需要设备在线拉取 APK；当前无 adb 设备，且本地无 APK 缓存")
+        raise RuntimeError("L6_client 需要设备在线拉取 APK；当前无 adb 设备")
 
     pm = _adb_run(["shell", "pm", "path", GAME_PKG], timeout=40)
     paths = []
@@ -283,97 +301,70 @@ def _prepare_client(refresh=False):
     info = _adb_run(["shell", "dumpsys", "package", GAME_PKG], timeout=40)
     vn = re.search(r"versionName=([^\s]+)", info)
     vc = re.search(r"versionCode=(\d+)", info)
-    tmp = CLIENT_CACHE + ".tmp-" + _stamp()
-    os.makedirs(tmp, exist_ok=True)
     names = []
-    try:
-        for i, remote in enumerate(paths):
-            name = "base.apk" if i == 0 else "split-%d.apk" % i
-            local = os.path.join(tmp, name)
-            _adb_run(["pull", remote, local], timeout=900)
-            if not os.path.isfile(local) or os.path.getsize(local) == 0:
-                raise RuntimeError("APK 拉取为空: %s" % remote)
-            names.append(name)
-        meta = {
-            "schema": 1, "package": GAME_PKG,
-            "version_name": vn.group(1) if vn else "",
-            "version_code": vc.group(1) if vc else "",
-            "apk_files": names, "source": "device pm path",
-            "prepared_at": datetime.datetime.now().isoformat(timespec="seconds"),
-        }
-        _atomic_write(os.path.join(tmp, "client_meta.json"),
-                      json.dumps(meta, ensure_ascii=False, indent=2))
-        if os.path.isdir(CLIENT_CACHE):
-            shutil.rmtree(CLIENT_CACHE)
-        os.replace(tmp, CLIENT_CACHE)
-        return meta
-    except Exception:
-        if os.path.isdir(tmp):
-            shutil.rmtree(tmp, ignore_errors=True)
-        raise
+    for i, remote in enumerate(paths):
+        name = "base.apk" if i == 0 else "split-%d.apk" % i
+        local = os.path.join(dst, name)
+        _adb_run(["pull", remote, local], timeout=900)
+        if not os.path.isfile(local) or os.path.getsize(local) == 0:
+            raise RuntimeError("APK 拉取为空: %s" % remote)
+        names.append(name)
+    meta = {
+        "schema": 1, "package": GAME_PKG,
+        "version_name": vn.group(1) if vn else "",
+        "version_code": vc.group(1) if vc else "",
+        "apk_files": names, "source": "device pm path",
+        "prepared_at": datetime.datetime.now().isoformat(timespec="seconds"),
+    }
+    _atomic_write(os.path.join(dst, "client_meta.json"),
+                  json.dumps(meta, ensure_ascii=False, indent=2))
+    return meta
 
 
-def _prepare_resources(refresh=False):
-    """确保 deploy/resources 有可固化的资源树，返回 meta。"""
-    os.makedirs(RESOURCE_CACHE, exist_ok=True)
-    meta_path = os.path.join(RESOURCE_CACHE, "resource_meta.json")
-    files_root = os.path.join(RESOURCE_CACHE, "files")
-    old = _load_json(meta_path)
-    complete = (os.path.isfile(os.path.join(files_root, "version.txt")) and
-                all(os.path.isdir(os.path.join(files_root, d)) for d in RESOURCE_DIRS))
-    if complete and old.get("version") and not refresh:
-        return old
-
+def _fetch_resources(snap_dir):
+    """从设备包外 files 拉资源，直接落快照内 resources/，返回 meta。无中转缓存。"""
+    dst = _asset_dir(snap_dir, "resources")
+    files_root = os.path.join(dst, "files")
+    os.makedirs(files_root, exist_ok=True)
     if not _adb_serial():
-        raise RuntimeError("L7_resources 需要设备在线拉取资源；当前无 adb 设备，且本地无完整资源缓存")
+        raise RuntimeError("L7_resources 需要设备在线拉取资源；当前无 adb 设备")
 
     remote_root = "/sdcard/Android/data/%s/files" % GAME_PKG
-    tmp = RESOURCE_CACHE + ".tmp-" + _stamp()
-    tmp_files = os.path.join(tmp, "files")
-    os.makedirs(tmp_files, exist_ok=True)
-    try:
-        _adb_run(["pull", remote_root + "/version.txt",
-                  os.path.join(tmp_files, "version.txt")], timeout=120)
-        for d in RESOURCE_DIRS:
-            print("[*] 拉取资源 %s ..." % d)
-            _adb_run(["pull", remote_root + "/" + d,
-                      os.path.join(tmp_files, d)], timeout=3600)
-        version = ""
-        vp = os.path.join(tmp_files, "version.txt")
-        if os.path.isfile(vp):
-            try:
-                version = _load_json(vp).get("version", "")
-            except Exception:
-                version = ""
-        if not version:
-            with open(vp, "r", encoding="utf-8", errors="replace") as f:
-                version = f.read().strip()[:80]
-        count = 0
-        size = 0
-        for base, _dirs, files in os.walk(tmp_files):
-            for name in files:
-                if name.endswith((".tmp", ".pyc")):
-                    continue
-                p = os.path.join(base, name)
-                count += 1
-                size += os.path.getsize(p)
-        meta = {
-            "schema": 1, "package": GAME_PKG, "version": version,
-            "root": "files", "dirs": list(RESOURCE_DIRS),
-            "file_count": count, "bytes": size,
-            "source": "device /sdcard/Android/data/<pkg>/files",
-            "prepared_at": datetime.datetime.now().isoformat(timespec="seconds"),
-        }
-        _atomic_write(os.path.join(tmp, "resource_meta.json"),
-                      json.dumps(meta, ensure_ascii=False, indent=2))
-        if os.path.isdir(RESOURCE_CACHE):
-            shutil.rmtree(RESOURCE_CACHE)
-        os.replace(tmp, RESOURCE_CACHE)
-        return meta
-    except Exception:
-        if os.path.isdir(tmp):
-            shutil.rmtree(tmp, ignore_errors=True)
-        raise
+    _adb_run(["pull", remote_root + "/version.txt",
+              os.path.join(files_root, "version.txt")], timeout=120)
+    for d in RESOURCE_DIRS:
+        print("[*] 拉取资源 %s ..." % d)
+        _adb_run(["pull", remote_root + "/" + d,
+                  os.path.join(files_root, d)], timeout=3600)
+    version = ""
+    vp = os.path.join(files_root, "version.txt")
+    if os.path.isfile(vp):
+        try:
+            version = _load_json(vp).get("version", "")
+        except Exception:
+            version = ""
+    if not version and os.path.isfile(vp):
+        with open(vp, "r", encoding="utf-8", errors="replace") as f:
+            version = f.read().strip()[:80]
+    count = 0
+    size = 0
+    for base, _dirs, files in os.walk(files_root):
+        for name in files:
+            if name.endswith((".tmp", ".pyc")):
+                continue
+            p = os.path.join(base, name)
+            count += 1
+            size += os.path.getsize(p)
+    meta = {
+        "schema": 1, "package": GAME_PKG, "version": version,
+        "root": "files", "dirs": list(RESOURCE_DIRS),
+        "file_count": count, "bytes": size,
+        "source": "device /sdcard/Android/data/<pkg>/files",
+        "prepared_at": datetime.datetime.now().isoformat(timespec="seconds"),
+    }
+    _atomic_write(os.path.join(dst, "resource_meta.json"),
+                  json.dumps(meta, ensure_ascii=False, indent=2))
+    return meta
 
 
 # ---------------------------------------------------------------- 代码清单
@@ -430,18 +421,18 @@ def _repo_files():
     return sorted(out)
 
 
-def _copy_tree_entries(src, dst, snap_dir, rel_prefix):
-    """整棵复制缓存目录，返回 (snapshot_rel, sha256, bytes)。"""
+def _hash_tree_entries(tree, snap_dir, rel_prefix):
+    """对已在快照内的素材目录逐文件算 hash，返回 (snapshot_rel, sha256, bytes)。"""
     out = []
-    if not os.path.isdir(src):
+    if not os.path.isdir(tree):
         return out
-    def ignore(dirname, names):
-        return [n for n in names if n == "__pycache__" or n.endswith((".pyc", ".tmp"))]
-    shutil.copytree(src, dst, ignore=ignore, dirs_exist_ok=True)
-    for base, _dirs, files in os.walk(dst):
+    for base, dirs, files in os.walk(tree):
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
         for name in files:
+            if name.endswith((".pyc", ".tmp")):
+                continue
             p = os.path.join(base, name)
-            rel = rel_prefix + "/" + os.path.relpath(p, dst).replace("\\", "/")
+            rel = rel_prefix + "/" + os.path.relpath(p, tree).replace("\\", "/")
             out.append((rel, _sha256_file(p), os.path.getsize(p)))
     return out
 
@@ -454,21 +445,6 @@ def _copy_repo_entries(snap_dir):
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy2(src, dst)
         out.append(("code/" + rel, _sha256_file(dst), os.path.getsize(dst)))
-    return out
-
-
-def _iter_cache_entries(cache_dir, rel_prefix):
-    out = []
-    if not os.path.isdir(cache_dir):
-        return out
-    for base, dirs, files in os.walk(cache_dir):
-        dirs[:] = [d for d in dirs if d != "__pycache__"]
-        for name in files:
-            if name.endswith((".pyc", ".tmp")):
-                continue
-            p = os.path.join(base, name)
-            rel = rel_prefix + "/" + os.path.relpath(p, cache_dir).replace("\\", "/")
-            out.append((rel, _sha256_file(p), os.path.getsize(p)))
     return out
 
 
@@ -495,9 +471,9 @@ def _copy_entry(src_abs, dst_abs, kind, layer, snap_dir):
     if kind == "repo":
         return _copy_repo_entries(snap_dir)
     if kind in ("adb-apk", "adb-res"):
-        src_cache = CLIENT_CACHE if kind == "adb-apk" else RESOURCE_CACHE
+        # 素材已在快照内（create 的 stage 阶段直接落这里），只遍历算 hash。
         prefix = os.path.relpath(dst_abs, snap_dir).replace("\\", "/")
-        return _copy_tree_entries(src_cache, dst_abs, snap_dir, prefix)
+        return _hash_tree_entries(dst_abs, snap_dir, prefix)
     if not os.path.exists(src_abs):
         return out
     if kind == "file":
@@ -549,9 +525,8 @@ def _normalize_layers(layers):
     return out
 
 
-def create(note="", layers=None, force=False, name=None,
-           refresh_client=False, refresh_resources=False):
-    """创建一份版本快照，返回 manifest dict。"""
+def create(note="", layers=None, force=False, name=None):
+    """创建一份版本快照，返回 manifest dict。L6/L7 每次都从设备直拉入快照。"""
     os.makedirs(FREEZE_ROOT, exist_ok=True)
     if not force:
         ok, detail = _run_verify()
@@ -561,18 +536,29 @@ def create(note="", layers=None, force=False, name=None,
     unknown = [x for x in chosen if x not in LAYERS]
     if unknown:
         raise ValueError("未知层: %s（可选 %s）" % (", ".join(unknown), ", ".join(LAYERS)))
-    # L6/L7 的真相源是设备；本地缓存存在时复用，避免每次固化都重拉十几 GB。
-    if "L6_client" in chosen:
-        _prepare_client(refresh=refresh_client)
-    if "L7_resources" in chosen:
-        _prepare_resources(refresh=refresh_resources)
-    client = _client_meta()
-    version_tag = (client.get("resource_version") or client.get("res_version") or
-                   client.get("apk_version_name") or "unknown")
-    snap_name = name or ("%s%s-%s" % (PREFIX, _now_tag(), version_tag))
-    snap_dir = os.path.join(FREEZE_ROOT, snap_name)
-    if os.path.exists(snap_dir):
-        raise FileExistsError("快照已存在: %s" % snap_name)
+    # 先在临时目录落 L6/L7（设备素材唯一真相源），从拉取结果读版本命名快照。
+    # 不用临时目录的话，命名前就要确定 snap_dir，而版本只有拉完才知道。
+    stage = os.path.join(FREEZE_ROOT, ".stage-" + _stamp())
+    if os.path.exists(stage):
+        shutil.rmtree(stage)
+    os.makedirs(stage)
+    try:
+        if "L6_client" in chosen:
+            _fetch_client(stage)
+        if "L7_resources" in chosen:
+            _fetch_resources(stage)
+        client = _client_meta(stage)
+        version_tag = (client.get("resource_version") or client.get("res_version") or
+                       client.get("apk_version_name") or "unknown")
+        snap_name = name or ("%s%s-%s" % (PREFIX, _now_tag(), version_tag))
+        snap_dir = os.path.join(FREEZE_ROOT, snap_name)
+        if os.path.exists(snap_dir):
+            raise FileExistsError("快照已存在: %s" % snap_name)
+        os.replace(stage, snap_dir)  # 拉取结果直接成为快照，零中转复制
+    except Exception:
+        if os.path.isdir(stage):
+            shutil.rmtree(stage, ignore_errors=True)
+        raise
 
     entries = []
     layer_meta = {}
@@ -609,21 +595,33 @@ def create(note="", layers=None, force=False, name=None,
         "entries": [{"rel": r, "sha256": s, "bytes": b} for r, s, b in rels],
         "active": True,
     }
+    # 激活标记：只让「能一键部署」的最优快照当 active。
+    # 轻量快照（不含 L6/L7）不抢占含素材快照的 active，否则 provision 取到
+    # 无素材的 active 会误判「使用设备现有版本」，换机后无法一键部署。
+    has_assets = "L6_client" in chosen or "L7_resources" in chosen
+    manifest["active"] = True
+    old_active = next((x for x in list_all()
+                       if x.get("active") and not x.get("auto") and
+                       x["name"] != snap_name), None)
+    if not has_assets and old_active:
+        old_layers = set(old_active.get("layers") or [])
+        if "L6_client" in old_layers or "L7_resources" in old_layers:
+            manifest["active"] = False  # 保留含素材快照为 active
     _atomic_write(os.path.join(snap_dir, "manifest.json"),
                   json.dumps(manifest, ensure_ascii=False, indent=2))
-    # 激活标记：清掉其它快照的 active
-    for other in list_all():
-        if other["name"] == snap_name:
-            continue
-        mp = os.path.join(FREEZE_ROOT, other["name"], "manifest.json")
-        try:
-            with open(mp, "r", encoding="utf-8") as f:
-                d = json.load(f)
-            if d.get("active"):
-                d["active"] = False
-                _atomic_write(mp, json.dumps(d, ensure_ascii=False, indent=2))
-        except (OSError, ValueError):
-            pass
+    if manifest["active"]:
+        for other in list_all():
+            if other["name"] == snap_name:
+                continue
+            mp = os.path.join(FREEZE_ROOT, other["name"], "manifest.json")
+            try:
+                with open(mp, "r", encoding="utf-8") as f:
+                    d = json.load(f)
+                if d.get("active"):
+                    d["active"] = False
+                    _atomic_write(mp, json.dumps(d, ensure_ascii=False, indent=2))
+            except (OSError, ValueError):
+                pass
     return manifest
 
 
@@ -755,8 +753,8 @@ def restore(name, yes=False, no_stop=False, keep_safety=True, force=False):
         "lua": ("gateway/lua", False),
         "saves": ("server/state/saves", False),
         "frida": ("gateway/frida", False),
-        "client": ("deploy/client", False),
-        "resources": ("deploy/resources", False),
+        # L6/L7 素材（client/resources）不再落地到 deploy 缓存：它们留在快照里，
+        # 部署时 provision 直接以快照为 source_root 推设备（见 deploy_to_device）。
     }
     tops = sorted({e["rel"].split("/", 1)[0] for e in m.get("entries", [])})
     for top in tops:
@@ -824,7 +822,7 @@ def restore(name, yes=False, no_stop=False, keep_safety=True, force=False):
     has_device = any(x in m.get("layers", []) for x in ("L6_client", "L7_resources"))
     return {"restored": name, "entries": written, "safety": safety,
             "replaced": [os.path.relpath(p, ROOT) for p in replaced],
-            "hint": ("请运行 python nc.py provision fix 把 APK/资源部署到设备；"
+            "hint": ("请运行 python nc.py provision fix 从快照把 APK/资源部署到设备；"
                      "再运行 run.bat / run.sh 重启服务" if has_device else
                      "请运行 run.bat / run.sh 重启服务，然后重开游戏")}
 
@@ -836,11 +834,11 @@ def delete(name, yes=False):
 
 
 def deploy_to_device(name=None, progress=None):
-    """一键部署：从快照恢复 APK/资源缓存到 deploy/，再跑 provision fix 推到设备。
+    """一键部署：以快照为唯一素材源，直接把 APK/资源/frida 推到设备。
 
-    供面板「一键部署到设备」按钮调用；与 restore 的区别是本函数只恢复
-    L6/L7 缓存镜像（不碰代码/配置/存档），然后把随包素材推到当前设备。
-    缓存为空时一定要求快照含 L6/L7，否则无法恢复出可推送的素材。
+    供面板「一键部署到设备」按钮调用。快照内 client/ 与 resources/ 是素材
+    唯一真相源（对齐奇点时代 source_paths）：不复制、不经 deploy/ 中转，
+    把快照目录作为 source_root 传给 provision，同一套逻辑直推设备。
     """
     def _emit(stage, ok, detail):
         if progress:
@@ -862,35 +860,13 @@ def deploy_to_device(name=None, progress=None):
     with open(mp, "r", encoding="utf-8") as f:
         m = json.load(f)
     layers = set(m.get("layers", []))
-    need_client = "L6_client" in layers and os.path.isdir(os.path.join(d, "client"))
-    need_res = "L7_resources" in layers and os.path.isdir(os.path.join(d, "resources"))
-    if not need_client and not need_res:
+    has_client = "L6_client" in layers and os.path.isdir(_asset_dir(d, "client"))
+    has_res = "L7_resources" in layers and os.path.isdir(_asset_dir(d, "resources"))
+    if not has_client and not has_res:
         raise RuntimeError("快照 %s 不含 APK/资源层（L6/L7），无法一键部署到设备" % name)
+    _emit("source", True, "素材源: %s（快照直推，无中转）" % name)
 
-    restored = []
-    # 先恢复到临时目录再原子替换，避免中途失败留下半截缓存被误判为完整。
-    for kind, snap_sub, cache_dir in (
-            ("client", "client", CLIENT_CACHE),
-            ("resources", "resources", RESOURCE_CACHE)):
-        src = os.path.join(d, snap_sub)
-        if not os.path.isdir(src):
-            continue
-        tmp = cache_dir + ".deploy-" + _stamp()
-        try:
-            if os.path.isdir(tmp):
-                shutil.rmtree(tmp)
-            shutil.copytree(src, tmp)
-            if os.path.isdir(cache_dir):
-                shutil.rmtree(cache_dir)
-            os.replace(tmp, cache_dir)
-            restored.append(kind)
-            _emit("restore_" + kind, True, "已从快照恢复 %s 缓存" % kind)
-        except Exception:
-            if os.path.isdir(tmp):
-                shutil.rmtree(tmp, ignore_errors=True)
-            raise
-
-    # 缓存就绪后调用 provision fix；用进度回调把每一步推给面板。
+    # 快照目录即素材源；provision 的 client/resources 步直接读它，零复制。
     import provision as PV
     steps_box = []
 
@@ -899,9 +875,10 @@ def deploy_to_device(name=None, progress=None):
         _emit("provision:" + step.get("step", "?"),
               step.get("ok"), step.get("detail", ""))
 
-    r = PV.provision(fix=True, progress=_pv_progress)
+    r = PV.provision(fix=True, source_root=d, progress=_pv_progress)
     return {
-        "ok": bool(r.get("ok")), "snapshot": name, "restored": restored,
+        "ok": bool(r.get("ok")), "snapshot": name,
+        "source_root": os.path.relpath(d, ROOT),
         "steps": r.get("steps", steps_box), "blocking": r.get("blocking", []),
         "next": r.get("next", ""),
     }
@@ -946,9 +923,19 @@ def _layer_of_rel(rel):
 
 
 def _current_entries(layers=None):
-    """算当前工作区对应层的 entries（不落盘），供 diff / guard 用。"""
+    """算当前工作区对应层的 entries（不落盘），供 diff / guard 用。
+
+    L6/L7 素材的唯一真相源是激活快照（工作区不再有 deploy 缓存），
+    因此这两层从激活快照读；其余层仍读当前工作区。
+    """
     chosen = layers or [k for k, v in LAYERS.items() if v["default"]]
     out = []
+    asset_root = None
+    if "L6_client" in chosen or "L7_resources" in chosen:
+        active = next((x for x in list_all()
+                       if x.get("active") and not x.get("auto")), None)
+        if active:
+            asset_root, _mp = _resolve(active["name"])
     for layer in chosen:
         spec = LAYERS.get(layer)
         if not spec:
@@ -959,11 +946,11 @@ def _current_entries(layers=None):
                        for r in _repo_files()
                        if os.path.isfile(os.path.join(ROOT, r.replace("/", os.sep))))
             continue
-        if layer == "L6_client":
-            out.extend(_iter_cache_entries(CLIENT_CACHE, "client"))
-            continue
-        if layer == "L7_resources":
-            out.extend(_iter_cache_entries(RESOURCE_CACHE, "resources"))
+        if layer in ("L6_client", "L7_resources"):
+            if asset_root:
+                kind = "client" if layer == "L6_client" else "resources"
+                out.extend(_hash_tree_entries(_asset_dir(asset_root, kind),
+                                              asset_root, kind))
             continue
         for src_rel, snap_rel, kind in spec["entries"]:
             src = os.path.join(ROOT, src_rel.replace("/", os.sep))
@@ -1251,8 +1238,6 @@ def main(argv=None):
     ap.add_argument("--no-saves", action="store_true", help="导出时排除 L0 个人存档")
     ap.add_argument("--no-client", action="store_true", help="导出时排除 L6 客户端安装包")
     ap.add_argument("--no-resources", action="store_true", help="导出时排除 L7 资源包")
-    ap.add_argument("--refresh-client", action="store_true", help="固化时强制重拉 APK")
-    ap.add_argument("--refresh-resources", action="store_true", help="固化时强制重拉资源")
     ap.add_argument("--out", help="导出 zip 的输出路径")
     ap.add_argument("--on", action="store_true", help="开启版本锁")
     ap.add_argument("--off", action="store_true", help="关闭版本锁")
@@ -1261,9 +1246,7 @@ def main(argv=None):
 
     if a.action == "create":
         layers = [x.strip() for x in a.layers.split(",") if x.strip()] or None
-        out = create(note=a.note, layers=layers, force=a.force,
-                     refresh_client=a.refresh_client,
-                     refresh_resources=a.refresh_resources)
+        out = create(note=a.note, layers=layers, force=a.force)
     elif a.action == "list":
         out = {"snapshots": list_all(), "lock": lock_status()}
     elif a.action == "verify":

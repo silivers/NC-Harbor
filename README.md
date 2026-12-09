@@ -94,10 +94,11 @@ python nc.py doctor          # 综合体检
 ```bash
 python nc.py provision check --skip-device   # 只体检 PC 侧，不接设备也能跑
 python nc.py provision check                 # 含设备侧（frida-server / 网络）
-python nc.py provision fix                   # 自动修复可修复项并部署
+python nc.py provision fix                   # 自动修复并部署（素材取激活快照）
+python nc.py provision fix --source-root <快照目录>  # 指定素材源
 ```
 
-体检串起：Python 版本 → 依赖 → 网关证书 → 配置表快照 → 门禁 → 随包 APK → 随包资源 → frida-server（按 ABI） → 离线网络 → 首启账号，每步给出明确判据；`--skip-device` 跳过设备侧四步（APK / 资源 / frida / 网络）。没有随包 APK/资源时按「使用设备现有版本」处理，不会误报阻塞。全部就绪后运行 `run.bat` / `run.sh`。
+体检串起：Python 版本 → 依赖 → 网关证书 → 配置表快照 → 门禁 → 随包 APK → 随包资源 → frida-server（按 ABI） → 离线网络 → 首启账号，每步给出明确判据；`--skip-device` 跳过设备侧四步（APK / 资源 / frida / 网络）。APK/资源素材的真相源是激活快照内 `client/`、`resources/`（`--source-root` 可指定快照目录或导出包解压目录），没有激活快照或快照不含 L6/L7 时按「使用设备现有版本」处理，不会误报阻塞。全部就绪后运行 `run.bat` / `run.sh`。
 
 ### 部署级快照与回退
 
@@ -111,8 +112,8 @@ python nc.py provision fix                   # 自动修复可修复项并部署
 | L3 | 服务端配置（脱敏） | `server/config.json` |
 | L4 | 设备端 frida-server | `gateway/frida/` |
 | L5 | 运行代码 / 入口 / Web 面板 | Git 已跟踪成品（无 `.git` 时按白名单扫描） |
-| L6 | 客户端安装包 APK | 设备 `pm path` 拉取，缓存到 `deploy/client/` |
-| L7 | 客户端资源包 + `version.txt` | 设备包外 `files/` 拉取，缓存到 `deploy/resources/`；排除 `Cache/`、`save_data/`、`tombstone_*` |
+| L6 | 客户端安装包 APK | 设备 `pm path` 拉取，直接落快照内 `client/` |
+| L7 | 客户端资源包 + `version.txt` | 设备包外 `files/` 拉取，直接落快照内 `resources/`；排除 `Cache/`、`save_data/`、`tombstone_*` |
 
 ```bash
 python nc.py freeze create --note "更新前最后一个可玩组合"  # 固化当前状态（固化前跑门禁）
@@ -121,21 +122,22 @@ python nc.py freeze verify <name>                           # 校验快照 sha25
 python nc.py freeze restore <name> --yes                    # 整组回退
 ```
 
-- 快照落在 `freeze/`（不入库）；L6/L7 首次固化需要设备在线，约 15 GiB，之后复用 `deploy/` 本地缓存。无设备时可用 `--layers L0,L1,L2,L3,L4,L5` 做轻量快照。
-- 一份完整快照本身约 17 GiB（资源约 15.4 GiB + APK 约 2 GiB）。若同时留着 `deploy/` 缓存，磁盘上会多占一份约 18 GiB——这是首次拉取的素材副本，`deploy/` 整个目录可随时删除，代码会在需要时自动重建；从已有快照导出部署包读的是快照目录，不依赖缓存。
-- 想强制更新设备上的 APK/资源：`python nc.py freeze create --refresh-client --refresh-resources`。
-- **只增不改**：快照永不覆盖；回退前会自动固化当前状态作为撤销点（`auto-before-restore-*`，自动排除 L6/L7 大件缓存）。
+- 快照落在 `freeze/`（不入库）；L6/L7 固化需要设备在线，约 15 GiB，**直接拉进快照，无中转缓存**。无设备时可用 `--layers L0,L1,L2,L3,L4,L5` 做轻量快照。
+- 快照内 `client/` 与 `resources/` 是设备素材的**唯一真相源**（对齐奇点时代的 `source_paths` 模式）：固化、回退、导出、部署都读它，磁盘上不再有第二份 18 GiB 副本。每次固化都是设备当前版本，无需「强制刷新」开关。
+- 一份完整快照约 17 GiB（资源约 15.4 GiB + APK 约 2 GiB），也是本机唯一一份素材。
+- **只增不改**：快照永不覆盖；回退前会自动固化当前状态作为撤销点（`auto-before-restore-*`，自动排除 L6/L7 大件素材）。
 - **移走不删除**：被替换的目录改名 `*.replaced-<stamp>` 保留，确认无误后 `python nc.py freeze clean` 清理。
 - L3 配置里的账号 ID 在固化时脱敏，回退时保留本机当前账号，不把别人的存档带过去。
 - 回退后按提示运行 `python nc.py provision fix`（把 APK/资源/frida 部署到设备）并重开游戏。
 
-**一键部署到设备**（换模拟器 / 换机后最快恢复路径）：从某份快照恢复 APK/资源缓存到 `deploy/`，再把 APK/资源/frida 推送到当前在线设备并切离线网络，一次做完：
+**一键部署到设备**（换模拟器 / 换机后最快恢复路径）：以快照为唯一素材源，直接把 APK/资源/frida 推送到当前在线设备并切离线网络，**无中转缓存、零复制**：
 
 ```bash
-python -c "import sys;sys.path.insert(0,'tools/ops');import freeze;freeze.deploy_to_device()"  # 用激活快照
+python nc.py provision --fix                          # 素材取激活快照，直推设备
+python nc.py provision --fix --source-root <快照目录>  # 指定素材源
 ```
 
-面板里更直接：「运营 > 版本固化」→「一键部署到设备」→「从激活快照部署」，或快照表每行的「部署到设备」。会先弹 manifest 摘要核对，再异步执行并逐条显示每步结果（恢复缓存 → 装 APK → 推资源 → frida → 网络）。快照不含 L6/L7 时会直接拒绝，不会用假素材凑数。
+面板里更直接：「运营 > 版本固化」→「一键部署到设备」→「从激活快照部署」，或快照表每行的「部署到设备」。会先弹 manifest 摘要核对，再异步执行并逐条显示每步结果（素材源 → 装 APK → 推资源 → frida → 网络）。快照不含 L6/L7 时会直接拒绝，不会用假素材凑数。
 
 **面板入口**：打开 Web 面板 →「运营 > 版本固化」。勾选层、填备注后点「立即固化」，长任务在上方显示进度；固化页每 3 秒自动刷新快照表，长任务完成后无需手动切页。快照表支持校验、回退、部署到设备、导出、删除。回退与删除会先弹出 manifest 摘要（客户端版本、git commit、层、tree_sha256），需勾选核对并手动输入快照名，服务端独立复核这两项。
 
@@ -180,10 +182,9 @@ gateway/                    DNS、网关、服务生命周期与客户端补丁
 gateway/frida/              设备端 frida-server（按架构，随包提供）
 tools/build/                配置表数据构建脚本
 tools/ops/                  运维脚本（含 provision 部署、freeze 固化）与 Web 管理面板
-deploy/client/              本机 APK 缓存（首次从设备拉取，可随时删除，不入库）
-deploy/resources/           本机资源包缓存（首次从设备拉取，可随时删除，不入库）
 deploy/exports/             导出的部署 zip（运行时生成，不入库）
-freeze/                     部署级快照（运行时生成，含账号存档/APK/资源，不入库）
+freeze/                     部署级快照（运行时生成；内含 client/ APK 与 resources/ 资源，
+                            是设备素材的唯一真相源，不入库）
 ```
 
 包内不含运行日志、抓包、验收截图、固化快照等中间产物，这些内容会在运行时按需生成。

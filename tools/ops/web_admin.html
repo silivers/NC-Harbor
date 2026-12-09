@@ -1046,11 +1046,11 @@ function renderFreeze(){
     let h="<h3 style='margin-top:0'>固化部署快照</h3><div class='row'>"+chk+"</div>"+
       "<div class='row' style='margin-top:8px'><input id='fzNote' placeholder='备注（如：官服更新前最后一版）' style='flex:1'>"+
       "<button class='btn primary' onclick='fzRun(\"create\",{note:$(\"#fzNote\").value.trim(),layers:Array.from(document.querySelectorAll(\".fzLayer:checked\")).map(x=>x.value)}, \"固化\")'>立即固化</button></div>"+
-      "<div class='muted' style='margin-top:6px'>默认全层入包：L0 存档 + L1 数据 + L2 协议 + L3 配置 + L4 frida + L5 运行代码 + L6 APK + L7 资源。首次 L6/L7 需设备在线拉取（约 15 GiB），之后复用本地缓存。固化前自动跑 lint/doctor。</div>"+
+      "<div class='muted' style='margin-top:6px'>默认全层入包：L0 存档 + L1 数据 + L2 协议 + L3 配置 + L4 frida + L5 运行代码 + L6 APK + L7 资源。L6/L7 从设备直拉入快照（约 15 GiB，无中转缓存，每次固化都是最新）。固化前自动跑 lint/doctor。</div>"+
       "<hr style='border:0;border-top:1px solid var(--line);margin:12px 0'>"+
       "<h3>一键部署到设备</h3><div class='row'>"+
       "<button class='btn primary' onclick='fzDeploy(\"\")'>从激活快照部署</button>"+
-      "<span class='muted'>从快照恢复 APK/资源缓存到 deploy/，再把 APK/资源/frida 推送到当前在线设备并切离线网络；换模拟器后点这个即可。</span></div>"+
+      "<span class='muted'>以快照为唯一素材源，直接把 APK/资源/frida 推送到当前在线设备并切离线网络（无中转缓存、零复制）；换模拟器后点这个即可。</span></div>"+
       "<hr style='border:0;border-top:1px solid var(--line);margin:12px 0'>"+
       "<h3>版本锁</h3><div class='row'>"+
       "<button class='btn' onclick='POST(\"/api/freeze/lock\",{on:"+(lock.enabled?"false":"true")+"}).then(r=>{toast(r.ok?\"已更新\":\"失败\",\"ok\");route();})'>"+(lock.enabled?"关闭版本锁":"开启版本锁")+"</button>"+
